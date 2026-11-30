@@ -28,3 +28,7 @@ docs/*.ozgun.md
 # Segika tanıtım seti: PDF çıktıları yayımlanır. Ara HTML dosyaları depoya girmez (brosur/segika/README.md).
 !public/indir/segika/*.pdf
 brosur/segika/.uretim/
+
+# Onboarding belgeleri: ara HTML ve önizlemeler depoya girmez (brosur/onboarding/README.md).
+brosur/onboarding/.uretim/
+brosur/onboarding/onizleme/
