@@ -1,11 +1,11 @@
 import { expect, test } from './fixtures/persona';
 
-test('rehber menüsü tek bağlantıdır ve iki projede dört rol sekmesi vardır', async ({ page }) => {
+test('rehber menüsü tek bağlantıdır ve iki projede beş sekme vardır', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('politikalar/?proje=segika&rol=cozum');
   await expect(page.getByRole('tablist', { name: 'Proje' })).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Segika', exact: true })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tablist', { name: 'Çalışma rolü' }).getByRole('tab')).toHaveCount(4);
+  await expect(page.getByRole('tablist', { name: 'Çalışma rolü' }).getByRole('tab')).toHaveCount(5);
   const belge = page.locator('.pol-yol');
   await expect(belge).toHaveAttribute('data-proje', 'segika');
   await expect(belge).toHaveAttribute('data-rol', 'cozum');
@@ -55,7 +55,7 @@ test('geçersiz seçim varsayılana döner ve klavye sekmeleri çalışır', asy
   await page.keyboard.press('End');
   await expect(tabs.last()).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/rol=elci$/);
+  await expect(page).toHaveURL(/rol=crm$/);
   await page.keyboard.press('Home');
   await expect(tabs.first()).toBeFocused();
   const focus = await tabs.first().evaluate((el) => {
@@ -158,7 +158,7 @@ for (const proje of ['istoc', 'segika'] as const) test(`${proje}: çalışma reh
   await page.goto(`politikalar/?proje=${proje}&rol=oncu`);
   await expect(page).toHaveURL(new RegExp(`proje=${proje}&rol=cozum$`));
   const roller = page.getByRole('tablist', { name: 'Çalışma rolü' }).getByRole('tab');
-  await expect(roller).toHaveText(['Çözüm ortağı', 'Kadrolu uzman', 'Mevcut müşteri', 'Marka elçisi']);
+  await expect(roller).toHaveText(['Çözüm ortağı', 'Kadrolu uzman', 'Mevcut müşteri', 'Marka elçisi', 'CRM masası']);
   for (let i = 0; i < 4; i++) {
     await roller.nth(i).click();
     await expect(page.locator('.pol-etkin-baslik')).toBeVisible();

@@ -25,3 +25,24 @@ export const INDIRILECEKLER: Record<Marka, IndirilecekDosya[]> = {
 
 /** Bağlantı metni dosyanın ne olduğunu ve türünü söyler. Örnek: "El kitapçığı (PDF, A4 dikey)". */
 export const baglantiMetni = (d: IndirilecekDosya) => `${d.ad} (${d.tur})`;
+
+/**
+ * Onboarding (işe başlangıç eğitimi) dosyaları. Her proje için üç grup vardır.
+ * Dosyaları `brosur/onboarding/` klasörü üretir. Rehber sayfasında her sekme kendi grubunu indirtir.
+ */
+export type OnboardingGrubu = 'ortak' | 'uzman' | 'crm';
+export type OnboardingSekmesi = 'cozum' | 'kadrolu' | 'tavsiye' | 'elci' | 'crm';
+/** Çözüm ortağı, mevcut müşteri ve marka elçisi iş ortağıdır. Üçü aynı iş ortakları belgesini kullanır. */
+export const ONBOARDING_GRUBU: Record<OnboardingSekmesi, OnboardingGrubu> = {
+  cozum: 'ortak', tavsiye: 'ortak', elci: 'ortak', kadrolu: 'uzman', crm: 'crm',
+};
+const ONBOARDING_DOSYA: Record<OnboardingGrubu, string> = { ortak: 'satis-uzmanligi', uzman: 'satis-uzmani', crm: 'pazarlama-crm-masasi' };
+
+export const onboardingDosyalari = (proje: Marka, grup: OnboardingGrubu): IndirilecekDosya[] => {
+  const onek = `indir/${proje}/${proje}-onboarding-${ONBOARDING_DOSYA[grup]}`;
+  const marka = proje === 'istoc' ? 'Thoptan onboarding' : 'Onboarding';
+  return [
+    { dosya: `${onek}-el-kitapcigi.pdf`, ad: `${marka} el kitapçığı`, tur: 'PDF, A4 dikey' },
+    { dosya: `${onek}-sunum.pptx`, ad: `${marka} eğitim sunumu`, tur: 'PowerPoint' },
+  ];
+};

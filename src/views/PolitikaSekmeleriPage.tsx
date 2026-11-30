@@ -8,6 +8,7 @@ import { href } from '../lib/paths';
 import { PolitikaAkisi } from './PolitikaAkisi';
 import { KazancPlaniBolumu } from '../components/KazancPlaniBolumu';
 import { TanitimDosyalari } from '../components/TanitimDosyalari';
+import { OnboardingDosyalari } from '../components/OnboardingDosyalari';
 
 const PROJELER = [{ id: 'istoc', ad: 'iStoc' }, { id: 'segika', ad: 'Segika' }] as const;
 // Kullanıcı kararı 17 Kasım 2026: “Öncü ortak” rolü ve bütün içeriği bu sayfadan kalktı. Eski adres ilk role döner.
@@ -15,12 +16,16 @@ type RehberRol = Exclude<RolId, 'oncu'>;
 /* Kullanıcı kararı 17 Kasım 2026 Salı: "Çözüm ortağı" ilk sekmedir ve sayfa bu sekmeyle açılır. */
 const ROLLER = PERSONALAR.filter((p): p is typeof p & { id: RehberRol } => p.id !== 'oncu')
   .sort((a, b) => Number(b.id === 'cozum') - Number(a.id === 'cozum'));
-const KISA_ADLAR: Record<RehberRol, string> = {
-  kadrolu: 'Kadrolu uzman', cozum: 'Çözüm ortağı', tavsiye: 'Mevcut müşteri', elci: 'Marka elçisi',
+/* Beşinci sekme pazarlama CRM masasıdır. Bu sekmede rehber yoktur. Sekme yalnız onboarding dosyalarını indirtir. */
+type Sekme = RehberRol | 'crm';
+const SEKMELER: { id: Sekme }[] = [...ROLLER, { id: 'crm' }];
+const KISA_ADLAR: Record<Sekme, string> = {
+  kadrolu: 'Kadrolu uzman', cozum: 'Çözüm ortağı', tavsiye: 'Mevcut müşteri', elci: 'Marka elçisi', crm: 'CRM masası',
 };
-type Secim = { proje: Marka; rol: RehberRol };
+type Secim = { proje: Marka; rol: Sekme };
 type Anahtar = `${Marka}/${RehberRol}`;
-const anahtar = ({ proje, rol }: Secim): Anahtar => `${proje}/${rol}`;
+const anahtar = ({ proje, rol }: Secim) => `${proje}/${rol}` as const;
+const rehberVar = (k: string): k is Anahtar => !k.endsWith('/crm');
 const yukleyiciler: Record<Anahtar, () => Promise<{ akisOlustur: AkisOlustur }>> = {
   'istoc/kadrolu': () => import('../data/politikaAkislari/istoc/kadrolu'),
   'istoc/cozum': () => import('../data/politikaAkislari/istoc/cozum'),
@@ -34,7 +39,7 @@ const yukleyiciler: Record<Anahtar, () => Promise<{ akisOlustur: AkisOlustur }>>
 function adrestenOku(eskiRol?: RolId): Secim {
   const sorgu = new URLSearchParams(window.location.search);
   const proje = sorgu.get('proje') === 'segika' ? 'segika' : 'istoc';
-  const rol = ROLLER.find((p) => p.id === sorgu.get('rol'))?.id ?? ROLLER.find((p) => p.id === eskiRol)?.id ?? ROLLER[0].id;
+  const rol = SEKMELER.find((p) => p.id === sorgu.get('rol'))?.id ?? ROLLER.find((p) => p.id === eskiRol)?.id ?? ROLLER[0].id;
   return { proje, rol };
 }
 function adresYaz(secim: Secim, degistir = false) {
@@ -47,7 +52,7 @@ function adresYaz(secim: Secim, degistir = false) {
 function RehberSekmeleri({ eskiRol }: { eskiRol?: RolId }) {
   const [secim, setSecim] = useState<Secim>(() => adrestenOku(eskiRol));
   const [belge, setBelge] = useState<{ key: Anahtar; olustur: AkisOlustur } | null>(null);
-  const [hata, setHata] = useState<Anahtar | null>(null);
+  const [hata, setHata] = useState<string | null>(null);
   const onbellek = useRef(new Map<Anahtar, AkisOlustur>());
   const merkez = useRef<HTMLDivElement>(null);
   const secili = anahtar(secim);
@@ -85,6 +90,7 @@ function RehberSekmeleri({ eskiRol }: { eskiRol?: RolId }) {
 
   useEffect(() => {
     let gecerli = true;
+    if (!rehberVar(secili)) return;
     const kayit = onbellek.current.get(secili);
     if (kayit) { setBelge({ key: secili, olustur: kayit }); return; }
     setHata(null);
@@ -113,22 +119,24 @@ function RehberSekmeleri({ eskiRol }: { eskiRol?: RolId }) {
           {PROJELER.map((p) => <Tabs.Tab key={p.id} value={p.id}>{p.ad}</Tabs.Tab>)}
         </Tabs.List>
         {PROJELER.map((proje) => <Tabs.Panel key={proje.id} value={proje.id}>
-          <Tabs value={secim.rol} onChange={(rol) => { if (rol) sec({ ...secim, rol: rol as RehberRol }); }}
+          <Tabs value={secim.rol} onChange={(rol) => { if (rol) sec({ ...secim, rol: rol as Sekme }); }}
             keepMounted={false} unstyled classNames={siniflar}>
             <Tabs.List aria-label="Çalışma rolü">
-              {ROLLER.map((p) => <Tabs.Tab key={p.id} value={p.id}>{KISA_ADLAR[p.id]}</Tabs.Tab>)}
+              {SEKMELER.map((p) => <Tabs.Tab key={p.id} value={p.id}>{KISA_ADLAR[p.id]}</Tabs.Tab>)}
             </Tabs.List>
             {/* Tanıtım dosyaları dört rolü de anlatır. Bu yüzden bölüm bütün rol sekmelerinde aynıdır. */}
             <TanitimDosyalari proje={secim.proje} />
+            <OnboardingDosyalari proje={secim.proje} sekme={secim.rol} />
             {ROLLER.map((p) => <Tabs.Panel key={p.id} value={p.id}>
               {/* Kullanıcı kararı 17 Kasım 2026 Salı: önce seçenekler ve kararlar, sonra iş sırası gelir. */}
-              <KazancPlaniBolumu proje={secim.proje} rol={secim.rol} />
-              {etkinBelge ? <PolitikaAkisi key={secili} proje={secim.proje} rol={secim.rol} olustur={etkinBelge} />
+              <KazancPlaniBolumu proje={secim.proje} rol={p.id} />
+              {etkinBelge ? <PolitikaAkisi key={secili} proje={secim.proje} rol={p.id} olustur={etkinBelge} />
                 : hata === secili ? <div className="pol-yukleme" role="alert">
                   <p>Rehber yüklenemedi. İnternet bağlantınızı kontrol edin.</p>
                   <button className="pol-sekme" type="button" onClick={() => window.location.reload()}>Sayfayı yeniden yükle</button>
                 </div> : <p className="pol-yukleme" role="status">{proje.ad} rehberi yükleniyor.</p>}
             </Tabs.Panel>)}
+            <Tabs.Panel value="crm">{null}</Tabs.Panel>
           </Tabs>
         </Tabs.Panel>)}
       </Tabs>

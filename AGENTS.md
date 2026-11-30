@@ -1752,6 +1752,13 @@ ayar değişince sayfalar farklı gelir gösteriyordu. Kullanıcı 14 Kasım 202
   Bağlantı gerçek `<a href download>` öğesidir. Adres `import.meta.env.BASE_URL` ile kurulur.
 - `tests/politika-indirme.spec.ts` bağlantıları, proje değişimini, klavyeyi ve 320 px görünümü denetler.
   Aynı test listedeki her dosyanın `public/` altında olduğunu da denetler. Dosya eksikse test düşer.
+- Kullanıcı 30 Kasım 2026 Pazartesi günü beşinci sekmeyi istedi. Sekmenin adı "CRM masası" olur.
+  CRM masası sekmesinde rehber yoktur. Sekme yalnız indirme bölümlerini gösterir.
+- Her sekmede "Onboarding eğitim dosyaları" bölümü de vardır. Bölüm iki dosya indirtir: el kitapçığı ve sunum.
+  Çözüm ortağı, mevcut müşteri ve marka elçisi iş ortakları belgesini indirir.
+  Kadrolu uzman satış uzmanı belgesini indirir. CRM masası kendi belgesini indirir.
+  Liste `onboardingDosyalari` adıyla aynı dosyadadır. Bölüm `src/components/OnboardingDosyalari.tsx` dosyasıdır.
+  `tests/politika-onboarding-indirme.spec.ts` bu bağlantıları denetler.
 - Segika seti 24 Kasım 2026 Salı günü 2. revizyonla yenilendi. Üç dosyada da 12 sayfa vardır.
   İlk sayfa fotoğraflı kapaktır. Fotoğrafın kaynağı ve lisansı `brosur/segika/README.md` dosyasındadır.
 - Segika örnekleri 100 çalışan üzerinden kurulur. Aylık fiyatlar 6.250 TL, 5.400 TL ve 8.900 TL'dir.

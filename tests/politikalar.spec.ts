@@ -24,7 +24,7 @@ for (const proje of projeler) for (const rol of roller) {
     for (const id of ['gorev', 'is-akisi', 'hedef-kitle', 'kazanc', 'sorunlar', 'anlasma']) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(page.getByRole('tablist', { name: 'Çalışma rolü' }).getByRole('tab')).toHaveCount(4);
+    await expect(page.getByRole('tablist', { name: 'Çalışma rolü' }).getByRole('tab')).toHaveCount(5);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
