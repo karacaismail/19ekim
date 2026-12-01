@@ -291,7 +291,27 @@
       el('div', { sinif: 'sekme-panel', id: 'set-panel', role: 'tabpanel', 'aria-labelledby': `sekme-${set.id}` },
         el('p', { metin: set.ozet }),
         set.kitle ? kitleCiz(set.kitle) : null,
-        alanListesi(x, set.alanlar, `set:${set.id}`)));
+        alanListesi(x, set.alanlar, `set:${set.id}`),
+        olcumCiz(set.olcum)));
+  }
+
+  /* ---------- Ölçüm ve deneme planı (yalnız verisi olan setlerde) ---------- */
+  function olcumCiz(o) {
+    if (!o) return null;
+    const liste = (ad, ogeler, numarali) => el(numarali ? 'ol' : 'ul', { 'aria-label': ad }, ogeler);
+    return el('section', { sinif: 'olcum', 'aria-labelledby': 'olcum-b' },
+      el('h3', { id: 'olcum-b', metin: o.baslik }),
+      el('p', { metin: o.anaOlcu }),
+      el('p', { metin: o.uygunBasvuru }),
+      el('p', { metin: o.sifirKurali }),
+      el('h4', { metin: 'Karar kuralları' }),
+      liste('Karar kuralları', o.kararlar.map((k) => el('li', { metin: k }))),
+      el('h4', { metin: '7 günlük deneme' }),
+      el('p', { metin: o.deneme }),
+      liste('Deneme takvimi', o.takvim.map((t) => el('li', { metin: t })), true),
+      el('p', { metin: o.ornekNotu }),
+      el('h4', { metin: 'Yayından önce bitecek işler' }),
+      liste('Yayından önce bitecek işler', o.isler.map((i) => el('li', {}, el('span', { sinif: 'sorumlu', metin: `Sorumlu: ${i.sorumlu}. ` }), i.is)), true));
   }
 
   /* ---------- Kitle paneli ve yarıçap çizimi ---------- */
@@ -392,7 +412,9 @@
       el('h4', { metin: `Başvuru formu: ${f.ad}` }),
       el('p', { metin: `Form türü: ${f.tur}` }),
       f.giris ? el('p', { metin: `Giriş metni: ${f.giris}` }) : null,
-      el('ol', {}, (f.sorular ?? []).map((s) => el('li', {}, el('span', { metin: s.soru }), s.secenekler ? el('span', { sinif: 'secenekler', metin: ` Seçenekler: ${s.secenekler.join(', ')}.` }) : el('span', { sinif: 'secenekler', metin: ` Yanıt türü: ${s.tur}.` })))),
+      el('ol', {}, (f.sorular ?? []).map((s) => el('li', {}, el('span', { metin: s.soru }), s.secenekler ? el('span', { sinif: 'secenekler', metin: ` Seçenekler: ${s.secenekler.join(', ')}.` }) : el('span', { sinif: 'secenekler', metin: ` Yanıt türü: ${s.tur}.` }), s.istegeBagli ? el('span', { sinif: 'secenekler', metin: ' Bu soru isteğe bağlıdır.' }) : null))),
+      f.sormayin ? el('div', {}, el('p', { metin: 'Formda şu bilgileri sormayın. Bu bilgiler ilk başvuru için gerekmez. Kişisel verileri koruma kanunu gereksiz bilgi toplamayı yasaklar.' }),
+        el('ul', { 'aria-label': 'Formda sormayın' }, f.sormayin.map((m) => el('li', { metin: m })))) : null,
       f.gizlilik ? el('p', { metin: `Gizlilik: ${f.gizlilik}` }) : null,
       f.onay ? el('p', { metin: f.onay }) : null,
       f.bitis ? el('p', { metin: `Bitiş ekranı: ${f.bitis}` }) : null);

@@ -55,6 +55,18 @@ Bazı alanlarda `durum` bilgisi de vardır. Durum üç değer alır:
 - Bütçeler başlangıç varsayımıdır. İlk 7 günden sonra gerçek maliyete göre değişir.
 - İlçe uzaklıkları kuş uçuşudur. Yol süresi ölçülmedi.
 
+## CRM setlerindeki ek bilgiler
+
+İki CRM setinde ölçüm ve deneme planı vardır. Bu setler Segika'nın `crm-cagri` ve iStoc'un `crm-masasi` setidir.
+Bu bilgileri `crm-ek-veri.mjs` betiği ekler. Betik formlara yeni sorular da ekler.
+Betiği değiştirdikten sonra şu komutları çalıştırın:
+
+```bash
+node brosur/meta-reklam/crm-ek-veri.mjs && node brosur/meta-reklam/siteye-kopyala.mjs
+```
+
+`tests/meta-reklam-crm.spec.ts` bu bölümleri denetler.
+
 ## Sitede yayın
 
 Plan sitede `/19ekim/meta-reklam/` adresindedir. Rehber sayfasındaki "Reklam planı" bağlantısı bu adrese gider.

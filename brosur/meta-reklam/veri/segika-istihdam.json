@@ -266,7 +266,7 @@
             "Yarıçap: 15 km",
             "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
           ],
-          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın. Türkiye hesabındaki en küçük yarıçap henüz görülmedi. Meta 15 km sınırını Avrupa için yazıyor. Sınırı yayından önce hesapta doğrulayın.",
           "kaynak": [
             "plazaOsm",
             "osmBina",
@@ -314,9 +314,14 @@
             "Çağrı merkezi",
             "Müşteri hizmetleri",
             "Telefonla satış",
-            "Satış"
+            "Satış",
+            "Call center",
+            "Telesales",
+            "Inside sales",
+            "Appointment setting",
+            "Customer service"
           ],
-          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Bulunmayanı atlayın.",
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Bulunmayanı atlayın. İngilizce adlar ekran İngilizceyse aranır. Bu adlar Meta’da henüz denenmedi.",
           "kaynak": [
             "metaKitle",
             "onetMusteri",
@@ -358,7 +363,7 @@
           "id": "cagri-gorsel",
           "baslik": "Reklam 1: Tek görsel",
           "onizleme": {
-            "birincilMetin": "Çağrı merkezi veya telefonla satış deneyimi olanlar için masa başı iş. İşverenleri arar, Segika için ürün tanıtımı randevusu ayarlarsınız. Günlük hedef 60 arama ve 3 randevudur. Segika, SGK teşviklerini izleyen bir yazılımdır. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+            "birincilMetin": "Çağrı merkezi veya telefonla satış deneyimi olanlar için masa başı iş. İşverenleri arar, Segika için ürün tanıtımı randevusu ayarlarsınız. Bu iş yalnız veri girişi değildir. Günlük hedef 60 arama ve 3 randevudur. Segika, SGK teşviklerini izleyen bir yazılımdır. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
             "baslik": "CRM uzmanı arıyoruz",
             "aciklama": "Masa başı iş. Maaş + SGK.",
             "dugme": "Şimdi Başvur",
@@ -388,7 +393,7 @@
             {
               "ekran": "Birincil metin",
               "ingilizce": "Primary text",
-              "deger": "Çağrı merkezi veya telefonla satış deneyimi olanlar için masa başı iş. İşverenleri arar, Segika için ürün tanıtımı randevusu ayarlarsınız. Günlük hedef 60 arama ve 3 randevudur. Segika, SGK teşviklerini izleyen bir yazılımdır. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+              "deger": "Çağrı merkezi veya telefonla satış deneyimi olanlar için masa başı iş. İşverenleri arar, Segika için ürün tanıtımı randevusu ayarlarsınız. Bu iş yalnız veri girişi değildir. Günlük hedef 60 arama ve 3 randevudur. Segika, SGK teşviklerini izleyen bir yazılımdır. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
               "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
               "kopyala": true
             },
@@ -429,7 +434,7 @@
           "form": {
             "ad": "Segika CRM uzmanı başvurusu",
             "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
-            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız. Bu iş yalnız veri girişi değildir.",
             "sorular": [
               {
                 "soru": "Ad soyad",
@@ -448,6 +453,7 @@
                 "secenekler": [
                   "Çağrı merkezi",
                   "Telefonla satış",
+                  "Randevu veya satış destek",
                   "Bordro veya puantaj",
                   "Muhasebe",
                   "İnsan kaynakları",
@@ -481,8 +487,37 @@
                 "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
                 "secenekler": [
                   "Evet",
+                  "Görüşmede konuşmak istiyorum",
                   "Hayır"
                 ]
+              },
+              {
+                "soru": "Bu görevin hangi işine daha yakınsınız?",
+                "secenekler": [
+                  "Telefonla yeni müşteri görüşmesi yapmak",
+                  "Randevu planlamak",
+                  "Görüşmeleri sisteme kaydetmek",
+                  "Görevi görüşmede öğrenmek istiyorum"
+                ]
+              },
+              {
+                "soru": "İSTOÇ’a tek yön ulaşımınız yaklaşık kaç dakika sürer?",
+                "secenekler": [
+                  "30 dakikaya kadar",
+                  "31 ile 45 dakika",
+                  "46 ile 60 dakika",
+                  "60 dakikadan fazla",
+                  "Henüz bilmiyorum"
+                ]
+              },
+              {
+                "soru": "Sizi hangi saatte arayabiliriz?",
+                "secenekler": [
+                  "09:00 – 12:00",
+                  "12:00 – 15:00",
+                  "15:00 – 18:00"
+                ],
+                "istegeBagli": true
               }
             ],
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
@@ -491,7 +526,17 @@
               "kvkkAydinlatma"
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
-            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız.",
+            "sormayin": [
+              "T.C. kimlik numarası",
+              "Doğum tarihi",
+              "Cinsiyet",
+              "Medeni durum",
+              "Sağlık bilgisi",
+              "Tam ev adresi",
+              "Banka hesabı",
+              "Özgeçmiş dosyası"
+            ]
           },
           "gorsel": {
             "kitle": "Çağrı merkezi veya telefonla satış deneyimi olan kişiler görür.",
@@ -512,7 +557,7 @@
           "id": "cagri-reels",
           "baslik": "Reklam 2: Kısa video (Reels)",
           "onizleme": {
-            "birincilMetin": "CRM masasında bir gün: sabah liste, gün içinde aramalar, akşam randevu özeti. Masa başı, maaşlı ve SGK’lı iş. Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
+            "birincilMetin": "CRM masasında bir gün: sabah liste, gün içinde aramalar, akşam randevu özeti. Masa başı, maaşlı ve SGK’lı iş. Bu iş yalnız veri girişi değildir. Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
             "baslik": "CRM masasında bir gün",
             "aciklama": "Ofis İstoç’ta.",
             "dugme": "Şimdi Başvur",
@@ -542,7 +587,7 @@
             {
               "ekran": "Birincil metin",
               "ingilizce": "Primary text",
-              "deger": "CRM masasında bir gün: sabah liste, gün içinde aramalar, akşam randevu özeti. Masa başı, maaşlı ve SGK’lı iş. Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
+              "deger": "CRM masasında bir gün: sabah liste, gün içinde aramalar, akşam randevu özeti. Masa başı, maaşlı ve SGK’lı iş. Bu iş yalnız veri girişi değildir. Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
               "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
               "kopyala": true
             },
@@ -583,7 +628,7 @@
           "form": {
             "ad": "Segika CRM uzmanı başvurusu",
             "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
-            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız. Bu iş yalnız veri girişi değildir.",
             "sorular": [
               {
                 "soru": "Ad soyad",
@@ -602,6 +647,7 @@
                 "secenekler": [
                   "Çağrı merkezi",
                   "Telefonla satış",
+                  "Randevu veya satış destek",
                   "Bordro veya puantaj",
                   "Muhasebe",
                   "İnsan kaynakları",
@@ -635,8 +681,37 @@
                 "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
                 "secenekler": [
                   "Evet",
+                  "Görüşmede konuşmak istiyorum",
                   "Hayır"
                 ]
+              },
+              {
+                "soru": "Bu görevin hangi işine daha yakınsınız?",
+                "secenekler": [
+                  "Telefonla yeni müşteri görüşmesi yapmak",
+                  "Randevu planlamak",
+                  "Görüşmeleri sisteme kaydetmek",
+                  "Görevi görüşmede öğrenmek istiyorum"
+                ]
+              },
+              {
+                "soru": "İSTOÇ’a tek yön ulaşımınız yaklaşık kaç dakika sürer?",
+                "secenekler": [
+                  "30 dakikaya kadar",
+                  "31 ile 45 dakika",
+                  "46 ile 60 dakika",
+                  "60 dakikadan fazla",
+                  "Henüz bilmiyorum"
+                ]
+              },
+              {
+                "soru": "Sizi hangi saatte arayabiliriz?",
+                "secenekler": [
+                  "09:00 – 12:00",
+                  "12:00 – 15:00",
+                  "15:00 – 18:00"
+                ],
+                "istegeBagli": true
               }
             ],
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
@@ -645,7 +720,17 @@
               "kvkkAydinlatma"
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
-            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız.",
+            "sormayin": [
+              "T.C. kimlik numarası",
+              "Doğum tarihi",
+              "Cinsiyet",
+              "Medeni durum",
+              "Sağlık bilgisi",
+              "Tam ev adresi",
+              "Banka hesabı",
+              "Özgeçmiş dosyası"
+            ]
           },
           "gorsel": {
             "kitle": "Telefonla satış deneyimi olan kişiler görür. Bu kişiler masa başı iş arar.",
@@ -662,7 +747,69 @@
             ]
           }
         }
-      ]
+      ],
+      "olcum": {
+        "baslik": "Ölçüm ve deneme planı",
+        "anaOlcu": "Ana ölçü uygun başvuru başına maliyettir. Formül şöyledir: harcama ÷ uygun başvuru sayısı.",
+        "uygunBasvuru": "Uygun başvuru, görevi anlayan ve ilgili bir iş örneği verebilen adayın başvurusudur. Ucuz başvuru tek başına başarı sayılmaz.",
+        "sifirKurali": "Uygun başvuru sayısı sıfırsa sonuca 0 yazmayın. Sonuca “Hesaplanamadı” yazın.",
+        "kararlar": [
+          "Harcama var ama başvuru kaydı gelmiyorsa seti durdurun. Sonra formu ve kayıt aktarımını düzeltin.",
+          "Adaylar işi sürekli yanlış anlıyorsa reklam metnindeki görev tanımını düzeltin.",
+          "Başvurular ucuz ama uygun aday yoksa bütçeyi artırmayın.",
+          "Uygun aday görüşmeye gelmiyorsa ulaşımı, saatleri ve dönüş süresini gözden geçirin.",
+          "Yedi günde yeterli başvuru birikmezse kazanan seçmeyin. Süreyi veya bütçeyi artırın."
+        ],
+        "deneme": "Deneme 7 gün sürer. Karşılaştırdığınız setlere eşit bütçe verin. Konum, form ve süre aynı kalsın. Hesapta A/B testi varsa karşılaştırmayı A/B testiyle yapın. A/B testi, iki seçeneğin sonuçlarını ayrı kitlelerde karşılaştırır.",
+        "takvim": [
+          "Yayından sonraki 1. gün: Başvuruların geldiğini kontrol edin. Başvurular Başvuru Merkezine ve CRM programına gelmeli.",
+          "Yayından sonraki 3. gün: Yanlış role yapılan başvuruları ayıklayın.",
+          "Yayından sonraki 7. gün: Setlerin uygun başvuru başına maliyetini karşılaştırın."
+        ],
+        "ornekNotu": "Her sette en az 10 başvuruyu inceleyin. Bu sayı kesin sonuç vermez. Yalnız ilk yorum için bir alt sınırdır.",
+        "isler": [
+          {
+            "sorumlu": "İnsan kaynakları",
+            "is": "Başvuruları karşılayacak kişiyi atayın."
+          },
+          {
+            "sorumlu": "İnsan kaynakları",
+            "is": "Maaşı, net veya brüt olduğunu ve prim modelini yazın."
+          },
+          {
+            "sorumlu": "İnsan kaynakları",
+            "is": "Açık kadro sayısını ve işe başlama tarihini belirleyin. Molaları ve yan hakları yazın."
+          },
+          {
+            "sorumlu": "Hukuk danışmanı",
+            "is": "Başvuru aydınlatma metnini ve veri kullanım dayanağını hazırlayın."
+          },
+          {
+            "sorumlu": "İşletme sahibi",
+            "is": "Deneme bütçesini ve yayın tarihini onaylayın."
+          },
+          {
+            "sorumlu": "İçerik sorumlusu",
+            "is": "Gerçek görselleri hazırlayın. Görselde görünen kişilerden yazılı izin alın."
+          },
+          {
+            "sorumlu": "Reklam sorumlusu",
+            "is": "Kategoriyi, yarıçap sınırını ve alan adlarını reklam hesabında doğrulayın."
+          },
+          {
+            "sorumlu": "Reklam sorumlusu",
+            "is": "Meta önizlemelerinde metni, formu ve bağlantıyı inceleyin."
+          },
+          {
+            "sorumlu": "Operasyon sorumlusu",
+            "is": "Plazanın gerçek girişini, katı ve ofis numarasını doğrulayın."
+          },
+          {
+            "sorumlu": "Reklam sorumlusu ve mali müşavir",
+            "is": "Konum ücretini ve vergileri gerçek fatura bilgisiyle hesaplayın."
+          }
+        ]
+      }
     },
     {
       "id": "crm-bordro",

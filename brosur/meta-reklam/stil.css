@@ -315,3 +315,11 @@ main > *, .bolum > *, .sekme-panel > *, .kitle > *, .reklam > * { min-inline-siz
 .prompt-ad { font-weight: var(--kalinlik-orta); }
 .prompt pre { margin: 0; padding: var(--b-3); border-radius: var(--yaricap-1); background: var(--renk-yuzey-2); font-family: var(--yazi); font-size: var(--boy-kucuk); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .prompt .dugme { justify-self: start; }
+
+/* CRM setlerindeki ölçüm ve deneme planı */
+.olcum { display: grid; gap: var(--b-3); margin-block-start: var(--b-5); padding: var(--b-4); border-radius: var(--yaricap-2); background: var(--renk-yuzey); }
+.olcum h3, .olcum h4 { margin: 0; }
+.olcum h4 { font-size: var(--boy-govde); margin-block-start: var(--b-2); }
+.olcum p { margin: 0; }
+.olcum ol, .olcum ul, .form ul { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--b-2); }
+.olcum .sorumlu { font-weight: var(--kalinlik-guclu); }
