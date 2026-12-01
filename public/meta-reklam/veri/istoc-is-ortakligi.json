@@ -1,0 +1,1069 @@
+{
+  "surum": 1,
+  "hazirlanma": "30 Kasım 2026 Pazartesi",
+  "proje": {
+    "id": "istoc",
+    "ad": "iStoc (Thoptan)",
+    "marka": "Thoptan"
+  },
+  "kampanya": {
+    "id": "istoc-ortaklik",
+    "oncelik": 2,
+    "baslik": "iStoc iş ortakları",
+    "ozet": "Bu kampanya bağımsız iş ortağı arar. Üç persona vardır: danışman ve hizmet firması, marka elçisi, mevcut müşteri. Ortaklar şirketin çalışanı değildir. Bu kampanya istihdam kampanyası oturduktan sonra açılır.",
+    "alanlar": [
+      {
+        "ekran": "Satın alma türü",
+        "ingilizce": "Buying type",
+        "deger": "Açık artırma",
+        "neden": "Açık artırma küçük bütçeyle çalışır. Rezervasyon türü büyük bilinirlik kampanyaları içindir.",
+        "secenekler": [
+          "Rezervasyon"
+        ]
+      },
+      {
+        "ekran": "Kampanya amacı",
+        "ingilizce": "Campaign objective",
+        "deger": "Potansiyel müşteriler",
+        "neden": "Amaç form doldurtmaktır. Bu amaç başvuru toplamak için kurulmuştur.",
+        "secenekler": [
+          "Trafik",
+          "Etkileşim",
+          "Bilinirlik"
+        ]
+      },
+      {
+        "ekran": "Özel reklam kategorileri",
+        "ingilizce": "Special ad categories",
+        "deger": "Seçmeyin",
+        "neden": "Bu reklam maaşlı iş ilanı değildir. Bağımsız iş ortaklığı davetidir. Yine de Meta’nın gelir fırsatı kuralı geçerlidir. Reklam iş modelini açıkça anlatmalıdır. Kazanç garantisi verilmez.",
+        "kaynak": [
+          "metaGercekdisi"
+        ]
+      },
+      {
+        "ekran": "Kampanya adı",
+        "ingilizce": "Campaign name",
+        "deger": "2026-12 | iStoc | İş ortaklığı | Lead",
+        "neden": "Ad şu sırayla yazılır: ay, proje, iş, amaç. Raporlarda kampanyalar bu sırayla dizilir.",
+        "kopyala": true
+      },
+      {
+        "ekran": "Advantage+ kampanya bütçesi",
+        "ingilizce": "Advantage+ campaign budget",
+        "deger": "Kapalı",
+        "neden": "İlk 2 hafta her persona kendi bütçesiyle denenir. Böylece hangi kitlenin daha ucuz ve iyi başvuru getirdiği görülür. Sonra bu ayarı açabilirsiniz.",
+        "secenekler": [
+          "Açık"
+        ]
+      },
+      {
+        "ekran": "Teklif stratejisi",
+        "ingilizce": "Bid strategy",
+        "deger": "En yüksek hacim",
+        "neden": "Başvuru maliyeti henüz bilinmiyor. Maliyet hedefi koymak için önce gerçek maliyet ölçülmelidir.",
+        "secenekler": [
+          "Sonuç başına maliyet hedefi",
+          "Teklif sınırı"
+        ]
+      },
+      {
+        "ekran": "A/B testi",
+        "ingilizce": "A/B test",
+        "deger": "Kapalı",
+        "neden": "Reklam setleri zaten ayrı kitleleri karşılaştırır. Resmî A/B testi 2. haftadan sonra metin denemesi için açılabilir."
+      },
+      {
+        "ekran": "Kampanya harcama sınırı",
+        "ingilizce": "Campaign spending limit",
+        "deger": "30.000 TL",
+        "neden": "Bu sınır bir varsayımdır. Sınır, bütçe hatasında aşırı harcamayı durdurur. Sınırı ilk ayın planlanan toplam bütçesine göre değiştirin.",
+        "secenekler": [
+          "Sınır yok"
+        ],
+        "durum": "oneri"
+      },
+      {
+        "ekran": "Açılış sırası",
+        "ingilizce": "Launch order",
+        "deger": [
+          "1. hafta: Yalnız 1. öncelikli reklam setlerini açın.",
+          "2. hafta: Sonuçlara bakın. Sonra 2. öncelikli setleri açın.",
+          "Bütün setleri aynı gün açmayın."
+        ],
+        "neden": "Küçük bütçe çok sete bölünürse hiçbir set öğrenme dönemini bitiremez. Önce az sayıda seti deneyin. Sonra iyi sonuç veren yönde genişleyin.",
+        "durum": "oneri"
+      }
+    ]
+  },
+  "reklamSetleri": [
+    {
+      "id": "cozum",
+      "oncelik": 1,
+      "baslik": "Toptancıya hizmet veren firmalar",
+      "ozet": "Bu set toptancıya ve üreticiye hizmet veren firmaları hedefler. Örnekler katalog stüdyosu, ihracat danışmanı, kasa veya muhasebe yazılımı bayisi, lojistik ve gümrük firmasıdır. Bu firmalar müşterisine iStoc’u önerebilir.",
+      "kitle": {
+        "yas": "25 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Toptan ticaret",
+          "İhracat",
+          "E-ihracat",
+          "Lojistik",
+          "Gümrük",
+          "Ürün fotoğrafçılığı",
+          "Küçük işletme sahipleri"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "iStoc | Danışman ve hizmet firması | Toptancıya hizmet veren firmalar",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 300 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "Türkiye",
+            "Konum türü: “Bu konumda yaşayan kişiler”"
+          ],
+          "neden": "Ortak işini kendi şehrinde yapar. Ofise gelmesi gerekmez. Bu yüzden bütün Türkiye hedeflenir. Satış İstanbul’da yoğunlaşırsa konumu İstanbul’a daraltın.",
+          "kaynak": []
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "25 – 65+",
+          "neden": "Bu reklam iş ilanı değildir. Yaş sınırı yine de geniş tutulur. Ortağın deneyimi yaştan daha önemlidir."
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "Ortaklık işi cinsiyete bağlı değildir."
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Toptan ticaret",
+            "İhracat",
+            "E-ihracat",
+            "Lojistik",
+            "Gümrük",
+            "Ürün fotoğrafçılığı",
+            "Küçük işletme sahipleri"
+          ],
+          "neden": "Bu adlar ilgi alanı ve davranış önerisidir. Ads Manager’da arayın. “Küçük işletme sahipleri” davranışı Türkiye’de var mı, doğrulanamadı.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "cozum-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Toptancıya veya üreticiye hizmet veriyorsanız iStoc’u müşterinize önerebilirsiniz. iStoc ürünleri alıcıya dijital katalogla gösterir. Satışı siz kapatırsanız kurulumu ve ilk eğitimi siz yaparsınız. Kazancınızı şirkete fatura keserek alırsınız. Koşullar kılavuzda yazılıdır. Kazanç garantisi yoktur.",
+            "baslik": "iStoc çözüm ortağı olun",
+            "aciklama": "Koşullar kılavuzda yazılıdır.",
+            "dugme": "Daha Fazla Bilgi Al",
+            "gorselFikri": "Bir katalog stüdyosunda ürün çekimi ve yanında tablette iStoc kataloğu. Gerçek çekim.",
+            "gorselYazisi": "Müşterinize bir hizmet daha sunun."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İş ortaklığı | Lead | cozum-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Bir katalog stüdyosunda ürün çekimi ve yanında tablette iStoc kataloğu. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Toptancıya veya üreticiye hizmet veriyorsanız iStoc’u müşterinize önerebilirsiniz. iStoc ürünleri alıcıya dijital katalogla gösterir. Satışı siz kapatırsanız kurulumu ve ilk eğitimi siz yaparsınız. Kazancınızı şirkete fatura keserek alırsınız. Koşullar kılavuzda yazılıdır. Kazanç garantisi yoktur.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "iStoc çözüm ortağı olun",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Koşullar kılavuzda yazılıdır.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Daha Fazla Bilgi Al",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Learn more” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc çözüm ortaklığı görüşmesi",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İş ortaklığı | Lead&utm_content=cozum-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc çözüm ortaklığı görüşmesi",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Firmanız hangi hizmeti veriyor?",
+                "secenekler": [
+                  "Katalog veya ürün çekimi",
+                  "İhracat danışmanlığı",
+                  "Yazılım veya kasa sistemi",
+                  "Lojistik veya gümrük",
+                  "Diğer"
+                ]
+              },
+              {
+                "soru": "Kaç toptancı veya üreticiye hizmet veriyorsunuz?",
+                "secenekler": [
+                  "1 – 10",
+                  "11 – 50",
+                  "51 – 200",
+                  "200’den fazla"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/istoc/istoc-is-ortakligi-el-kitapcigi.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elci",
+      "oncelik": 2,
+      "baslik": "Ticaret ve e-ihracat içerik üreticileri",
+      "ozet": "Bu set ticaret, toptan satış ve e-ihracat üzerine içerik üreten kişileri hedefler. Elçi iStoc’u kendi kitlesine anlatır. İlgilenen satıcıyı şirkete yönlendirir. Elçi paylaşımında “Reklam” etiketini kullanır.",
+      "kitle": {
+        "yas": "21 – 55",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "E-ihracat",
+          "E-ticaret",
+          "Girişimcilik",
+          "Toptan ticaret",
+          "Facebook sayfa yöneticileri"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "iStoc | Marka elçisi | Ticaret ve e-ihracat içerik üreticileri",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 200 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "Türkiye",
+            "Konum türü: “Bu konumda yaşayan kişiler”"
+          ],
+          "neden": "Ortak işini kendi şehrinde yapar. Ofise gelmesi gerekmez. Bu yüzden bütün Türkiye hedeflenir. Satış İstanbul’da yoğunlaşırsa konumu İstanbul’a daraltın.",
+          "kaynak": []
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "21 – 55",
+          "neden": "Bu reklam iş ilanı değildir. Yaş sınırı yine de geniş tutulur. Ortağın deneyimi yaştan daha önemlidir."
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "Ortaklık işi cinsiyete bağlı değildir."
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "E-ihracat",
+            "E-ticaret",
+            "Girişimcilik",
+            "Toptan ticaret",
+            "Facebook sayfa yöneticileri"
+          ],
+          "neden": "Bu adlar ilgi alanı ve davranış önerisidir. Ads Manager’da arayın. “Facebook sayfa yöneticileri” davranışı Türkiye’de var mı, doğrulanamadı.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        },
+        {
+          "ekran": "Ortaklık reklamı",
+          "ingilizce": "Partnership ad",
+          "deger": "Elçi seçildikten sonra açın.",
+          "neden": "Ortaklık reklamı elçinin hesabından “Ücretli ortaklık” etiketiyle yayınlanır. Bu etiket yasal reklam etiketini tamamlar.",
+          "kaynak": [
+            "etkileyici"
+          ]
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "elci-reels",
+          "baslik": "Reklam 1: Kısa video (Reels)",
+          "onizleme": {
+            "birincilMetin": "Ticaret ve e-ihracat üzerine içerik üretiyorsanız iStoc marka elçisi olabilirsiniz. iStoc’u kitlenize anlatırsınız. İlgilenen satıcıları şirkete yönlendirirsiniz. Bu bir iş veya maaş teklifi değildir. Koşullar kılavuzda yazılıdır.",
+            "baslik": "iStoc marka elçisi olun",
+            "aciklama": "Kazanç garantisi yoktur.",
+            "dugme": "Daha Fazla Bilgi Al",
+            "gorselFikri": "Bir içerik üreticisi toptancı çarşısında telefonla iStoc kataloğunu gösteriyor. Altyazılı, gerçek çekim.",
+            "gorselYazisi": "Kitlenize işine yarayan bir araç gösterin."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İş ortaklığı | Lead | elci-reels",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Video, 9:16 dikey, 15 – 30 saniye, altyazılı",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Bir içerik üreticisi toptancı çarşısında telefonla iStoc kataloğunu gösteriyor. Altyazılı, gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Ticaret ve e-ihracat üzerine içerik üretiyorsanız iStoc marka elçisi olabilirsiniz. iStoc’u kitlenize anlatırsınız. İlgilenen satıcıları şirkete yönlendirirsiniz. Bu bir iş veya maaş teklifi değildir. Koşullar kılavuzda yazılıdır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "iStoc marka elçisi olun",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Kazanç garantisi yoktur.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Daha Fazla Bilgi Al",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Learn more” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc marka elçiliği görüşmesi",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İş ortaklığı | Lead&utm_content=elci-reels",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc marka elçiliği görüşmesi",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Hangi kanalda içerik üretiyorsunuz?",
+                "secenekler": [
+                  "Instagram",
+                  "YouTube",
+                  "TikTok",
+                  "LinkedIn",
+                  "Diğer"
+                ]
+              },
+              {
+                "soru": "Hesabınızın adresi",
+                "tur": "Kısa yanıt"
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/istoc/istoc-is-ortakligi-el-kitapcigi.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tavsiye",
+      "oncelik": 3,
+      "baslik": "iStoc kullanan satıcılar",
+      "ozet": "Bu set iStoc’u zaten kullanan satıcıları hedefler. Satıcı çevresindeki bir işletmeyi şirketle tanıştırır. Ödül nakit değildir. Ödül iStoc bedelinden indirimdir.",
+      "kitle": {
+        "yas": "25 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Özel kitle: iStoc müşteri listesi",
+          "Özel kitle: Son 180 günde sayfayla etkileşen kişiler"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "iStoc | Mevcut müşteri | iStoc kullanan satıcılar",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 100 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Özel kitle",
+          "ingilizce": "Custom audience",
+          "deger": [
+            "Müşteri listesi: iStoc kullanan satıcıların telefon ve e-postası",
+            "Son 180 günde Facebook sayfası veya Instagram hesabıyla etkileşen kişiler"
+          ],
+          "neden": "Bu kişiler iStoc’u tanır. Tanıştırma için en uygun kişiler onlardır. Liste küçükse reklam yayınlanmayabilir. Bu durumda tanıştırmayı e-posta ve telefonla isteyin.",
+          "kaynak": [
+            "kvkkAktarim",
+            "kvkkPazarlama"
+          ],
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "Türkiye"
+          ],
+          "neden": "Ortak işini kendi şehrinde yapar. Ofise gelmesi gerekmez. Bu yüzden bütün Türkiye hedeflenir. Satış İstanbul’da yoğunlaşırsa konumu İstanbul’a daraltın.",
+          "kaynak": []
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "25 – 65+",
+          "neden": "Bu reklam iş ilanı değildir. Yaş sınırı yine de geniş tutulur. Ortağın deneyimi yaştan daha önemlidir."
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "Ortaklık işi cinsiyete bağlı değildir."
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Özel kitle: iStoc müşteri listesi",
+            "Özel kitle: Son 180 günde sayfayla etkileşen kişiler"
+          ],
+          "neden": "Bu set ilgi alanı kullanmaz. Yalnız şirketin kendi listesini kullanır.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "tavsiye-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "iStoc’u kullanıyorsunuz. Çevrenizde iStoc’a uygun bir işletme varsa bizimle tanıştırın. Tanıştırdığınız işletme ödeme yaparsa iStoc bedelinizden indirim kazanırsınız. Ödül nakit değildir. Koşullar kılavuzda yazılıdır.",
+            "baslik": "Komşu dükkânı iStoc’la tanıştırın",
+            "aciklama": "Ödül iStoc bedelinden indirimdir.",
+            "dugme": "Kaydol",
+            "gorselFikri": "Aynı çarşıdaki iki dükkân sahibi sohbet ediyor. Birinin elinde iStoc kataloğu açık telefon var.",
+            "gorselYazisi": "İyi bir aracı komşunuzla paylaşın."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İş ortaklığı | Lead | tavsiye-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 1:1 kare (1080 × 1080 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Aynı çarşıdaki iki dükkân sahibi sohbet ediyor. Birinin elinde iStoc kataloğu açık telefon var.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "iStoc’u kullanıyorsunuz. Çevrenizde iStoc’a uygun bir işletme varsa bizimle tanıştırın. Tanıştırdığınız işletme ödeme yaparsa iStoc bedelinizden indirim kazanırsınız. Ödül nakit değildir. Koşullar kılavuzda yazılıdır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Komşu dükkânı iStoc’la tanıştırın",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Ödül iStoc bedelinden indirimdir.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Kaydol",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Sign up” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc tanıştırma",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İş ortaklığı | Lead&utm_content=tavsiye-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc tanıştırma",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Tanıştırmak istediğiniz işletmenin adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Bu işletme ne satıyor?",
+                "tur": "Kısa yanıt"
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/istoc/istoc-is-ortakligi-el-kitapcigi.pdf"
+          }
+        }
+      ]
+    }
+  ],
+  "uyarilar": [
+    {
+      "baslik": "Kazanç garantisi yazılmaz",
+      "metin": "Meta, gelir fırsatı reklamında iş modelinin tam anlatılmasını ister. “Kolay para” veya garantili kazanç yazılmaz. Kazanç koşulları için kılavuza bağlantı verin."
+    },
+    {
+      "baslik": "Bu reklam iş ilanı değildir",
+      "metin": "Metinde “iş”, “maaş” veya “kadro” kelimesini kullanmayın. Ortak şirketin çalışanı değildir. Ortaklık koşulları kılavuzda yazılıdır."
+    },
+    {
+      "baslik": "Marka elçisi reklamı etiketlenir",
+      "metin": "1 Ağustos 2026’dan beri etkileyici paylaşımında “Reklam” veya “Tanıtım” yazısı zorunludur. Yanına reklamverenin adı yazılır. Yazı kaydırmadan görünmelidir. Şirket elçinin bu kurala uymasından da sorumludur."
+    },
+    {
+      "baslik": "Mevcut müşteri listesi için izin gerekir",
+      "metin": "Müşteri listesini Meta’ya yüklemeden önce hukuk danışmanınıza sorun. Listedeki kişilerin verisi için KVKK dayanağı gerekir."
+    },
+    {
+      "baslik": "Aydınlatma metni gerekli",
+      "metin": "Form Facebook içinde doldurulur. Veri Meta’nın yurt dışındaki sunucularına gider. Bu durum KVKK’ya göre yurt dışına aktarımdır. Hukuk danışmanınızla aydınlatma metnini ve aktarım dayanağını hazırlayın."
+    },
+    {
+      "baslik": "Yayından önce tamamlanacaklar",
+      "metin": "Şu bilgiler henüz belli değil: gerçek Facebook sayfası ve Instagram hesabı, reklam hesabı ve para birimi, başvuruları arayacak kişi, aydınlatma metninin adresi, gerçek görseller ve kullanım izinleri. Bu bilgiler tamamlanmadan reklamı yayınlamayın."
+    },
+    {
+      "baslik": "Faturaya ek tutarlar gelir",
+      "metin": "İkincil kaynaklara göre Meta, Türkiye’de 1 Temmuz 2026’dan beri bütçenin %5’i kadar konum ücreti alır. Meta’nın yardım sayfası giriş istediği için oran birinci kaynaktan okunamadı. Yurt dışından alınan reklam hizmeti için %20 KDV’yi şirket kendisi beyan eder. Mali müşavirinizle tevkifat konusunu da kontrol edin."
+    },
+    {
+      "baslik": "İlgi alanlarını Ads Manager’da arayın",
+      "metin": "Meta, 15 Ocak 2026’da birçok ilgi alanını birleştirdi. Bu plandaki ilgi alanı adları önerilerdir. Her adı Ads Manager arama kutusunda arayın. Bulamazsanız en yakın adı seçin."
+    },
+    {
+      "baslik": "Hariç tutma artık yok",
+      "metin": "Meta, Ocak 2025’te ayrıntılı hedeflemede hariç tutmayı kaldırdı. Bu yüzden plan hariç tutma yerine metinle eleme kullanır."
+    }
+  ],
+  "kaynaklar": [
+    {
+      "id": "metaGercekdisi",
+      "ad": "Meta reklam standartları: Gerçekçi olmayan sonuçlar",
+      "url": "https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKisisel",
+      "ad": "Meta reklam standartları: Kişisel özellikler",
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaHaricKalkti",
+      "ad": "Meta: Ayrıntılı hedeflemede hariç tutma kaldırıldı (21 Ocak 2025)",
+      "url": "https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKonumUcreti",
+      "ad": "Webtekno: Meta Türkiye reklamlarına konum ücreti (24 Haziran 2026)",
+      "url": "https://www.webtekno.com/meta-turkiye-reklamlar-konum-ucreti-alacak-h218926.html",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaAdvantage",
+      "ad": "Meta geliştirici blogu: Advantage+ yapısı (13 Şubat 2026)",
+      "url": "https://developers.facebook.com/blog/post/2026/02/13/asc-and-aac-deprecation-mapi-v25/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "formRehber",
+      "ad": "Jon Loomer: Meta anında form rehberi",
+      "url": "https://www.jonloomer.com/instant-forms/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "etkileyici",
+      "ad": "Alomaliye: Sosyal medya reklamlarına yeni kurallar (1 Temmuz 2026)",
+      "url": "https://www.alomaliye.com/2026/07/01/sosyal-medya-ve-indirim-reklamlarina-yeni-kurallar/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "iys",
+      "ad": "Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik",
+      "url": "https://www.lexpera.com.tr/mevzuat/yonetmelikler/ticari-iletisim-ve-ticari-elektronik-iletiler-hakkinda-yonetmelik",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAktarim",
+      "ad": "KVKK: Yurt dışına aktarım",
+      "url": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkSozlesme",
+      "ad": "KVKK: Standart sözleşme bildirim modülü duyurusu",
+      "url": "https://www.kvkk.gov.tr/Icerik/8043/Standart-Sozlesme-Bildirim-Modulu-Hakkinda-Kamuoyu-Duyurusu",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "dhv",
+      "ad": "Alomaliye: Dijital hizmet vergisi 2026’da %5",
+      "url": "https://www.alomaliye.com/2025/12/25/dijital-hizmet-vergisi-orani-dusuruldu-2026-yilinda-yuzde-5-2027-yilinda-yuzde-2-5/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kdv",
+      "ad": "Muhasebenews: Yurt dışı reklam hizmetinde KDV",
+      "url": "https://www.muhasebenews.com/?p=160943",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAydinlatma",
+      "ad": "KVKK: Aydınlatma yükümlülüğü tebliği",
+      "url": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkPazarlama",
+      "ad": "KVKK: Üçüncü kişilerden alınan verinin pazarlamada kullanılması",
+      "url": "https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKitle",
+      "ad": "Meta: Advantage+ kitle",
+      "url": "https://eventsmanager.facebook.com/business/ads/meta-advantage-plus/audience",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaNiyet",
+      "ad": "Meta geliştirici belgesi: Formda gözden geçirme adımı",
+      "url": "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/create/v2.6/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaButce",
+      "ad": "Meta: Bütçe türleri",
+      "url": "https://business-auth.facebook.com/business/ads/pricing",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    }
+  ]
+}

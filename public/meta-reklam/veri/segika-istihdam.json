@@ -1,0 +1,2069 @@
+{
+  "surum": 1,
+  "hazirlanma": "30 Kasım 2026 Pazartesi",
+  "proje": {
+    "id": "segika",
+    "ad": "Segika",
+    "marka": "Segika"
+  },
+  "kampanya": {
+    "id": "segika-istihdam",
+    "oncelik": 1,
+    "baslik": "Segika masa başı CRM uzmanı",
+    "ozet": "Bu kampanya Segika için masa başı pazarlama CRM uzmanı arar. Segika, işverenlerin SGK teşviklerini ve bordrosunu izleyen bir yazılımdır. CRM uzmanı işverenleri arar ve ürün tanıtımı için randevu ayarlar. İş maaşlı ve SGK’lıdır.",
+    "alanlar": [
+      {
+        "ekran": "Satın alma türü",
+        "ingilizce": "Buying type",
+        "deger": "Açık artırma",
+        "neden": "Açık artırma küçük bütçeyle çalışır. Rezervasyon türü büyük bilinirlik kampanyaları içindir.",
+        "secenekler": [
+          "Rezervasyon"
+        ]
+      },
+      {
+        "ekran": "Kampanya amacı",
+        "ingilizce": "Campaign objective",
+        "deger": "Potansiyel müşteriler",
+        "neden": "Amaç form doldurtmaktır. Bu amaç başvuru toplamak için kurulmuştur.",
+        "secenekler": [
+          "Trafik",
+          "Etkileşim",
+          "Bilinirlik"
+        ]
+      },
+      {
+        "ekran": "Özel reklam kategorileri",
+        "ingilizce": "Special ad categories",
+        "deger": [
+          "İş (Employment)",
+          "Ülke: Türkiye"
+        ],
+        "neden": "Bu reklam maaşlı bir iş ilanıdır. Meta iş ilanlarının bu kategoriyle açılmasını ister. Türkiye’de kısıtların zorunlu olup olmadığı doğrulanamadı. Ads Manager kısıt uygularsa kabul edin. Plan bu kısıtlarla da çalışacak biçimde kuruldu.",
+        "kaynak": [
+          "metaKategori",
+          "kategoriRehber",
+          "metaAyrimcilik"
+        ],
+        "durum": "hesapta-kontrol"
+      },
+      {
+        "ekran": "Kampanya adı",
+        "ingilizce": "Campaign name",
+        "deger": "2026-12 | Segika | İstihdam | Lead",
+        "neden": "Ad şu sırayla yazılır: ay, proje, iş, amaç. Raporlarda kampanyalar bu sırayla dizilir.",
+        "kopyala": true
+      },
+      {
+        "ekran": "Advantage+ kampanya bütçesi",
+        "ingilizce": "Advantage+ campaign budget",
+        "deger": "Kapalı",
+        "neden": "İlk 2 hafta her persona kendi bütçesiyle denenir. Böylece hangi kitlenin daha ucuz ve iyi başvuru getirdiği görülür. Sonra bu ayarı açabilirsiniz.",
+        "secenekler": [
+          "Açık"
+        ]
+      },
+      {
+        "ekran": "Teklif stratejisi",
+        "ingilizce": "Bid strategy",
+        "deger": "En yüksek hacim",
+        "neden": "Başvuru maliyeti henüz bilinmiyor. Maliyet hedefi koymak için önce gerçek maliyet ölçülmelidir.",
+        "secenekler": [
+          "Sonuç başına maliyet hedefi",
+          "Teklif sınırı"
+        ]
+      },
+      {
+        "ekran": "A/B testi",
+        "ingilizce": "A/B test",
+        "deger": "Kapalı",
+        "neden": "Reklam setleri zaten ayrı kitleleri karşılaştırır. Resmî A/B testi 2. haftadan sonra metin denemesi için açılabilir."
+      },
+      {
+        "ekran": "Kampanya harcama sınırı",
+        "ingilizce": "Campaign spending limit",
+        "deger": "45.000 TL",
+        "neden": "Bu sınır bir varsayımdır. Sınır, bütçe hatasında aşırı harcamayı durdurur. Sınırı ilk ayın planlanan toplam bütçesine göre değiştirin.",
+        "secenekler": [
+          "Sınır yok"
+        ],
+        "durum": "oneri"
+      },
+      {
+        "ekran": "Açılış sırası",
+        "ingilizce": "Launch order",
+        "deger": [
+          "1. hafta: Yalnız 1. öncelikli reklam setlerini açın.",
+          "2. hafta: Sonuçlara bakın. Sonra 2. öncelikli setleri açın.",
+          "Bütün setleri aynı gün açmayın."
+        ],
+        "neden": "Küçük bütçe çok sete bölünürse hiçbir set öğrenme dönemini bitiremez. Önce az sayıda seti deneyin. Sonra iyi sonuç veren yönde genişleyin.",
+        "durum": "oneri"
+      }
+    ]
+  },
+  "reklamSetleri": [
+    {
+      "id": "crm-cagri",
+      "oncelik": 1,
+      "baslik": "Çağrı merkezi ve telefonla satış deneyimi",
+      "ozet": "Bu set çağrı merkezi ve telefonla satış deneyimi olan kişileri hedefler. Bu kişiler günde çok sayıda arama yapmaya ve kayıt tutmaya alışkındır. Türkiye’de çağrı merkezinde yaklaşık 175.000 kişi çalışır. Kariyer.net’te tele satış uzmanının 2026 ortalaması 39.560 TL’dir. Sitedeki görev kartına göre günlük hedef 60 arama, 20 nitelikli görüşme ve 3 tanıtım randevusudur.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Çağrı merkezi",
+          "Müşteri hizmetleri",
+          "Telefonla satış",
+          "Satış"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Pazarlama CRM uzmanı | Çağrı merkezi ve telefonla satış deneyimi",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 500 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Çağrı merkezi",
+            "Müşteri hizmetleri",
+            "Telefonla satış",
+            "Satış"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Bulunmayanı atlayın.",
+          "kaynak": [
+            "metaKitle",
+            "onetMusteri",
+            "rolKarti"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "cagri-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Çağrı merkezi veya telefonla satış deneyimi olanlar için masa başı iş. İşverenleri arar, Segika için ürün tanıtımı randevusu ayarlarsınız. Günlük hedef 60 arama ve 3 randevudur. Segika, SGK teşviklerini izleyen bir yazılımdır. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+            "baslik": "CRM uzmanı arıyoruz",
+            "aciklama": "Masa başı iş. Maaş + SGK.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Kulaklıklı bir çalışan masada takvime randevu yazıyor. Ekranda CRM listesi görünür. Gerçek ofis çekimi.",
+            "gorselYazisi": "Aramalarınız artık işverene fayda sağlasın."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İstihdam | Lead | cagri-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Kulaklıklı bir çalışan masada takvime randevu yazıyor. Ekranda CRM listesi görünür. Gerçek ofis çekimi.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Çağrı merkezi veya telefonla satış deneyimi olanlar için masa başı iş. İşverenleri arar, Segika için ürün tanıtımı randevusu ayarlarsınız. Günlük hedef 60 arama ve 3 randevudur. Segika, SGK teşviklerini izleyen bir yazılımdır. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "CRM uzmanı arıyoruz",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Masa başı iş. Maaş + SGK.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika CRM uzmanı başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İstihdam | Lead&utm_content=cagri-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika CRM uzmanı başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte deneyiminiz var?",
+                "secenekler": [
+                  "Çağrı merkezi",
+                  "Telefonla satış",
+                  "Bordro veya puantaj",
+                  "Muhasebe",
+                  "İnsan kaynakları",
+                  "Deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık iş deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Daha önce bir CRM programı kullandınız mı?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        },
+        {
+          "id": "cagri-reels",
+          "baslik": "Reklam 2: Kısa video (Reels)",
+          "onizleme": {
+            "birincilMetin": "CRM masasında bir gün: sabah liste, gün içinde aramalar, akşam randevu özeti. Masa başı, maaşlı ve SGK’lı iş. Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
+            "baslik": "CRM masasında bir gün",
+            "aciklama": "Ofis İstoç’ta.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Bir çalışan masasından kısa sahneler çeker: arama listesi, telefon görüşmesi, takvime yazılan randevu. Her sahnede altyazı vardır.",
+            "gorselYazisi": "CRM masasında bir gün"
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İstihdam | Lead | cagri-reels",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Video, 9:16 dikey, 20 – 30 saniye, altyazılı",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Bir çalışan masasından kısa sahneler çeker: arama listesi, telefon görüşmesi, takvime yazılan randevu. Her sahnede altyazı vardır.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "CRM masasında bir gün: sabah liste, gün içinde aramalar, akşam randevu özeti. Masa başı, maaşlı ve SGK’lı iş. Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "CRM masasında bir gün",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Ofis İstoç’ta.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika CRM uzmanı başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İstihdam | Lead&utm_content=cagri-reels",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika CRM uzmanı başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte deneyiminiz var?",
+                "secenekler": [
+                  "Çağrı merkezi",
+                  "Telefonla satış",
+                  "Bordro veya puantaj",
+                  "Muhasebe",
+                  "İnsan kaynakları",
+                  "Deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık iş deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Daha önce bir CRM programı kullandınız mı?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    },
+    {
+      "id": "crm-bordro",
+      "oncelik": 2,
+      "baslik": "Bordro, muhasebe ve insan kaynakları geçmişi",
+      "ozet": "Bu set bordro, muhasebe ve insan kaynakları deneyimi olan kişileri hedefler. Bu kişiler SGK bildirimini ve teşvik kodlarını bilir. İşverenle konuşurken güven verir. Mali müşavir bürolarında staj yapan kişiler de bu kitleye girer.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Muhasebe",
+          "Bordro",
+          "İnsan kaynakları",
+          "Mali müşavirlik",
+          "SGK"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Pazarlama CRM uzmanı | Bordro, muhasebe ve insan kaynakları geçmişi",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 400 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Muhasebe",
+            "Bordro",
+            "İnsan kaynakları",
+            "Mali müşavirlik",
+            "SGK"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Bulunmayanı atlayın.",
+          "kaynak": [
+            "metaKitle",
+            "onetMusteri",
+            "rolKarti"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "bordro-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Bordro, muhasebe veya insan kaynakları deneyimi olanlar için masa başı iş. SGK teşviklerini bilen biri olarak işverenlerle konuşursunuz. Segika’nın ürün tanıtımı için randevu ayarlarsınız. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır.",
+            "baslik": "Teşvik bilen CRM uzmanı",
+            "aciklama": "Masa başı iş. Maaş + SGK.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Masada bordro dosyası ve ekranda teşvik listesi. Çalışan telefonla konuşuyor. Gerçek çekim.",
+            "gorselYazisi": "Bordroyu biliyorsanız işvereni de anlarsınız."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İstihdam | Lead | bordro-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Masada bordro dosyası ve ekranda teşvik listesi. Çalışan telefonla konuşuyor. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Bordro, muhasebe veya insan kaynakları deneyimi olanlar için masa başı iş. SGK teşviklerini bilen biri olarak işverenlerle konuşursunuz. Segika’nın ürün tanıtımı için randevu ayarlarsınız. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Teşvik bilen CRM uzmanı",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Masa başı iş. Maaş + SGK.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika CRM uzmanı başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İstihdam | Lead&utm_content=bordro-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika CRM uzmanı başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte deneyiminiz var?",
+                "secenekler": [
+                  "Çağrı merkezi",
+                  "Telefonla satış",
+                  "Bordro veya puantaj",
+                  "Muhasebe",
+                  "İnsan kaynakları",
+                  "Deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık iş deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Daha önce bir CRM programı kullandınız mı?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    },
+    {
+      "id": "crm-yeni-mezun",
+      "oncelik": 3,
+      "baslik": "Yeni mezunlar",
+      "ozet": "Bu set işletme, çalışma ekonomisi ve insan kaynakları bölümlerinden yeni mezunları hedefler. Bu kişiler teşvik konusunu derste görmüştür. İlk işlerini arıyor olabilirler.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "İşletme",
+          "Çalışma ekonomisi",
+          "İnsan kaynakları",
+          "Kariyer",
+          "Kariyer.net"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Pazarlama CRM uzmanı | Yeni mezunlar",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 300 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "İşletme",
+            "Çalışma ekonomisi",
+            "İnsan kaynakları",
+            "Kariyer",
+            "Kariyer.net"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Eğitim düzeyi hedeflemesi iş kategorisinde kapanabilir. Bu durumda metin yeni mezunu açıkça çağırır.",
+          "kaynak": [
+            "metaKitle",
+            "onetMusteri",
+            "rolKarti"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "mezun-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "İşletme, çalışma ekonomisi veya insan kaynakları bölümünden mezun olanlar için ilk iş fırsatı. Segika işverenlerin SGK teşviklerini izler. Siz işverenleri arar ve tanıtım randevusu ayarlarsınız. İşe başlarken eğitim verilir. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır.",
+            "baslik": "İlk işiniz CRM masasında olsun",
+            "aciklama": "İşe başlarken eğitim verilir.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Genç bir çalışan eğitim sırasında ekip lideriyle ekrana bakıyor. Gerçek ofis çekimi.",
+            "gorselYazisi": "İlk işinizde eğitimle başlayın."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İstihdam | Lead | mezun-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Genç bir çalışan eğitim sırasında ekip lideriyle ekrana bakıyor. Gerçek ofis çekimi.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "İşletme, çalışma ekonomisi veya insan kaynakları bölümünden mezun olanlar için ilk iş fırsatı. Segika işverenlerin SGK teşviklerini izler. Siz işverenleri arar ve tanıtım randevusu ayarlarsınız. İşe başlarken eğitim verilir. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "İlk işiniz CRM masasında olsun",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "İşe başlarken eğitim verilir.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika CRM uzmanı başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İstihdam | Lead&utm_content=mezun-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika CRM uzmanı başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte deneyiminiz var?",
+                "secenekler": [
+                  "Çağrı merkezi",
+                  "Telefonla satış",
+                  "Bordro veya puantaj",
+                  "Muhasebe",
+                  "İnsan kaynakları",
+                  "Deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık iş deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Daha önce bir CRM programı kullandınız mı?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saha-segika",
+      "oncelik": 4,
+      "baslik": "Kadrolu satış uzmanı",
+      "ozet": "Bu set Segika için kadrolu satış uzmanı arar. Satış uzmanı işverenlere Segika’yı gösterir. Sonra satışı kuruluma devreder. Bu set CRM setlerinden sonra açılır. Önce CRM masası randevu üretmelidir.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Satış",
+          "Kurumsal satış",
+          "Muhasebe yazılımı",
+          "İnsan kaynakları"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Kadrolu satış uzmanı | Kurumsal satış",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 300 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Satış",
+            "Kurumsal satış",
+            "Muhasebe yazılımı",
+            "İnsan kaynakları"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın.",
+          "kaynak": [
+            "metaKitle",
+            "onetSatis"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "satis-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Kurumsal satış deneyimi olanlar için maaşlı satış işi. İşverenlere Segika’yı gösterirsiniz. Segika SGK teşviklerini ve bordroyu izleyen bir yazılımdır. Maaş, prim ve SGK vardır. Ofis İstoç’tadır.",
+            "baslik": "Satış uzmanı arıyoruz",
+            "aciklama": "Maaş + prim + SGK.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Satış uzmanı bir fabrika ofisinde insan kaynakları yöneticisine ekrandan Segika’yı gösteriyor. Gerçek çekim.",
+            "gorselYazisi": "İşverene teşvik takibini gösterin."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İstihdam | Lead | satis-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Satış uzmanı bir fabrika ofisinde insan kaynakları yöneticisine ekrandan Segika’yı gösteriyor. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Kurumsal satış deneyimi olanlar için maaşlı satış işi. İşverenlere Segika’yı gösterirsiniz. Segika SGK teşviklerini ve bordroyu izleyen bir yazılımdır. Maaş, prim ve SGK vardır. Ofis İstoç’tadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Satış uzmanı arıyoruz",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Maaş + prim + SGK.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika satış uzmanı başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İstihdam | Lead&utm_content=satis-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika satış uzmanı başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Satış uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Kurumsal satış deneyiminiz var mı?",
+                "secenekler": [
+                  "Evet, 1 yıldan az",
+                  "Evet, 1 – 3 yıl",
+                  "Evet, 3 yıldan fazla",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Daha önce yazılım veya hizmet sattınız mı?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    }
+  ],
+  "uyarilar": [
+    {
+      "baslik": "Reklamda kişisel özellik sorulmaz",
+      "metin": "“Emlakçı mısınız?” veya “İşsiz misiniz?” gibi sorular Meta kuralına aykırıdır. Bunun yerine “Emlak danışmanlığı deneyimi olanlar için” gibi ifadeler kullanın."
+    },
+    {
+      "baslik": "Yaş ve cinsiyet yazılmaz",
+      "metin": "İlan metnine yaş aralığı veya cinsiyet yazmayın. Bu ifade işe alımda ayrımcılık sayılabilir."
+    },
+    {
+      "baslik": "Formda yaş, cinsiyet ve adres sorulmaz",
+      "metin": "İş kategorisindeki formlar bu bilgileri soramaz. Ofise gelebilme durumunu “Evet” veya “Hayır” sorusuyla öğrenin."
+    },
+    {
+      "baslik": "M7 Mecidiyeköy istasyonu kapalı",
+      "metin": "M7 hattında Mecidiyeköy yönünde onarım var. Metro İstanbul bu yönde sefer değişikliği duyurdu. Basına göre açılış hedefi Aralık 2026’nın 2. haftasıdır. Şişli’den gelen adayların yolu bu sürede uzar. Güncel seferi metro.istanbul sitesinden kontrol edin."
+    },
+    {
+      "baslik": "Yol süreleri ölçülmedi",
+      "metin": "Haritadaki uzaklıklar ilçe merkezinin kuş uçuşu uzaklığıdır. İlçenin tamamı halkanın içinde değildir. Adayın gerçek yol süresini görüşmede sorun. Formda tam ev adresi istemeyin."
+    },
+    {
+      "baslik": "Aydınlatma metni gerekli",
+      "metin": "Form Facebook içinde doldurulur. Veri Meta’nın yurt dışındaki sunucularına gider. Bu durum KVKK’ya göre yurt dışına aktarımdır. Hukuk danışmanınızla aydınlatma metnini ve aktarım dayanağını hazırlayın."
+    },
+    {
+      "baslik": "Yayından önce tamamlanacaklar",
+      "metin": "Şu bilgiler henüz belli değil: gerçek Facebook sayfası ve Instagram hesabı, reklam hesabı ve para birimi, başvuruları arayacak kişi, aydınlatma metninin adresi, gerçek görseller ve kullanım izinleri. Bu bilgiler tamamlanmadan reklamı yayınlamayın."
+    },
+    {
+      "baslik": "Faturaya ek tutarlar gelir",
+      "metin": "İkincil kaynaklara göre Meta, Türkiye’de 1 Temmuz 2026’dan beri bütçenin %5’i kadar konum ücreti alır. Meta’nın yardım sayfası giriş istediği için oran birinci kaynaktan okunamadı. Yurt dışından alınan reklam hizmeti için %20 KDV’yi şirket kendisi beyan eder. Mali müşavirinizle tevkifat konusunu da kontrol edin."
+    },
+    {
+      "baslik": "İlgi alanlarını Ads Manager’da arayın",
+      "metin": "Meta, 15 Ocak 2026’da birçok ilgi alanını birleştirdi. Bu plandaki ilgi alanı adları önerilerdir. Her adı Ads Manager arama kutusunda arayın. Bulamazsanız en yakın adı seçin."
+    },
+    {
+      "baslik": "Hariç tutma artık yok",
+      "metin": "Meta, Ocak 2025’te ayrıntılı hedeflemede hariç tutmayı kaldırdı. Bu yüzden plan hariç tutma yerine metinle eleme kullanır."
+    },
+    {
+      "baslik": "CRM maaşı sitede yok",
+      "metin": "Sitede CRM uzmanının maaşı yazmıyor. Reklama maaş yazmak başvuruyu artırabilir. Karar sizindir. Kariyer.net’te tele satış uzmanının 2026 ortalaması 39.560 TL’dir. Müşteri temsilcisinin ortalaması 42.995 TL’dir. 2026 net asgari ücret 28.075,50 TL’dir."
+    }
+  ],
+  "kaynaklar": [
+    {
+      "id": "metaKategori",
+      "ad": "Meta geliştirici belgesi: Özel reklam kategorileri",
+      "url": "https://developers.facebook.com/docs/marketing-api/audiences/special-ad-category",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaHedef",
+      "ad": "Meta geliştirici belgesi: Temel hedefleme (konum ve yarıçap)",
+      "url": "https://developers.facebook.com/docs/marketing-api/audiences/reference/basic-targeting",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaAyrimcilik",
+      "ad": "Meta reklam standartları: Ayrımcı uygulamalar (Türkçe)",
+      "url": "https://transparency.meta.com/tr-tr/policies/ad-standards/unacceptable-content/discriminatory-practices/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKisisel",
+      "ad": "Meta reklam standartları: Kişisel özellikler",
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaHaricKalkti",
+      "ad": "Meta: Ayrıntılı hedeflemede hariç tutma kaldırıldı (21 Ocak 2025)",
+      "url": "https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKonumUcreti",
+      "ad": "Webtekno: Meta Türkiye reklamlarına konum ücreti (24 Haziran 2026)",
+      "url": "https://www.webtekno.com/meta-turkiye-reklamlar-konum-ucreti-alacak-h218926.html",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaAdvantage",
+      "ad": "Meta geliştirici blogu: Advantage+ yapısı (13 Şubat 2026)",
+      "url": "https://developers.facebook.com/blog/post/2026/02/13/asc-and-aac-deprecation-mapi-v25/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "formRehber",
+      "ad": "Jon Loomer: Meta anında form rehberi",
+      "url": "https://www.jonloomer.com/instant-forms/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kategoriRehber",
+      "ad": "Jon Loomer: Meta özel reklam kategorileri",
+      "url": "https://www.jonloomer.com/special-ad-categories-meta-ads/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "tihek",
+      "ad": "TİHEK: İş ilanında ayrımcılık kararı",
+      "url": "https://www.tihek.gov.tr/public/editor/uploads/PDF.pdf",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "plazaOsm",
+      "ad": "OpenStreetMap: Öksüzoğulları Plaza konumu",
+      "url": "https://nominatim.openstreetmap.org/search?q=%C3%96ks%C3%BCzo%C4%9Fullar%C4%B1+Plaza&format=json",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "plazaAdres",
+      "ad": "Kariyer.net: Öksüzoğulları Plaza adresi",
+      "url": "https://www.kariyer.net/firma-profil/oksuzogullari-horeca-ve-ev-gerecleri-a-s-333406-383519",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "m3",
+      "ad": "Vikipedi: M3 metro hattı ve otobüs bağlantıları",
+      "url": "https://en.wikipedia.org/wiki/M3_(Istanbul_Metro)",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "m7",
+      "ad": "Vikipedi: M7 metro hattı",
+      "url": "https://en.wikipedia.org/wiki/M7_(Istanbul_Metro)",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "m7Mecidiyekoy",
+      "ad": "Evrensel: M7 Mecidiyeköy istasyonu kapalı (19 Ekim 2026)",
+      "url": "https://www.evrensel.net/haber/6005577/m7-mecidiyekoy-istasyonu-ne-zaman-acilacak-ibb-meclis-uyesi-tarih-verdi",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "cagriSektor",
+      "ad": "Milli Gazete: Çağrı merkezlerinde 175 bin çalışan",
+      "url": "https://www.milligazete.com.tr/cagri-merkezlerinde-yapay-zeka-donusumu-175-bin-calisan-icin-mesai-degisiyor",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "tbbCagri",
+      "ad": "Alomaliye: TBB çağrı merkezi istatistikleri Aralık 2025",
+      "url": "https://www.alomaliye.com/2026/02/03/2025-aralik-cagri-merkezi-istatistikleri-turkiye-bankalar-birligi/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "teleMaas",
+      "ad": "Kariyer.net: Tele satış uzmanı maaşı 2026",
+      "url": "https://www.kariyer.net/pozisyonlar/tele+satis+uzmani/maas",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "musteriMaas",
+      "ad": "Kariyer.net: Müşteri temsilcisi maaşı 2026",
+      "url": "https://www.kariyer.net/pozisyonlar/musteri+temsilcisi/maas",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "asgari",
+      "ad": "Çalışma ve Sosyal Güvenlik Bakanlığı: 2026 asgari ücret",
+      "url": "https://csgb.gov.tr/dhdb/haberler/23122025/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "dhv",
+      "ad": "Alomaliye: Dijital hizmet vergisi 2026’da %5",
+      "url": "https://www.alomaliye.com/2025/12/25/dijital-hizmet-vergisi-orani-dusuruldu-2026-yilinda-yuzde-5-2027-yilinda-yuzde-2-5/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kdv",
+      "ad": "Muhasebenews: Yurt dışı reklam hizmetinde KDV",
+      "url": "https://www.muhasebenews.com/?p=160943",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAktarim",
+      "ad": "KVKK: Yurt dışına aktarım",
+      "url": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metroM3",
+      "ad": "Metro İstanbul: M3 hattı",
+      "url": "https://metro.istanbul/Hatlarimiz/HatDetay?hat=M3&lang=en",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metroM7",
+      "ad": "Metro İstanbul: M7 hattı",
+      "url": "https://www.metro.istanbul/en/Hatlarimiz/HatDetay?hat=M7",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metroM7Onarim",
+      "ad": "Metro İstanbul: M7 hattında onarım duyurusu",
+      "url": "https://www.metro.istanbul/duyuru/detay/m7-yildiz-mahmutbey-metro-hattinda-onarim-calismasi-270426",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "osmBina",
+      "ad": "OpenStreetMap: Öksüzoğulları Plaza bina kaydı",
+      "url": "https://www.openstreetmap.org/way/383992474",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "yandexPlaza",
+      "ad": "Yandex Haritalar: Öksüzoğulları Plaza kaydı",
+      "url": "https://yandex.com.tr/maps/org/oksuzogullari_plaza/151624239373/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAydinlatma",
+      "ad": "KVKK: Aydınlatma yükümlülüğü tebliği",
+      "url": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKitle",
+      "ad": "Meta: Advantage+ kitle",
+      "url": "https://eventsmanager.facebook.com/business/ads/meta-advantage-plus/audience",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaNiyet",
+      "ad": "Meta geliştirici belgesi: Formda gözden geçirme adımı",
+      "url": "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/create/v2.6/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaButce",
+      "ad": "Meta: Bütçe türleri",
+      "url": "https://business-auth.facebook.com/business/ads/pricing",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "onetSatis",
+      "ad": "O*NET: Hizmet satış temsilcisi görevleri (ABD)",
+      "url": "https://www.onetonline.org/link/summary/41-3091.00",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "onetMusteri",
+      "ad": "O*NET: Müşteri hizmetleri temsilcisi görevleri (ABD)",
+      "url": "https://www.onetonline.org/link/summary/43-4051.00",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "rolKarti",
+      "ad": "19ekim sitesi: Görev kartlarının kaynağı (roles.ts)",
+      "url": "https://github.com/karacaismail/19ekim/blob/main/src/data/roles.ts",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    }
+  ]
+}

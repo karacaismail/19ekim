@@ -1,0 +1,1530 @@
+{
+  "surum": 1,
+  "hazirlanma": "30 Kasım 2026 Pazartesi",
+  "proje": {
+    "id": "segika",
+    "ad": "Segika",
+    "marka": "Segika"
+  },
+  "kampanya": {
+    "id": "segika-ortaklik",
+    "oncelik": 2,
+    "baslik": "Segika iş ortakları: mali müşavirler ve insan kaynakları uzmanları",
+    "ozet": "Bu kampanya Segika için bağımsız iş ortağı arar. İlk iki set mali müşavirleri ve insan kaynakları uzmanlarını hedefler. Sonraki setler marka elçisini ve mevcut müşteriyi hedefler. Ortaklar şirketin çalışanı değildir.",
+    "alanlar": [
+      {
+        "ekran": "Satın alma türü",
+        "ingilizce": "Buying type",
+        "deger": "Açık artırma",
+        "neden": "Açık artırma küçük bütçeyle çalışır. Rezervasyon türü büyük bilinirlik kampanyaları içindir.",
+        "secenekler": [
+          "Rezervasyon"
+        ]
+      },
+      {
+        "ekran": "Kampanya amacı",
+        "ingilizce": "Campaign objective",
+        "deger": "Potansiyel müşteriler",
+        "neden": "Amaç form doldurtmaktır. Bu amaç başvuru toplamak için kurulmuştur.",
+        "secenekler": [
+          "Trafik",
+          "Etkileşim",
+          "Bilinirlik"
+        ]
+      },
+      {
+        "ekran": "Özel reklam kategorileri",
+        "ingilizce": "Special ad categories",
+        "deger": "Seçmeyin",
+        "neden": "Bu reklam maaşlı iş ilanı değildir. Bağımsız iş ortaklığı davetidir. Yine de Meta’nın gelir fırsatı kuralı geçerlidir. Reklam iş modelini açıkça anlatmalıdır. Kazanç garantisi verilmez.",
+        "kaynak": [
+          "metaGercekdisi"
+        ]
+      },
+      {
+        "ekran": "Kampanya adı",
+        "ingilizce": "Campaign name",
+        "deger": "2026-12 | Segika | İş ortaklığı | Lead",
+        "neden": "Ad şu sırayla yazılır: ay, proje, iş, amaç. Raporlarda kampanyalar bu sırayla dizilir.",
+        "kopyala": true
+      },
+      {
+        "ekran": "Advantage+ kampanya bütçesi",
+        "ingilizce": "Advantage+ campaign budget",
+        "deger": "Kapalı",
+        "neden": "İlk 2 hafta her persona kendi bütçesiyle denenir. Böylece hangi kitlenin daha ucuz ve iyi başvuru getirdiği görülür. Sonra bu ayarı açabilirsiniz.",
+        "secenekler": [
+          "Açık"
+        ]
+      },
+      {
+        "ekran": "Teklif stratejisi",
+        "ingilizce": "Bid strategy",
+        "deger": "En yüksek hacim",
+        "neden": "Başvuru maliyeti henüz bilinmiyor. Maliyet hedefi koymak için önce gerçek maliyet ölçülmelidir.",
+        "secenekler": [
+          "Sonuç başına maliyet hedefi",
+          "Teklif sınırı"
+        ]
+      },
+      {
+        "ekran": "A/B testi",
+        "ingilizce": "A/B test",
+        "deger": "Kapalı",
+        "neden": "Reklam setleri zaten ayrı kitleleri karşılaştırır. Resmî A/B testi 2. haftadan sonra metin denemesi için açılabilir."
+      },
+      {
+        "ekran": "Kampanya harcama sınırı",
+        "ingilizce": "Campaign spending limit",
+        "deger": "30.000 TL",
+        "neden": "Bu sınır bir varsayımdır. Sınır, bütçe hatasında aşırı harcamayı durdurur. Sınırı ilk ayın planlanan toplam bütçesine göre değiştirin.",
+        "secenekler": [
+          "Sınır yok"
+        ],
+        "durum": "oneri"
+      },
+      {
+        "ekran": "Açılış sırası",
+        "ingilizce": "Launch order",
+        "deger": [
+          "1. hafta: Yalnız 1. öncelikli reklam setlerini açın.",
+          "2. hafta: Sonuçlara bakın. Sonra 2. öncelikli setleri açın.",
+          "Bütün setleri aynı gün açmayın."
+        ],
+        "neden": "Küçük bütçe çok sete bölünürse hiçbir set öğrenme dönemini bitiremez. Önce az sayıda seti deneyin. Sonra iyi sonuç veren yönde genişleyin.",
+        "durum": "oneri"
+      }
+    ]
+  },
+  "reklamSetleri": [
+    {
+      "id": "mali-musavir",
+      "oncelik": 1,
+      "baslik": "Mali müşavirler ve bordro büroları",
+      "ozet": "Bu set mali müşavirleri ve bordro bürolarını hedefler. Türkiye’de 137.194 meslek mensubu vardır. İstanbul’da 51.608 SM ve SMMM vardır. Mali müşavir müşterisinin bordrosunu hazırlar. Segika’yı bu hizmete ekleyebilir. Araştırmaya göre SMMM odalarının yaklaşık %83’ü Facebook kullanır.",
+      "kitle": {
+        "yas": "25 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Mali müşavirlik",
+          "Muhasebe",
+          "Bordro",
+          "Logo Yazılım",
+          "Luca",
+          "Mikro Yazılım",
+          "Vergi"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Danışman ve hizmet firması | Mali müşavirler ve bordro büroları",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 400 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "Türkiye",
+            "Konum türü: “Bu konumda yaşayan kişiler”"
+          ],
+          "neden": "Ortak işini kendi şehrinde yapar. Ofise gelmesi gerekmez. Bu yüzden bütün Türkiye hedeflenir. Satış İstanbul’da yoğunlaşırsa konumu İstanbul’a daraltın.",
+          "kaynak": []
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "25 – 65+",
+          "neden": "Bu reklam iş ilanı değildir. Yaş sınırı yine de geniş tutulur. Ortağın deneyimi yaştan daha önemlidir."
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "Ortaklık işi cinsiyete bağlı değildir."
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Mali müşavirlik",
+            "Muhasebe",
+            "Bordro",
+            "Logo Yazılım",
+            "Luca",
+            "Mikro Yazılım",
+            "Vergi"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Yazılım markaları ilgi alanı olarak bulunmayabilir. Formdaki SMMM sorusu yanlış kişiyi eler.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "musavir-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Müşterilerinizin bordrosunu hazırlıyorsanız Segika’yı hizmetinize ekleyebilirsiniz. Segika işverenin SGK teşviklerini ve bordrosunu izler. 6111 teşvikinde işe alım dönemi 31 Aralık 2026’da bitiyor. Ortaklık modeli meslek kurallarınıza uygunluk incelendikten sonra yazılı bildirilir.",
+            "baslik": "Segika çözüm ortaklığı görüşmesi",
+            "aciklama": "Mali müşavirler ve bordro büroları için.",
+            "dugme": "Daha Fazla Bilgi Al",
+            "gorselFikri": "Bir mali müşavir bürosunda ekranda teşvik listesi açık. Müşavir müşterisiyle telefonda konuşuyor. Gerçek çekim.",
+            "gorselYazisi": "Bordro hizmetinize teşvik takibini ekleyin."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İş ortaklığı | Lead | musavir-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Bir mali müşavir bürosunda ekranda teşvik listesi açık. Müşavir müşterisiyle telefonda konuşuyor. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Müşterilerinizin bordrosunu hazırlıyorsanız Segika’yı hizmetinize ekleyebilirsiniz. Segika işverenin SGK teşviklerini ve bordrosunu izler. 6111 teşvikinde işe alım dönemi 31 Aralık 2026’da bitiyor. Ortaklık modeli meslek kurallarınıza uygunluk incelendikten sonra yazılı bildirilir.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Segika çözüm ortaklığı görüşmesi",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Mali müşavirler ve bordro büroları için.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Daha Fazla Bilgi Al",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Learn more” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika çözüm ortaklığı görüşmesi",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İş ortaklığı | Lead&utm_content=musavir-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika çözüm ortaklığı görüşmesi",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Unvanınız nedir?",
+                "secenekler": [
+                  "Serbest muhasebeci mali müşavir (SMMM)",
+                  "Yeminli mali müşavir (YMM)",
+                  "Bordro bürosu",
+                  "Diğer"
+                ]
+              },
+              {
+                "soru": "Kaç işverenin bordrosunu hazırlıyorsunuz?",
+                "secenekler": [
+                  "1 – 10",
+                  "11 – 50",
+                  "51 – 200",
+                  "200’den fazla"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          }
+        },
+        {
+          "id": "musavir-karusel",
+          "baslik": "Reklam 2: Kaydırmalı görsel (karusel)",
+          "onizleme": {
+            "birincilMetin": "2026’da teşvik kuralları değişti. Kartları kaydırın ve değişikliği görün. Segika işverenin teşviklerini izler. Siz Segika’yı müşterinize önerirsiniz.",
+            "baslik": "2026 teşvik değişiklikleri",
+            "aciklama": "Koşullar kılavuzda yazılıdır.",
+            "dugme": "Daha Fazla Bilgi Al",
+            "gorselFikri": "Kart 1: İmalat dışı işverende 5 puanlık indirim 2026’da 2 puan oldu. Kart 2: 6111 işe alım dönemi 31 Aralık 2026’da bitiyor. Kart 3: Segika ortaklığı nasıl işler?",
+            "gorselYazisi": "2026’da teşvik kuralları değişti"
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İş ortaklığı | Lead | musavir-karusel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Karusel, 3 kart, her kart 1:1 (1080 × 1080 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Kart 1: İmalat dışı işverende 5 puanlık indirim 2026’da 2 puan oldu. Kart 2: 6111 işe alım dönemi 31 Aralık 2026’da bitiyor. Kart 3: Segika ortaklığı nasıl işler?",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "2026’da teşvik kuralları değişti. Kartları kaydırın ve değişikliği görün. Segika işverenin teşviklerini izler. Siz Segika’yı müşterinize önerirsiniz.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "2026 teşvik değişiklikleri",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Koşullar kılavuzda yazılıdır.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Daha Fazla Bilgi Al",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Learn more” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika çözüm ortaklığı görüşmesi",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İş ortaklığı | Lead&utm_content=musavir-karusel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika çözüm ortaklığı görüşmesi",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Unvanınız nedir?",
+                "secenekler": [
+                  "Serbest muhasebeci mali müşavir (SMMM)",
+                  "Yeminli mali müşavir (YMM)",
+                  "Bordro bürosu",
+                  "Diğer"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ik-uzmani",
+      "oncelik": 1,
+      "baslik": "İnsan kaynakları uzmanları ve İSG firmaları",
+      "ozet": "Bu set insan kaynakları danışmanlarını ve ortak sağlık güvenlik birimlerini (OSGB) hedefler. Bu kişiler işverene zaten hizmet verir. Segika’yı bu hizmetin yanına ekleyebilir. Türkiye’de yaklaşık 2.570 OSGB olduğu ikincil bir kaynakta yazar.",
+      "kitle": {
+        "yas": "25 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "İnsan kaynakları",
+          "İşe alım",
+          "İş sağlığı ve güvenliği",
+          "Bordro",
+          "Kariyer.net"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Danışman ve hizmet firması | İnsan kaynakları uzmanları ve İSG firmaları",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 300 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "Türkiye",
+            "Konum türü: “Bu konumda yaşayan kişiler”"
+          ],
+          "neden": "Ortak işini kendi şehrinde yapar. Ofise gelmesi gerekmez. Bu yüzden bütün Türkiye hedeflenir. Satış İstanbul’da yoğunlaşırsa konumu İstanbul’a daraltın.",
+          "kaynak": []
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "25 – 65+",
+          "neden": "Bu reklam iş ilanı değildir. Yaş sınırı yine de geniş tutulur. Ortağın deneyimi yaştan daha önemlidir."
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "Ortaklık işi cinsiyete bağlı değildir."
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "İnsan kaynakları",
+            "İşe alım",
+            "İş sağlığı ve güvenliği",
+            "Bordro",
+            "Kariyer.net"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. İş unvanı hedeflemesi açıksa “İnsan Kaynakları Uzmanı” ve “İK Müdürü” unvanlarını ekleyin. Türkiye’de açık mı, doğrulanamadı.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "ik-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "İşverenlere insan kaynakları veya iş güvenliği hizmeti veriyorsanız Segika’yı hizmetinize ekleyebilirsiniz. Segika işverenin SGK teşviklerini ve bordrosunu izler. Müşterinin desteğini siz verirsiniz. Ortaklık modeli meslek kurallarınıza uygunluk incelendikten sonra yazılı bildirilir.",
+            "baslik": "İK danışmanları için ortaklık",
+            "aciklama": "Komisyon sözü verilmez.",
+            "dugme": "Daha Fazla Bilgi Al",
+            "gorselFikri": "İnsan kaynakları danışmanı bir fabrikada işverenle toplantıda. Masada çalışan listesi var. Gerçek çekim.",
+            "gorselYazisi": "İşverene bir hizmet daha sunun."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İş ortaklığı | Lead | ik-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "İnsan kaynakları danışmanı bir fabrikada işverenle toplantıda. Masada çalışan listesi var. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "İşverenlere insan kaynakları veya iş güvenliği hizmeti veriyorsanız Segika’yı hizmetinize ekleyebilirsiniz. Segika işverenin SGK teşviklerini ve bordrosunu izler. Müşterinin desteğini siz verirsiniz. Ortaklık modeli meslek kurallarınıza uygunluk incelendikten sonra yazılı bildirilir.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "İK danışmanları için ortaklık",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Komisyon sözü verilmez.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Daha Fazla Bilgi Al",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Learn more” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika çözüm ortaklığı görüşmesi",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İş ortaklığı | Lead&utm_content=ik-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika çözüm ortaklığı görüşmesi",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Hangi hizmeti veriyorsunuz?",
+                "secenekler": [
+                  "İnsan kaynakları danışmanlığı",
+                  "İş sağlığı ve güvenliği (OSGB)",
+                  "Muhasebe yazılımı bayiliği",
+                  "Diğer"
+                ]
+              },
+              {
+                "soru": "Kaç işverene hizmet veriyorsunuz?",
+                "secenekler": [
+                  "1 – 10",
+                  "11 – 50",
+                  "51 – 200",
+                  "200’den fazla"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elci",
+      "oncelik": 2,
+      "baslik": "Bordro ve insan kaynakları içerik üreticileri",
+      "ozet": "Bu set bordro, SGK ve insan kaynakları üzerine içerik üreten kişileri hedefler. Elçi Segika’yı kendi kitlesine anlatır. Satışı, kurulumu ve desteği şirket yürütür.",
+      "kitle": {
+        "yas": "21 – 60",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "İnsan kaynakları",
+          "Bordro",
+          "SGK",
+          "Mali müşavirlik",
+          "Facebook sayfa yöneticileri"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Marka elçisi | Bordro ve insan kaynakları içerik üreticileri",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 200 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Meta öneriyi başlangıç yönü olarak kullanır. Daha iyi sonuç veren kişileri de bulabilir."
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "Türkiye",
+            "Konum türü: “Bu konumda yaşayan kişiler”"
+          ],
+          "neden": "Ortak işini kendi şehrinde yapar. Ofise gelmesi gerekmez. Bu yüzden bütün Türkiye hedeflenir. Satış İstanbul’da yoğunlaşırsa konumu İstanbul’a daraltın.",
+          "kaynak": []
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "21 – 60",
+          "neden": "Bu reklam iş ilanı değildir. Yaş sınırı yine de geniş tutulur. Ortağın deneyimi yaştan daha önemlidir."
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "Ortaklık işi cinsiyete bağlı değildir."
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "İnsan kaynakları",
+            "Bordro",
+            "SGK",
+            "Mali müşavirlik",
+            "Facebook sayfa yöneticileri"
+          ],
+          "neden": "Bu adlar ilgi alanı ve davranış önerisidir. Ads Manager’da arayın.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        },
+        {
+          "ekran": "Ortaklık reklamı",
+          "ingilizce": "Partnership ad",
+          "deger": "Elçi seçildikten sonra açın.",
+          "neden": "Ortaklık reklamı elçinin hesabından “Ücretli ortaklık” etiketiyle yayınlanır.",
+          "kaynak": [
+            "etkileyici"
+          ]
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "elci-reels",
+          "baslik": "Reklam 1: Kısa video (Reels)",
+          "onizleme": {
+            "birincilMetin": "Bordro, SGK veya insan kaynakları üzerine içerik üretiyorsanız Segika marka elçisi olabilirsiniz. Segika’yı kitlenize doğru anlatırsınız. Satışı ve desteği şirket yürütür. Bu bir iş veya maaş teklifi değildir. Koşullar kılavuzda yazılıdır.",
+            "baslik": "Segika marka elçisi olun",
+            "aciklama": "Kazanç garantisi yoktur.",
+            "dugme": "Daha Fazla Bilgi Al",
+            "gorselFikri": "Bir içerik üreticisi kameraya teşvik değişikliğini anlatıyor. Ekranın üstünde “Reklam” yazısı görünür.",
+            "gorselYazisi": "Kitlenize teşvik takibini anlatın."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İş ortaklığı | Lead | elci-reels",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Video, 9:16 dikey, 15 – 30 saniye, altyazılı",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Bir içerik üreticisi kameraya teşvik değişikliğini anlatıyor. Ekranın üstünde “Reklam” yazısı görünür.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Bordro, SGK veya insan kaynakları üzerine içerik üretiyorsanız Segika marka elçisi olabilirsiniz. Segika’yı kitlenize doğru anlatırsınız. Satışı ve desteği şirket yürütür. Bu bir iş veya maaş teklifi değildir. Koşullar kılavuzda yazılıdır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Segika marka elçisi olun",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Kazanç garantisi yoktur.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Daha Fazla Bilgi Al",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Learn more” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika marka elçiliği görüşmesi",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İş ortaklığı | Lead&utm_content=elci-reels",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika marka elçiliği görüşmesi",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Hangi kanalda içerik üretiyorsunuz?",
+                "secenekler": [
+                  "Instagram",
+                  "YouTube",
+                  "LinkedIn",
+                  "Diğer"
+                ]
+              },
+              {
+                "soru": "Hesabınızın adresi",
+                "tur": "Kısa yanıt"
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tavsiye",
+      "oncelik": 3,
+      "baslik": "Segika kullanan firmalar",
+      "ozet": "Bu set Segika’yı zaten kullanan firmaları hedefler. Firma başka bir firmayı şirketle tanıştırır. Satış, sözleşme, kurulum ve destek şirkettedir.",
+      "kitle": {
+        "yas": "25 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Özel kitle: Segika müşteri listesi",
+          "Özel kitle: Son 180 günde sayfayla etkileşen kişiler"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "Segika | Mevcut müşteri | Segika kullanan firmalar",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 100 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Özel kitle",
+          "ingilizce": "Custom audience",
+          "deger": [
+            "Müşteri listesi: Segika kullanan firmaların yetkili kişileri",
+            "Son 180 günde Facebook sayfası veya Instagram hesabıyla etkileşen kişiler"
+          ],
+          "neden": "Bu kişiler Segika’yı tanır. Liste küçükse reklam yayınlanmayabilir. Bu durumda tanıştırmayı e-posta ve telefonla isteyin.",
+          "kaynak": [
+            "kvkkAktarim",
+            "kvkkPazarlama"
+          ],
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "Türkiye"
+          ],
+          "neden": "Ortak işini kendi şehrinde yapar. Ofise gelmesi gerekmez. Bu yüzden bütün Türkiye hedeflenir. Satış İstanbul’da yoğunlaşırsa konumu İstanbul’a daraltın.",
+          "kaynak": []
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "25 – 65+",
+          "neden": "Bu reklam iş ilanı değildir. Yaş sınırı yine de geniş tutulur. Ortağın deneyimi yaştan daha önemlidir."
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "Ortaklık işi cinsiyete bağlı değildir."
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Özel kitle: Segika müşteri listesi",
+            "Özel kitle: Son 180 günde sayfayla etkileşen kişiler"
+          ],
+          "neden": "Bu set ilgi alanı kullanmaz. Yalnız şirketin kendi listesini kullanır.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "tavsiye-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Firmanız Segika ile teşvik ve bordro işlerini yürütüyor. Teşvik takibine ihtiyacı olan bir firma tanıyorsanız bizimle tanıştırın. Satışı, kurulumu ve desteği şirket yürütür. Koşullar kılavuzda yazılıdır.",
+            "baslik": "Segika’yı bir firmayla tanıştırın",
+            "aciklama": "Satış ve destek şirkettedir.",
+            "dugme": "Kaydol",
+            "gorselFikri": "İki insan kaynakları yöneticisi bir sektör toplantısında konuşuyor. Gerçek çekim.",
+            "gorselYazisi": "İyi bir aracı tanıdığınız firmayla paylaşın."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | Segika | İş ortaklığı | Lead | tavsiye-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 1:1 kare (1080 × 1080 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "İki insan kaynakları yöneticisi bir sektör toplantısında konuşuyor. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Firmanız Segika ile teşvik ve bordro işlerini yürütüyor. Teşvik takibine ihtiyacı olan bir firma tanıyorsanız bizimle tanıştırın. Satışı, kurulumu ve desteği şirket yürütür. Koşullar kılavuzda yazılıdır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Segika’yı bir firmayla tanıştırın",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Satış ve destek şirkettedir.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Kaydol",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Sign up” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "Segika tanıştırma",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | Segika | İş ortaklığı | Lead&utm_content=tavsiye-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "Segika tanıştırma",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Bu form iş ortaklığı görüşmesi içindir. Bu bir iş ilanı değildir. Kazanç garantisi yoktur. Koşullar kılavuzda yazılıdır.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Firma adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Tanıştırmak istediğiniz firmanın adı",
+                "tur": "Kısa yanıt"
+              },
+              {
+                "soru": "Firmanın yaklaşık çalışan sayısı",
+                "secenekler": [
+                  "1 – 49",
+                  "50 – 249",
+                  "250 ve üstü"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
+            "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          }
+        }
+      ]
+    }
+  ],
+  "uyarilar": [
+    {
+      "baslik": "Kazanç garantisi yazılmaz",
+      "metin": "Meta, gelir fırsatı reklamında iş modelinin tam anlatılmasını ister. “Kolay para” veya garantili kazanç yazılmaz. Kazanç koşulları için kılavuza bağlantı verin."
+    },
+    {
+      "baslik": "Bu reklam iş ilanı değildir",
+      "metin": "Metinde “iş”, “maaş” veya “kadro” kelimesini kullanmayın. Ortak şirketin çalışanı değildir. Ortaklık koşulları kılavuzda yazılıdır."
+    },
+    {
+      "baslik": "Marka elçisi reklamı etiketlenir",
+      "metin": "1 Ağustos 2026’dan beri etkileyici paylaşımında “Reklam” veya “Tanıtım” yazısı zorunludur. Yanına reklamverenin adı yazılır. Yazı kaydırmadan görünmelidir. Şirket elçinin bu kurala uymasından da sorumludur."
+    },
+    {
+      "baslik": "Mevcut müşteri listesi için izin gerekir",
+      "metin": "Müşteri listesini Meta’ya yüklemeden önce hukuk danışmanınıza sorun. Listedeki kişilerin verisi için KVKK dayanağı gerekir."
+    },
+    {
+      "baslik": "Aydınlatma metni gerekli",
+      "metin": "Form Facebook içinde doldurulur. Veri Meta’nın yurt dışındaki sunucularına gider. Bu durum KVKK’ya göre yurt dışına aktarımdır. Hukuk danışmanınızla aydınlatma metnini ve aktarım dayanağını hazırlayın."
+    },
+    {
+      "baslik": "Yayından önce tamamlanacaklar",
+      "metin": "Şu bilgiler henüz belli değil: gerçek Facebook sayfası ve Instagram hesabı, reklam hesabı ve para birimi, başvuruları arayacak kişi, aydınlatma metninin adresi, gerçek görseller ve kullanım izinleri. Bu bilgiler tamamlanmadan reklamı yayınlamayın."
+    },
+    {
+      "baslik": "Faturaya ek tutarlar gelir",
+      "metin": "İkincil kaynaklara göre Meta, Türkiye’de 1 Temmuz 2026’dan beri bütçenin %5’i kadar konum ücreti alır. Meta’nın yardım sayfası giriş istediği için oran birinci kaynaktan okunamadı. Yurt dışından alınan reklam hizmeti için %20 KDV’yi şirket kendisi beyan eder. Mali müşavirinizle tevkifat konusunu da kontrol edin."
+    },
+    {
+      "baslik": "İlgi alanlarını Ads Manager’da arayın",
+      "metin": "Meta, 15 Ocak 2026’da birçok ilgi alanını birleştirdi. Bu plandaki ilgi alanı adları önerilerdir. Her adı Ads Manager arama kutusunda arayın. Bulamazsanız en yakın adı seçin."
+    },
+    {
+      "baslik": "Hariç tutma artık yok",
+      "metin": "Meta, Ocak 2025’te ayrıntılı hedeflemede hariç tutmayı kaldırdı. Bu yüzden plan hariç tutma yerine metinle eleme kullanır."
+    },
+    {
+      "baslik": "Mali müşavire komisyon sözü verilmez",
+      "metin": "Mali müşavir, avukat ve OSGB meslek kurallarına bağlıdır. Sitedeki Segika çözüm ortağı rehberi şunu ister: Hukuk danışmanı meslek kurallarını incelemeden komisyon konuşulmaz. Bu yüzden bu setlerin reklamları kazanç veya komisyon yazmaz."
+    },
+    {
+      "baslik": "Teşvik bilgisi değişebilir",
+      "metin": "6111 işe alım dönemi 31 Aralık 2026’da bitiyor. Teşvikleri 2028’e uzatan bir kanun teklifi Meclis’tedir. Kanun çıkarsa reklam metnini güncelleyin."
+    },
+    {
+      "baslik": "Geriye dönük teşvik vaadi yazılmaz",
+      "metin": "SGK, 1 Mayıs 2021’den sonra geriye dönük teşvik düzeltmesini işlemiyor. “Geçmiş teşviklerinizi geri alın” gibi bir vaat yazmayın."
+    },
+    {
+      "baslik": "Rakip karşılaştırması yazılmaz",
+      "metin": "Piyasada başka teşvik yazılımları ve SGK’nın ücretsiz sorgulama ekranı vardır. “Teşviki yalnız biz buluruz” gibi bir iddia yazmayın."
+    }
+  ],
+  "kaynaklar": [
+    {
+      "id": "metaGercekdisi",
+      "ad": "Meta reklam standartları: Gerçekçi olmayan sonuçlar",
+      "url": "https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKisisel",
+      "ad": "Meta reklam standartları: Kişisel özellikler",
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaHaricKalkti",
+      "ad": "Meta: Ayrıntılı hedeflemede hariç tutma kaldırıldı (21 Ocak 2025)",
+      "url": "https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKonumUcreti",
+      "ad": "Webtekno: Meta Türkiye reklamlarına konum ücreti (24 Haziran 2026)",
+      "url": "https://www.webtekno.com/meta-turkiye-reklamlar-konum-ucreti-alacak-h218926.html",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaAdvantage",
+      "ad": "Meta geliştirici blogu: Advantage+ yapısı (13 Şubat 2026)",
+      "url": "https://developers.facebook.com/blog/post/2026/02/13/asc-and-aac-deprecation-mapi-v25/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "formRehber",
+      "ad": "Jon Loomer: Meta anında form rehberi",
+      "url": "https://www.jonloomer.com/instant-forms/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "etkileyici",
+      "ad": "Alomaliye: Sosyal medya reklamlarına yeni kurallar (1 Temmuz 2026)",
+      "url": "https://www.alomaliye.com/2026/07/01/sosyal-medya-ve-indirim-reklamlarina-yeni-kurallar/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "iys",
+      "ad": "Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik",
+      "url": "https://www.lexpera.com.tr/mevzuat/yonetmelikler/ticari-iletisim-ve-ticari-elektronik-iletiler-hakkinda-yonetmelik",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAktarim",
+      "ad": "KVKK: Yurt dışına aktarım",
+      "url": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkSozlesme",
+      "ad": "KVKK: Standart sözleşme bildirim modülü duyurusu",
+      "url": "https://www.kvkk.gov.tr/Icerik/8043/Standart-Sozlesme-Bildirim-Modulu-Hakkinda-Kamuoyu-Duyurusu",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "dhv",
+      "ad": "Alomaliye: Dijital hizmet vergisi 2026’da %5",
+      "url": "https://www.alomaliye.com/2025/12/25/dijital-hizmet-vergisi-orani-dusuruldu-2026-yilinda-yuzde-5-2027-yilinda-yuzde-2-5/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kdv",
+      "ad": "Muhasebenews: Yurt dışı reklam hizmetinde KDV",
+      "url": "https://www.muhasebenews.com/?p=160943",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "turmob",
+      "ad": "TÜRMOB: Meslek mensubu sayıları",
+      "url": "https://turmob.org.tr/istatistikler/df447eb1-e8ef-4df2-a3c0-92376d568eba/meslek-mensubu",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "turmobIl",
+      "ad": "TÜRMOB: SM ve SMMM il dağılımı",
+      "url": "https://www.turmob.org.tr/istatistikler/c8172e63-2bef-4919-a863-86e403bfdf0a/meslek-mensubu-dagilim-tablosu--sm-smmm-",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "turmobFacebook",
+      "ad": "DergiPark: SMMM odalarının sosyal medya kullanımı",
+      "url": "https://dergipark.org.tr/en/download/article-file/2975748",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "osgb",
+      "ad": "Scrap.io: OSGB firma sayısı (ikincil kaynak)",
+      "url": "https://scrap.io/tr/osgb-firmalari-listesi",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "tesvik6111",
+      "ad": "Alomaliye: 6111 teşviki 31 Aralık 2026’ya uzatıldı",
+      "url": "https://www.alomaliye.com/2025/12/25/4447-gecici-10-tesviki-uzatildi-isveren-sgk-prim-desteginde-yeni-tarih-31-12-2026/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "tesvikPuan",
+      "ad": "Alomaliye: 2 puan ve 5 puan indirim teşviki 2026",
+      "url": "https://www.alomaliye.com/2026/07/18/5510-sayili-kanun-2-puan-5-puan-indirim-tesviki-2026/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "tesvikUzatma",
+      "ad": "Ekonomi Gazetesi: Teşviklerin 2028’e uzatılması teklifi",
+      "url": "https://www.ekonomigazetesi.com/kose-yazisi/issiz-istihdaminin-desteklenmesi-icin-verilen-destekler-2028-sonuna-kadar-uzatiliyor-92352",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "geriyeDonuk",
+      "ad": "Alomaliye: SGK geriye dönük teşvik düzeltmesi",
+      "url": "https://www.alomaliye.com/2021/05/11/sgk-geriye-yonelik-tesvik-duzeltme-islemleri/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAydinlatma",
+      "ad": "KVKK: Aydınlatma yükümlülüğü tebliği",
+      "url": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkPazarlama",
+      "ad": "KVKK: Üçüncü kişilerden alınan verinin pazarlamada kullanılması",
+      "url": "https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKitle",
+      "ad": "Meta: Advantage+ kitle",
+      "url": "https://eventsmanager.facebook.com/business/ads/meta-advantage-plus/audience",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaNiyet",
+      "ad": "Meta geliştirici belgesi: Formda gözden geçirme adımı",
+      "url": "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/create/v2.6/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaButce",
+      "ad": "Meta: Bütçe türleri",
+      "url": "https://business-auth.facebook.com/business/ads/pricing",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "segikaCozum",
+      "ad": "19ekim sitesi: Segika çözüm ortağı rehberi",
+      "url": "https://github.com/karacaismail/19ekim/blob/main/src/data/politikalar/segika/cozum.ts",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "turmobEtik",
+      "ad": "TÜRMOB: Meslek etiği düzenlemesi",
+      "url": "https://www.turmob.org.tr/Arsiv/FCKEditor/userfiles/file/TURMOB-2023-YASA-YONETMELIK-MM/14.pdf",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    }
+  ]
+}

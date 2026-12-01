@@ -1,0 +1,2235 @@
+{
+  "surum": 1,
+  "hazirlanma": "30 Kasım 2026 Pazartesi",
+  "proje": {
+    "id": "istoc",
+    "ad": "iStoc (Thoptan)",
+    "marka": "Thoptan"
+  },
+  "kampanya": {
+    "id": "istoc-istihdam",
+    "oncelik": 1,
+    "baslik": "iStoc saha satış ve CRM ekibi",
+    "ozet": "Bu kampanya maaşlı ve SGK’lı çalışan arar. Önce saha satış uzmanı aranır. Sonra pazarlama CRM masası için aday aranır. Ofis İstoç’taki Öksüzoğulları Plaza’dadır.",
+    "alanlar": [
+      {
+        "ekran": "Satın alma türü",
+        "ingilizce": "Buying type",
+        "deger": "Açık artırma",
+        "neden": "Açık artırma küçük bütçeyle çalışır. Rezervasyon türü büyük bilinirlik kampanyaları içindir.",
+        "secenekler": [
+          "Rezervasyon"
+        ]
+      },
+      {
+        "ekran": "Kampanya amacı",
+        "ingilizce": "Campaign objective",
+        "deger": "Potansiyel müşteriler",
+        "neden": "Amaç form doldurtmaktır. Bu amaç başvuru toplamak için kurulmuştur.",
+        "secenekler": [
+          "Trafik",
+          "Etkileşim",
+          "Bilinirlik"
+        ]
+      },
+      {
+        "ekran": "Özel reklam kategorileri",
+        "ingilizce": "Special ad categories",
+        "deger": [
+          "İş (Employment)",
+          "Ülke: Türkiye"
+        ],
+        "neden": "Bu reklam maaşlı bir iş ilanıdır. Meta iş ilanlarının bu kategoriyle açılmasını ister. Türkiye’de kısıtların zorunlu olup olmadığı doğrulanamadı. Ads Manager kısıt uygularsa kabul edin. Plan bu kısıtlarla da çalışacak biçimde kuruldu.",
+        "kaynak": [
+          "metaKategori",
+          "kategoriRehber",
+          "metaAyrimcilik"
+        ],
+        "durum": "hesapta-kontrol"
+      },
+      {
+        "ekran": "Kampanya adı",
+        "ingilizce": "Campaign name",
+        "deger": "2026-12 | iStoc | İstihdam | Lead",
+        "neden": "Ad şu sırayla yazılır: ay, proje, iş, amaç. Raporlarda kampanyalar bu sırayla dizilir.",
+        "kopyala": true
+      },
+      {
+        "ekran": "Advantage+ kampanya bütçesi",
+        "ingilizce": "Advantage+ campaign budget",
+        "deger": "Kapalı",
+        "neden": "İlk 2 hafta her persona kendi bütçesiyle denenir. Böylece hangi kitlenin daha ucuz ve iyi başvuru getirdiği görülür. Sonra bu ayarı açabilirsiniz.",
+        "secenekler": [
+          "Açık"
+        ]
+      },
+      {
+        "ekran": "Teklif stratejisi",
+        "ingilizce": "Bid strategy",
+        "deger": "En yüksek hacim",
+        "neden": "Başvuru maliyeti henüz bilinmiyor. Maliyet hedefi koymak için önce gerçek maliyet ölçülmelidir.",
+        "secenekler": [
+          "Sonuç başına maliyet hedefi",
+          "Teklif sınırı"
+        ]
+      },
+      {
+        "ekran": "A/B testi",
+        "ingilizce": "A/B test",
+        "deger": "Kapalı",
+        "neden": "Reklam setleri zaten ayrı kitleleri karşılaştırır. Resmî A/B testi 2. haftadan sonra metin denemesi için açılabilir."
+      },
+      {
+        "ekran": "Kampanya harcama sınırı",
+        "ingilizce": "Campaign spending limit",
+        "deger": "60.000 TL",
+        "neden": "Bu sınır bir varsayımdır. Sınır, bütçe hatasında aşırı harcamayı durdurur. Sınırı ilk ayın planlanan toplam bütçesine göre değiştirin.",
+        "secenekler": [
+          "Sınır yok"
+        ],
+        "durum": "oneri"
+      },
+      {
+        "ekran": "Açılış sırası",
+        "ingilizce": "Launch order",
+        "deger": [
+          "1. hafta: Yalnız 1. öncelikli reklam setlerini açın.",
+          "2. hafta: Sonuçlara bakın. Sonra 2. öncelikli setleri açın.",
+          "Bütün setleri aynı gün açmayın."
+        ],
+        "neden": "Küçük bütçe çok sete bölünürse hiçbir set öğrenme dönemini bitiremez. Önce az sayıda seti deneyin. Sonra iyi sonuç veren yönde genişleyin.",
+        "durum": "oneri"
+      }
+    ]
+  },
+  "reklamSetleri": [
+    {
+      "id": "saha-emlak",
+      "oncelik": 1,
+      "baslik": "Emlak deneyimi olanlar",
+      "ozet": "Bu set emlak danışmanlığı deneyimi olan kişileri hedefler. Emlak danışmanı müşteri bulmayı, kapıdan görüşmeyi ve primle çalışmayı bilir. Sektör daralıyor. Yetki belgeli emlak işletmesi sayısı Aralık 2025’te 88.623’tü. Eylül 2026’da 82.695’e düştü. Ocak ile Ekim 2026 arasında konut satışı %9,2 azaldı. Emlak danışmanının işinde randevu ayarlama ve müşteri ihtiyacını öğrenme vardır. Saha satış işinde de bu görevler vardır. Bu benzerlik başarı garantisi değildir.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Gayrimenkul",
+          "Emlak",
+          "Sahibinden.com",
+          "Emlakjet",
+          "Hepsiemlak",
+          "Satış"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "iStoc | Saha satış uzmanı | Emlak deneyimi olanlar",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 500 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. Aşağıdaki ilgi alanlarını “kitle önerisi” olarak ekleyin.",
+          "neden": "İş reklamında hedefleme zaten dardır. Öneriler Meta’ya başlangıç yönü verir. Meta daha iyi sonuç veren kişileri de bulabilir.",
+          "secenekler": [
+            "Kapalı: yalnız seçilen ilgi alanları"
+          ]
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Gayrimenkul",
+            "Emlak",
+            "Sahibinden.com",
+            "Emlakjet",
+            "Hepsiemlak",
+            "Satış"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Bulunmayanı atlayın. Emlak ilgisi kişinin emlakçı olduğunu göstermez. Ev arayan kişiler de bu ilgiye girer. Bu yüzden metin emlak deneyimini açıkça söyler. Deneyimi formdaki soru ayırır. İş kategorisi ilgi alanını tamamen kapatırsa yalnız konumla çalışın.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle",
+            "onetEmlak",
+            "onetSatis"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "emlak-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Emlak danışmanlığı deneyimi olanlar için maaşlı saha satış işi. Toptancılara ve üreticilere iStoc’u gösterirsiniz. iStoc, toptan ticaret için dijital katalog ve satış platformudur. Maaş, prim ve SGK vardır. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+            "baslik": "Saha satış uzmanı arıyoruz",
+            "aciklama": "Maaş + prim + SGK. Ofis İstoç’ta.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "İstoç çarşısında bir saha satış uzmanı bir toptancıyla tablet üstünde katalog inceliyor. Gerçek çekim. Üstte büyük yazı var.",
+            "gorselYazisi": "Emlakta öğrendiğiniz satış, toptan ticarette işe yarar."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İstihdam | Lead | emlak-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "İstoç çarşısında bir saha satış uzmanı bir toptancıyla tablet üstünde katalog inceliyor. Gerçek çekim. Üstte büyük yazı var.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Emlak danışmanlığı deneyimi olanlar için maaşlı saha satış işi. Toptancılara ve üreticilere iStoc’u gösterirsiniz. iStoc, toptan ticaret için dijital katalog ve satış platformudur. Maaş, prim ve SGK vardır. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Saha satış uzmanı arıyoruz",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Maaş + prim + SGK. Ofis İstoç’ta.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc saha satış başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İstihdam | Lead&utm_content=emlak-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc saha satış başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Saha satış uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte satış deneyiminiz var?",
+                "secenekler": [
+                  "Emlak danışmanlığı",
+                  "Saha satışı veya plasiyerlik",
+                  "Toptan ticaret",
+                  "Mağazada satış",
+                  "Telefonla satış",
+                  "Satış deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık satış deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Bir işletme sahibine yaptığınız en iyi satışı iki cümleyle anlatın.",
+                "tur": "Kısa yanıt (isteğe bağlı)"
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        },
+        {
+          "id": "emlak-reels",
+          "baslik": "Reklam 2: Kısa video (Reels)",
+          "onizleme": {
+            "birincilMetin": "Bir günümüz böyle geçiyor: sabah İstoç’ta ofis, gün içinde toptancı ziyaretleri, akşam CRM kaydı. Emlak danışmanlığı deneyimi olanlar için maaşlı saha satış işi. Maaş, prim ve SGK vardır.",
+            "baslik": "Saha satışında bir gün",
+            "aciklama": "Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Bir çalışan kendi gününü telefonla çekiyor. Sırayla metro durağı, ofis, toptancı ziyareti ve akşam kayıt ekranı görünür. Her sahnede altyazı vardır.",
+            "gorselYazisi": "Saha satışında bir gün"
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İstihdam | Lead | emlak-reels",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Video, 9:16 dikey, 20 – 30 saniye, altyazılı",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Bir çalışan kendi gününü telefonla çekiyor. Sırayla metro durağı, ofis, toptancı ziyareti ve akşam kayıt ekranı görünür. Her sahnede altyazı vardır.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Bir günümüz böyle geçiyor: sabah İstoç’ta ofis, gün içinde toptancı ziyaretleri, akşam CRM kaydı. Emlak danışmanlığı deneyimi olanlar için maaşlı saha satış işi. Maaş, prim ve SGK vardır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Saha satışında bir gün",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc saha satış başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İstihdam | Lead&utm_content=emlak-reels",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc saha satış başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Saha satış uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte satış deneyiminiz var?",
+                "secenekler": [
+                  "Emlak danışmanlığı",
+                  "Saha satışı veya plasiyerlik",
+                  "Toptan ticaret",
+                  "Mağazada satış",
+                  "Telefonla satış",
+                  "Satış deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık satış deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Bir işletme sahibine yaptığınız en iyi satışı iki cümleyle anlatın.",
+                "tur": "Kısa yanıt (isteğe bağlı)"
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saha-plasiyer",
+      "oncelik": 1,
+      "baslik": "Saha satışı ve plasiyer deneyimi olanlar",
+      "ozet": "Bu set saha satışı deneyimi olan kişileri hedefler. Plasiyer, telekom, POS, sigorta ve sanayi ürünü satan kişiler esnafı her gün ziyaret eder. Bu kişiler rota planlamayı ve esnafla konuşmayı bilir. Kariyer.net’te plasiyerin 2026 ortalaması 48.452 TL’dir.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Satış",
+          "Satış yönetimi",
+          "Pazarlama",
+          "Perakende",
+          "Toptan satış",
+          "Kariyer.net"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "iStoc | Saha satış uzmanı | Saha satışı ve plasiyer deneyimi olanlar",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 500 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. Aşağıdaki ilgi alanlarını “kitle önerisi” olarak ekleyin.",
+          "neden": "İş reklamında hedefleme zaten dardır. Öneriler Meta’ya başlangıç yönü verir. Meta daha iyi sonuç veren kişileri de bulabilir.",
+          "secenekler": [
+            "Kapalı: yalnız seçilen ilgi alanları"
+          ]
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Satış",
+            "Satış yönetimi",
+            "Pazarlama",
+            "Perakende",
+            "Toptan satış",
+            "Kariyer.net"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. İş unvanı hedeflemesi Türkiye’de açık mı, doğrulanamadı. Açıksa “Saha Satış Temsilcisi” ve “Plasiyer” unvanlarını ekleyin.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle",
+            "onetEmlak",
+            "onetSatis"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "plasiyer-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Saha satışı deneyimi olanlar için yeni iş. Plasiyerlik, telekom, POS veya sigorta satışı yaptıysanız bu iş size uygun olabilir. Toptancılara iStoc’u gösterirsiniz. Maaş, prim ve SGK vardır. Ofis İstoç’tadır.",
+            "baslik": "Esnafı tanıyan satışçı arıyoruz",
+            "aciklama": "Maaş + prim + SGK. M3 İSTOÇ durağına yakın.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Toptancı dükkânının önünde el sıkışan iki kişi. Arkada raflar ve ürünler. Gerçek çekim.",
+            "gorselYazisi": "Rotanızı biliyorsunuz. Şimdi yeni bir ürün satın."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İstihdam | Lead | plasiyer-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Toptancı dükkânının önünde el sıkışan iki kişi. Arkada raflar ve ürünler. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Saha satışı deneyimi olanlar için yeni iş. Plasiyerlik, telekom, POS veya sigorta satışı yaptıysanız bu iş size uygun olabilir. Toptancılara iStoc’u gösterirsiniz. Maaş, prim ve SGK vardır. Ofis İstoç’tadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Esnafı tanıyan satışçı arıyoruz",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Maaş + prim + SGK. M3 İSTOÇ durağına yakın.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc saha satış başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İstihdam | Lead&utm_content=plasiyer-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc saha satış başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Saha satış uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte satış deneyiminiz var?",
+                "secenekler": [
+                  "Emlak danışmanlığı",
+                  "Saha satışı veya plasiyerlik",
+                  "Toptan ticaret",
+                  "Mağazada satış",
+                  "Telefonla satış",
+                  "Satış deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık satış deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Bir işletme sahibine yaptığınız en iyi satışı iki cümleyle anlatın.",
+                "tur": "Kısa yanıt (isteğe bağlı)"
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        },
+        {
+          "id": "plasiyer-karusel",
+          "baslik": "Reklam 2: Kaydırmalı görsel (karusel)",
+          "onizleme": {
+            "birincilMetin": "İşi 4 adımda anlatıyoruz. Kartları kaydırın. Maaşlı ve SGK’lı saha satış işi. Ofis İstoç’tadır.",
+            "baslik": "Saha satış uzmanı",
+            "aciklama": "İşi 4 kartta okuyun.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Kart 1: Sabah ofiste günün listesi. Kart 2: Toptancı ziyareti. Kart 3: iStoc kataloğunu gösterme. Kart 4: Maaş, prim ve SGK bilgisi.",
+            "gorselYazisi": "İş 4 adımda"
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İstihdam | Lead | plasiyer-karusel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Karusel, 4 kart, her kart 1:1 (1080 × 1080 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Kart 1: Sabah ofiste günün listesi. Kart 2: Toptancı ziyareti. Kart 3: iStoc kataloğunu gösterme. Kart 4: Maaş, prim ve SGK bilgisi.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "İşi 4 adımda anlatıyoruz. Kartları kaydırın. Maaşlı ve SGK’lı saha satış işi. Ofis İstoç’tadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Saha satış uzmanı",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "İşi 4 kartta okuyun.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc saha satış başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İstihdam | Lead&utm_content=plasiyer-karusel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc saha satış başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Saha satış uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte satış deneyiminiz var?",
+                "secenekler": [
+                  "Emlak danışmanlığı",
+                  "Saha satışı veya plasiyerlik",
+                  "Toptan ticaret",
+                  "Mağazada satış",
+                  "Telefonla satış",
+                  "Satış deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık satış deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Bir işletme sahibine yaptığınız en iyi satışı iki cümleyle anlatın.",
+                "tur": "Kısa yanıt (isteğe bağlı)"
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saha-toptan",
+      "oncelik": 2,
+      "baslik": "Toptan ticarette çalışanlar",
+      "ozet": "Bu set toptan ticaret çalışanlarını hedefler. İstoç, Merter ve Tekstilkent çalışanları toptancının dilini bilir. Toptancının sorununu da bilir. M7 metrosu Tekstilkent’i Mahmutbey’e bağlar.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Toptan ticaret",
+          "Tekstil",
+          "Hazır giyim",
+          "İhracat",
+          "E-ticaret"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "iStoc | Saha satış uzmanı | Toptan ticarette çalışanlar",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 400 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. Aşağıdaki ilgi alanlarını “kitle önerisi” olarak ekleyin.",
+          "neden": "İş reklamında hedefleme zaten dardır. Öneriler Meta’ya başlangıç yönü verir. Meta daha iyi sonuç veren kişileri de bulabilir.",
+          "secenekler": [
+            "Kapalı: yalnız seçilen ilgi alanları"
+          ]
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Toptan ticaret",
+            "Tekstil",
+            "Hazır giyim",
+            "İhracat",
+            "E-ticaret"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Bu kitle küçük kalabilir. Sonuç gelmezse set bütçesini öteki iki sete aktarın.",
+          "kaynak": [
+            "metaHaricKalkti",
+            "metaKitle",
+            "onetEmlak",
+            "onetSatis"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "toptan-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Toptan ticarette çalıştıysanız toptancının ne istediğini bilirsiniz. iStoc toptancının ürünlerini alıcıya dijital katalogla gösterir. Bu işte toptancılara iStoc’u anlatırsınız. Maaşlı, primli ve SGK’lı iş. Ofis İstoç’tadır.",
+            "baslik": "Toptancının dilini bilen satışçı",
+            "aciklama": "Maaş + prim + SGK.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "İstoç’ta bir toptancı dükkânında askıdaki ürünler ve telefonda iStoc kataloğu. Gerçek çekim.",
+            "gorselYazisi": "Toptancıyı tanıyorsanız bu iş sizin."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İstihdam | Lead | toptan-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "İstoç’ta bir toptancı dükkânında askıdaki ürünler ve telefonda iStoc kataloğu. Gerçek çekim.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Toptan ticarette çalıştıysanız toptancının ne istediğini bilirsiniz. iStoc toptancının ürünlerini alıcıya dijital katalogla gösterir. Bu işte toptancılara iStoc’u anlatırsınız. Maaşlı, primli ve SGK’lı iş. Ofis İstoç’tadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Toptancının dilini bilen satışçı",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Maaş + prim + SGK.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc saha satış başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İstihdam | Lead&utm_content=toptan-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc saha satış başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Saha satış uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Hangi işte satış deneyiminiz var?",
+                "secenekler": [
+                  "Emlak danışmanlığı",
+                  "Saha satışı veya plasiyerlik",
+                  "Toptan ticaret",
+                  "Mağazada satış",
+                  "Telefonla satış",
+                  "Satış deneyimim yok"
+                ]
+              },
+              {
+                "soru": "Kaç yıllık satış deneyiminiz var?",
+                "secenekler": [
+                  "1 yıldan az",
+                  "1 – 3 yıl",
+                  "3 – 5 yıl",
+                  "5 yıldan fazla"
+                ]
+              },
+              {
+                "soru": "Bir işletme sahibine yaptığınız en iyi satışı iki cümleyle anlatın.",
+                "tur": "Kısa yanıt (isteğe bağlı)"
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    },
+    {
+      "id": "crm-masasi",
+      "oncelik": 3,
+      "baslik": "Pazarlama CRM uzmanı",
+      "ozet": "Bu set masa başında çalışacak CRM uzmanını arar. CRM uzmanı telefonla, WhatsApp’la ve e-postayla satıcı adayı bulur. Saha ekibine randevu ayarlar. CRM kayıtlarını her gün günceller. Sitedeki görev kartına göre günlük hedef 60 arama, 20 nitelikli görüşme ve 3 randevudur. Çağrı merkezi ve telefonla satış deneyimi olan kişiler bu işe yakındır.",
+      "kitle": {
+        "konum": {
+          "pin": {
+            "ad": "Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar",
+            "kisaAd": "İstoç",
+            "enlem": 41.06575,
+            "boylam": 28.83137
+          },
+          "yaricapKm": 15,
+          "halkalar": [
+            {
+              "km": 10,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece"
+              ]
+            },
+            {
+              "km": 15,
+              "ilceler": [
+                "Bağcılar",
+                "Sultangazi",
+                "Esenler",
+                "Başakşehir",
+                "Güngören",
+                "Gaziosmanpaşa",
+                "Bahçelievler",
+                "Bayrampaşa",
+                "Eyüpsultan",
+                "Küçükçekmece",
+                "Bakırköy",
+                "Zeytinburnu",
+                "Kağıthane",
+                "Beyoğlu",
+                "Şişli",
+                "Esenyurt",
+                "Avcılar",
+                "Fatih",
+                "Beşiktaş"
+              ]
+            },
+            {
+              "km": 20,
+              "ilceler": [
+                "15 km içindeki bütün ilçeler",
+                "Arnavutköy",
+                "Üsküdar",
+                "Beylikdüzü",
+                "Kadıköy"
+              ]
+            },
+            {
+              "km": 25,
+              "ilceler": [
+                "20 km içindeki bütün ilçeler",
+                "Büyükçekmece",
+                "Sarıyer"
+              ]
+            }
+          ]
+        },
+        "yas": "18 – 65+",
+        "cinsiyet": "Tümü",
+        "diller": [
+          "Türkçe"
+        ],
+        "dahil": [
+          "Çağrı merkezi",
+          "Müşteri hizmetleri",
+          "Telefonla satış",
+          "Satış"
+        ],
+        "daralt": [
+          "Daraltma kullanılmaz"
+        ],
+        "haric": [
+          "Hariç tutma kullanılmaz"
+        ]
+      },
+      "alanlar": [
+        {
+          "ekran": "Reklam seti adı",
+          "ingilizce": "Ad set name",
+          "deger": "iStoc | Pazarlama CRM uzmanı | Telefon deneyimi",
+          "neden": "Set adı personayı ve kitleyi söyler.",
+          "kopyala": true
+        },
+        {
+          "ekran": "Dönüşüm konumu",
+          "ingilizce": "Conversion location",
+          "deger": "Anında formlar",
+          "neden": "Aday formu Facebook veya Instagram içinde doldurur. Siteye gitmesi gerekmez. Bu yol telefonda en az adımla biter.",
+          "secenekler": [
+            "İnternet sitesi",
+            "Messenger",
+            "WhatsApp",
+            "Aramalar"
+          ],
+          "kaynak": [
+            "formRehber"
+          ]
+        },
+        {
+          "ekran": "Performans hedefi",
+          "ingilizce": "Performance goal",
+          "deger": "Potansiyel müşteri sayısını en üst düzeye çıkarın",
+          "neden": "İlk haftalarda amaç yeterli başvuru toplamaktır. CRM bağlantısı kurulunca “Dönüşüm potansiyel müşterilerini artırın” hedefine geçin. Bu hedef nitelikli başvurulara göre öğrenir.",
+          "secenekler": [
+            "Dönüşüm potansiyel müşterilerini en üst düzeye çıkarın"
+          ]
+        },
+        {
+          "ekran": "Bütçe",
+          "ingilizce": "Budget",
+          "deger": "Günlük 300 TL",
+          "neden": "Bu tutar bir başlangıç varsayımıdır. Gerçek başvuru maliyeti henüz bilinmiyor. Meta’nın öğrenme dönemi için bir sette haftada yaklaşık 50 sonuç gerekir. İlk 7 günün sonunda bir başvurunun maliyetini hesaplayın. Sonra günlük bütçeyi “başvuru maliyeti × 50 ÷ 7” formülüyle yeniden kurun. Günlük bütçe bir ortalamadır. Meta bazı günler bu tutardan fazla harcayabilir. Toplam harcamayı kesin sınırlamak için kampanya harcama sınırını kullanın. İkincil kaynaklara göre Meta faturaya bütçenin %5’i kadar Türkiye konum ücreti ekler. Bu oranı reklam hesabınızın faturasında doğrulayın.",
+          "kaynak": [
+            "metaButce",
+            "metaKonumUcreti"
+          ],
+          "secenekler": [
+            "Toplam bütçe"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Takvim",
+          "ingilizce": "Schedule",
+          "deger": [
+            "Başlangıç: Reklam onaylandıktan sonraki gün",
+            "Bitiş: Boş bırakın",
+            "Reklamlar günün her saatinde yayında kalsın."
+          ],
+          "neden": "Formu gece dolduran aday da sayılır. Başvuruları kimin arayacağı henüz belli değil. Arama çalışma saatlerinde yapılır: hafta içi 08:30 ile 18:30 arası, cumartesi 08:30 ile 13:30 arası."
+        },
+        {
+          "ekran": "Advantage+ kitle",
+          "ingilizce": "Advantage+ audience",
+          "deger": "Açık. İlgi alanlarını öneri olarak ekleyin.",
+          "neden": "Çağrı merkezi çalışanı geniş bir kitledir. Türkiye’de yaklaşık 175.000 kişi bu sektörde çalışır. Meta bu kişileri öneriyle daha kolay bulur.",
+          "kaynak": [
+            "cagriSektor"
+          ]
+        },
+        {
+          "ekran": "Konumlar",
+          "ingilizce": "Locations",
+          "deger": [
+            "“Bırak bir iğne” seçeneğini açın. İğneyi Öksüzoğulları Plaza, İstoç E-1 Blok No:6, Mahmutbey, Bağcılar üstüne koyun.",
+            "Koordinat: 41.06575, 28.83137",
+            "Yarıçap: 15 km",
+            "Konum türü: “Bu konumda yaşayan veya yakın zamanda bulunan kişiler”."
+          ],
+          "neden": "Ofis M3 İSTOÇ durağına kuş uçuşu yaklaşık 500 metre uzaktadır. 15 km içindeki ilçe merkezlerinin çoğu M3 veya M7 metrosuyla bağlıdır. Ads Manager 15 km’den küçük yarıçapı kabul etmezse 15 km kullanın. 25 km zorunlu olursa reklam metnine ofisin yerini yazın. Böylece uzakta oturan kişi kendisi eler. Kaynaklarda adres farklı yazılıyor. Kariyer.net “2416. Sokak, E-1 Blok No:6” yazıyor. Yandex “2413. Sokak No:5” yazıyor. Koordinat bina kaydının ortasıdır. İğneyi koymadan önce ofisin gerçek girişini doğrulayın.",
+          "kaynak": [
+            "plazaOsm",
+            "osmBina",
+            "plazaAdres",
+            "yandexPlaza",
+            "metroM3",
+            "metroM7",
+            "metaKategori",
+            "metaHedef"
+          ],
+          "secenekler": [
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "kopyala": true,
+          "durum": "hesapta-kontrol"
+        },
+        {
+          "ekran": "Yaş",
+          "ingilizce": "Age",
+          "deger": "18 – 65+",
+          "neden": "İş reklamında yaş daraltılmaz. Meta’nın iş kategorisi yaşı 18 ile 65+ arasında sabitler. Türk hukuku da işe alımda yaş ayrımını yasaklar.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Cinsiyet",
+          "ingilizce": "Gender",
+          "deger": "Tümü",
+          "neden": "İş reklamında cinsiyet seçilmez. Bu kural hem Meta’da hem Türk hukukunda vardır.",
+          "kaynak": [
+            "metaKategori",
+            "tihek"
+          ],
+          "durum": "kural"
+        },
+        {
+          "ekran": "Ayrıntılı hedefleme önerileri",
+          "ingilizce": "Detailed targeting",
+          "deger": [
+            "Çağrı merkezi",
+            "Müşteri hizmetleri",
+            "Telefonla satış",
+            "Satış",
+            "CRM"
+          ],
+          "neden": "Bu adlar ilgi alanı önerisidir. Ads Manager’da arayın. Bulunmayanı atlayın.",
+          "kaynak": [
+            "metaKitle",
+            "onetMusteri",
+            "rolKarti"
+          ],
+          "durum": "oneri"
+        },
+        {
+          "ekran": "Diller",
+          "ingilizce": "Languages",
+          "deger": "Türkçe",
+          "neden": "Görüşmeler ve iş Türkçedir. Dil seçimi kitleyi gereksiz yere daraltmaz."
+        },
+        {
+          "ekran": "Reklam alanları",
+          "ingilizce": "Placements",
+          "deger": [
+            "Advantage+ reklam alanları açık kalsın.",
+            "Elle seçerseniz şunları açın: Facebook akışı, Instagram akışı, Instagram hikâyeleri, Instagram Reels, Facebook Reels.",
+            "Audience Network alanını kapatın."
+          ],
+          "neden": "Advantage+ reklamı en ucuz sonucu veren alana taşır. Audience Network başka uygulamalarda gösterilir. Bu alanda yanlışlıkla doldurulan form sayısı artabilir.",
+          "kaynak": [
+            "metaAdvantage"
+          ],
+          "secenekler": [
+            "Elle seçilen reklam alanları"
+          ]
+        },
+        {
+          "ekran": "Marka güvenliği",
+          "ingilizce": "Brand safety",
+          "deger": "Varsayılan ayarı koruyun.",
+          "neden": "Varsayılan ayar reklamı uygunsuz içeriklerin yanında göstermez. Ek ayar ilk aşamada gerekmez."
+        }
+      ],
+      "reklamlar": [
+        {
+          "id": "crm-gorsel",
+          "baslik": "Reklam 1: Tek görsel",
+          "onizleme": {
+            "birincilMetin": "Telefonla satış ve çağrı merkezi deneyimi olanlar için masa başı iş. Satıcı adaylarını arar, saha ekibine randevu ayarlarsınız. Günlük hedef 60 arama ve 3 randevudur. Kayıtları CRM programında tutarsınız. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+            "baslik": "Pazarlama CRM uzmanı arıyoruz",
+            "aciklama": "Masa başı iş. Maaş + SGK.",
+            "dugme": "Şimdi Başvur",
+            "gorselFikri": "Ofiste kulaklıklı bir çalışan ekranda randevu takvimine bakıyor. Gerçek ofis çekimi.",
+            "gorselYazisi": "Telefonda güven veren sese ihtiyacımız var."
+          },
+          "alanlar": [
+            {
+              "ekran": "Reklam adı",
+              "ingilizce": "Ad name",
+              "deger": "2026-12 | iStoc | İstihdam | Lead | crm-gorsel",
+              "neden": "Reklam adı raporda reklamı tanımanızı sağlar.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Biçim",
+              "ingilizce": "Format",
+              "deger": "Tek görsel, 4:5 dikey (1080 × 1350 piksel)",
+              "neden": "Telefonda dikey görsel ekranın daha büyük kısmını kaplar."
+            },
+            {
+              "ekran": "Görsel veya video",
+              "ingilizce": "Media",
+              "deger": "Ofiste kulaklıklı bir çalışan ekranda randevu takvimine bakıyor. Gerçek ofis çekimi.",
+              "neden": "Görselde gerçek ofis ve gerçek çalışanlar kullanılır. Hazır fotoğraf güveni azaltır. Çalışanın görüntüsü için onayını alın."
+            },
+            {
+              "ekran": "Birincil metin",
+              "ingilizce": "Primary text",
+              "deger": "Telefonla satış ve çağrı merkezi deneyimi olanlar için masa başı iş. Satıcı adaylarını arar, saha ekibine randevu ayarlarsınız. Günlük hedef 60 arama ve 3 randevudur. Kayıtları CRM programında tutarsınız. Maaşlı ve SGK’lı iş. Ofis İstoç’tadır, M3 İSTOÇ durağının yanındadır.",
+              "neden": "Metnin ilk 125 karakteri kesilmeden görünür. En önemli bilgi bu yüzden ilk satırdadır.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Başlık",
+              "ingilizce": "Headline",
+              "deger": "Pazarlama CRM uzmanı arıyoruz",
+              "neden": "Başlık kısa tutulur. Telefonda yaklaşık 40 karakter görünür.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Açıklama",
+              "ingilizce": "Description",
+              "deger": "Masa başı iş. Maaş + SGK.",
+              "neden": "Açıklama her alanda görünmez. Bu yüzden önemli bilgi burada tekrar edilmez.",
+              "kopyala": true
+            },
+            {
+              "ekran": "Harekete geçirici düğme",
+              "ingilizce": "Call to action",
+              "deger": "Şimdi Başvur",
+              "neden": "Düğme hazır listeden seçilir. İngilizce ekranda adı “Apply now” olarak görünür."
+            },
+            {
+              "ekran": "Anında form",
+              "ingilizce": "Instant form",
+              "deger": "iStoc CRM uzmanı başvurusu",
+              "neden": "Formun bütün alanları aşağıdaki form kutusundadır."
+            },
+            {
+              "ekran": "URL parametreleri",
+              "ingilizce": "URL parameters",
+              "deger": "utm_source=meta&utm_medium=paid_social&utm_campaign=2026-12 | iStoc | İstihdam | Lead&utm_content=crm-gorsel",
+              "neden": "Form içindeki bağlantıya tıklayan kişi siteye bu etiketle gelir. Böylece başvurunun hangi reklamdan geldiği görülür.",
+              "kopyala": true
+            }
+          ],
+          "form": {
+            "ad": "iStoc CRM uzmanı başvurusu",
+            "tur": "Daha yüksek niyet (göndermeden önce inceleme adımı)",
+            "giris": "Pazarlama CRM uzmanı işi için başvuru formu. Başvurunuzu ekibimiz inceler. Uygun adayları telefonla ararız.",
+            "sorular": [
+              {
+                "soru": "Ad soyad",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefon numarası",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "E-posta",
+                "tur": "Facebook bilgisinden otomatik dolar"
+              },
+              {
+                "soru": "Telefonla satış veya çağrı merkezi deneyiminiz var mı?",
+                "secenekler": [
+                  "Evet, 1 yıldan az",
+                  "Evet, 1 – 3 yıl",
+                  "Evet, 3 yıldan fazla",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Daha önce bir CRM programı kullandınız mı?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Ofisimiz İstoç’tadır. Ofis M3 İSTOÇ durağının yanındadır. Her gün ofise gelebilir misiniz?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              },
+              {
+                "soru": "Çalışma saatleri hafta içi 08:30 – 18:30, cumartesi 08:30 – 13:30’dur. Bu saatler size uygun mu?",
+                "secenekler": [
+                  "Evet",
+                  "Hayır"
+                ]
+              }
+            ],
+            "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
+            "kaynak": [
+              "metaNiyet",
+              "kvkkAydinlatma"
+            ],
+            "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
+            "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          }
+        }
+      ]
+    }
+  ],
+  "uyarilar": [
+    {
+      "baslik": "Reklamda kişisel özellik sorulmaz",
+      "metin": "“Emlakçı mısınız?” veya “İşsiz misiniz?” gibi sorular Meta kuralına aykırıdır. Bunun yerine “Emlak danışmanlığı deneyimi olanlar için” gibi ifadeler kullanın."
+    },
+    {
+      "baslik": "Yaş ve cinsiyet yazılmaz",
+      "metin": "İlan metnine yaş aralığı veya cinsiyet yazmayın. Bu ifade işe alımda ayrımcılık sayılabilir."
+    },
+    {
+      "baslik": "Formda yaş, cinsiyet ve adres sorulmaz",
+      "metin": "İş kategorisindeki formlar bu bilgileri soramaz. Ofise gelebilme durumunu “Evet” veya “Hayır” sorusuyla öğrenin."
+    },
+    {
+      "baslik": "M7 Mecidiyeköy istasyonu kapalı",
+      "metin": "M7 hattında Mecidiyeköy yönünde onarım var. Metro İstanbul bu yönde sefer değişikliği duyurdu. Basına göre açılış hedefi Aralık 2026’nın 2. haftasıdır. Şişli’den gelen adayların yolu bu sürede uzar. Güncel seferi metro.istanbul sitesinden kontrol edin."
+    },
+    {
+      "baslik": "Yol süreleri ölçülmedi",
+      "metin": "Haritadaki uzaklıklar ilçe merkezinin kuş uçuşu uzaklığıdır. İlçenin tamamı halkanın içinde değildir. Adayın gerçek yol süresini görüşmede sorun. Formda tam ev adresi istemeyin."
+    },
+    {
+      "baslik": "Aydınlatma metni gerekli",
+      "metin": "Form Facebook içinde doldurulur. Veri Meta’nın yurt dışındaki sunucularına gider. Bu durum KVKK’ya göre yurt dışına aktarımdır. Hukuk danışmanınızla aydınlatma metnini ve aktarım dayanağını hazırlayın."
+    },
+    {
+      "baslik": "Yayından önce tamamlanacaklar",
+      "metin": "Şu bilgiler henüz belli değil: gerçek Facebook sayfası ve Instagram hesabı, reklam hesabı ve para birimi, başvuruları arayacak kişi, aydınlatma metninin adresi, gerçek görseller ve kullanım izinleri. Bu bilgiler tamamlanmadan reklamı yayınlamayın."
+    },
+    {
+      "baslik": "Faturaya ek tutarlar gelir",
+      "metin": "İkincil kaynaklara göre Meta, Türkiye’de 1 Temmuz 2026’dan beri bütçenin %5’i kadar konum ücreti alır. Meta’nın yardım sayfası giriş istediği için oran birinci kaynaktan okunamadı. Yurt dışından alınan reklam hizmeti için %20 KDV’yi şirket kendisi beyan eder. Mali müşavirinizle tevkifat konusunu da kontrol edin."
+    },
+    {
+      "baslik": "İlgi alanlarını Ads Manager’da arayın",
+      "metin": "Meta, 15 Ocak 2026’da birçok ilgi alanını birleştirdi. Bu plandaki ilgi alanı adları önerilerdir. Her adı Ads Manager arama kutusunda arayın. Bulamazsanız en yakın adı seçin."
+    },
+    {
+      "baslik": "Hariç tutma artık yok",
+      "metin": "Meta, Ocak 2025’te ayrıntılı hedeflemede hariç tutmayı kaldırdı. Bu yüzden plan hariç tutma yerine metinle eleme kullanır."
+    },
+    {
+      "baslik": "Maaş bilgisini netleştirin",
+      "metin": "Sitedeki kazanç planında kadrolu satış uzmanı için 50.000 – 60.000 TL maaş aralığı yazar. Bu tutarın brüt mü net mi olduğu sitede yazmıyor. Reklama yazmadan önce bunu netleştirin. Kariyer.net’te saha satış temsilcisinin 2026 ortalaması 52.033 TL’dir."
+    }
+  ],
+  "kaynaklar": [
+    {
+      "id": "metaKategori",
+      "ad": "Meta geliştirici belgesi: Özel reklam kategorileri",
+      "url": "https://developers.facebook.com/docs/marketing-api/audiences/special-ad-category",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaHedef",
+      "ad": "Meta geliştirici belgesi: Temel hedefleme (konum ve yarıçap)",
+      "url": "https://developers.facebook.com/docs/marketing-api/audiences/reference/basic-targeting",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaAyrimcilik",
+      "ad": "Meta reklam standartları: Ayrımcı uygulamalar (Türkçe)",
+      "url": "https://transparency.meta.com/tr-tr/policies/ad-standards/unacceptable-content/discriminatory-practices/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKisisel",
+      "ad": "Meta reklam standartları: Kişisel özellikler",
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaHaricKalkti",
+      "ad": "Meta: Ayrıntılı hedeflemede hariç tutma kaldırıldı (21 Ocak 2025)",
+      "url": "https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKonumUcreti",
+      "ad": "Webtekno: Meta Türkiye reklamlarına konum ücreti (24 Haziran 2026)",
+      "url": "https://www.webtekno.com/meta-turkiye-reklamlar-konum-ucreti-alacak-h218926.html",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaAdvantage",
+      "ad": "Meta geliştirici blogu: Advantage+ yapısı (13 Şubat 2026)",
+      "url": "https://developers.facebook.com/blog/post/2026/02/13/asc-and-aac-deprecation-mapi-v25/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "formRehber",
+      "ad": "Jon Loomer: Meta anında form rehberi",
+      "url": "https://www.jonloomer.com/instant-forms/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kategoriRehber",
+      "ad": "Jon Loomer: Meta özel reklam kategorileri",
+      "url": "https://www.jonloomer.com/special-ad-categories-meta-ads/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "tihek",
+      "ad": "TİHEK: İş ilanında ayrımcılık kararı",
+      "url": "https://www.tihek.gov.tr/public/editor/uploads/PDF.pdf",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "plazaOsm",
+      "ad": "OpenStreetMap: Öksüzoğulları Plaza konumu",
+      "url": "https://nominatim.openstreetmap.org/search?q=%C3%96ks%C3%BCzo%C4%9Fullar%C4%B1+Plaza&format=json",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "plazaAdres",
+      "ad": "Kariyer.net: Öksüzoğulları Plaza adresi",
+      "url": "https://www.kariyer.net/firma-profil/oksuzogullari-horeca-ve-ev-gerecleri-a-s-333406-383519",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "m3",
+      "ad": "Vikipedi: M3 metro hattı ve otobüs bağlantıları",
+      "url": "https://en.wikipedia.org/wiki/M3_(Istanbul_Metro)",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "m7",
+      "ad": "Vikipedi: M7 metro hattı",
+      "url": "https://en.wikipedia.org/wiki/M7_(Istanbul_Metro)",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "m7Mecidiyekoy",
+      "ad": "Evrensel: M7 Mecidiyeköy istasyonu kapalı (19 Ekim 2026)",
+      "url": "https://www.evrensel.net/haber/6005577/m7-mecidiyekoy-istasyonu-ne-zaman-acilacak-ibb-meclis-uyesi-tarih-verdi",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "emlakSayi",
+      "ad": "Datça Haber: Yetki belgeli emlak işletmesi sayısı düştü",
+      "url": "https://www.datca-haber.com/haber/emlak-sektorunde-dikkat-ceken-gerileme-9-ayda-5-bin-928-azalma-7349",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "konutSatis",
+      "ad": "Politikam: TÜİK Ekim 2026 konut satışları",
+      "url": "https://www.politikam.com/tuik-ekim-2026-konut-satislari-yuzde-23-3-dustu",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "emlakHarc",
+      "ad": "Alomaliye: 2026 ticaret yetki belgesi harcı",
+      "url": "https://www.alomaliye.com/2025/12/22/2026-ticaret-yetki-belgesi-harci-kimler-oder-ne-kadar-oder/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "sahaMaas",
+      "ad": "Kariyer.net: Saha satış temsilcisi maaşı 2026",
+      "url": "https://www.kariyer.net/pozisyonlar/saha+satis+temsilcisi/maas",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "plasiyerMaas",
+      "ad": "Kariyer.net: Plasiyer maaşı 2026",
+      "url": "https://www.kariyer.net/pozisyonlar/plasiyer/maas",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "cagriSektor",
+      "ad": "Milli Gazete: Çağrı merkezlerinde 175 bin çalışan",
+      "url": "https://www.milligazete.com.tr/cagri-merkezlerinde-yapay-zeka-donusumu-175-bin-calisan-icin-mesai-degisiyor",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "asgari",
+      "ad": "Çalışma ve Sosyal Güvenlik Bakanlığı: 2026 asgari ücret",
+      "url": "https://csgb.gov.tr/dhdb/haberler/23122025/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "dhv",
+      "ad": "Alomaliye: Dijital hizmet vergisi 2026’da %5",
+      "url": "https://www.alomaliye.com/2025/12/25/dijital-hizmet-vergisi-orani-dusuruldu-2026-yilinda-yuzde-5-2027-yilinda-yuzde-2-5/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kdv",
+      "ad": "Muhasebenews: Yurt dışı reklam hizmetinde KDV",
+      "url": "https://www.muhasebenews.com/?p=160943",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAktarim",
+      "ad": "KVKK: Yurt dışına aktarım",
+      "url": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "onetEmlak",
+      "ad": "O*NET: Emlak satış temsilcisi görevleri (ABD)",
+      "url": "https://www.onetonline.org/link/summary/41-9022.00",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metroM3",
+      "ad": "Metro İstanbul: M3 hattı",
+      "url": "https://metro.istanbul/Hatlarimiz/HatDetay?hat=M3&lang=en",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metroM7",
+      "ad": "Metro İstanbul: M7 hattı",
+      "url": "https://www.metro.istanbul/en/Hatlarimiz/HatDetay?hat=M7",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metroM7Onarim",
+      "ad": "Metro İstanbul: M7 hattında onarım duyurusu",
+      "url": "https://www.metro.istanbul/duyuru/detay/m7-yildiz-mahmutbey-metro-hattinda-onarim-calismasi-270426",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "osmBina",
+      "ad": "OpenStreetMap: Öksüzoğulları Plaza bina kaydı",
+      "url": "https://www.openstreetmap.org/way/383992474",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "yandexPlaza",
+      "ad": "Yandex Haritalar: Öksüzoğulları Plaza kaydı",
+      "url": "https://yandex.com.tr/maps/org/oksuzogullari_plaza/151624239373/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "kvkkAydinlatma",
+      "ad": "KVKK: Aydınlatma yükümlülüğü tebliği",
+      "url": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaKitle",
+      "ad": "Meta: Advantage+ kitle",
+      "url": "https://eventsmanager.facebook.com/business/ads/meta-advantage-plus/audience",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaNiyet",
+      "ad": "Meta geliştirici belgesi: Formda gözden geçirme adımı",
+      "url": "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/create/v2.6/",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "metaButce",
+      "ad": "Meta: Bütçe türleri",
+      "url": "https://business-auth.facebook.com/business/ads/pricing",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "onetSatis",
+      "ad": "O*NET: Hizmet satış temsilcisi görevleri (ABD)",
+      "url": "https://www.onetonline.org/link/summary/41-3091.00",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "onetMusteri",
+      "ad": "O*NET: Müşteri hizmetleri temsilcisi görevleri (ABD)",
+      "url": "https://www.onetonline.org/link/summary/43-4051.00",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    },
+    {
+      "id": "rolKarti",
+      "ad": "19ekim sitesi: Görev kartlarının kaynağı (roles.ts)",
+      "url": "https://github.com/karacaismail/19ekim/blob/main/src/data/roles.ts",
+      "bakildi": "30 Kasım 2026 Pazartesi"
+    }
+  ]
+}

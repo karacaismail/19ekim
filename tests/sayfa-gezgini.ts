@@ -21,10 +21,17 @@ import { expect, type Page } from '@playwright/test';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 
+/**
+ * Site kabuğu dışında kalan bağımsız sayfalar. Bu sayfalar Astro ile derlenmez ve site menüsünü taşımaz.
+ * Gezgin bu sayfaları gezmez. Meta reklam planını `tests/politika-reklam-plani.spec.ts` denetler.
+ */
+export const BAGIMSIZ_SAYFALAR = ['/meta-reklam/'];
+
 function rotalar(dizin = DIST, on = '/'): string[] {
   const sonuc: string[] = [];
   for (const ad of readdirSync(dizin)) {
     if (ad === '_astro') continue;
+    if (BAGIMSIZ_SAYFALAR.includes(`${on}${ad}/`)) continue;
     const yol = join(dizin, ad);
     if (statSync(yol).isDirectory()) sonuc.push(...rotalar(yol, `${on}${ad}/`));
     else if (ad === 'index.html') sonuc.push(on);

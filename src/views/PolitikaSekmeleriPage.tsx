@@ -9,6 +9,7 @@ import { PolitikaAkisi } from './PolitikaAkisi';
 import { KazancPlaniBolumu } from '../components/KazancPlaniBolumu';
 import { TanitimDosyalari } from '../components/TanitimDosyalari';
 import { OnboardingDosyalari } from '../components/OnboardingDosyalari';
+import { ReklamPlaniBaglantisi } from '../components/ReklamPlaniBaglantisi';
 
 const PROJELER = [{ id: 'istoc', ad: 'iStoc' }, { id: 'segika', ad: 'Segika' }] as const;
 // Kullanıcı kararı 17 Kasım 2026: “Öncü ortak” rolü ve bütün içeriği bu sayfadan kalktı. Eski adres ilk role döner.
@@ -124,6 +125,8 @@ function RehberSekmeleri({ eskiRol }: { eskiRol?: RolId }) {
             <Tabs.List aria-label="Çalışma rolü">
               {SEKMELER.map((p) => <Tabs.Tab key={p.id} value={p.id}>{KISA_ADLAR[p.id]}</Tabs.Tab>)}
             </Tabs.List>
+            {/* Her rol kendi reklam setine gider. Plan yeni sekmede açılır. */}
+            <ReklamPlaniBaglantisi proje={secim.proje} sekme={secim.rol} />
             {/* Tanıtım dosyaları dört rolü de anlatır. Bu yüzden bölüm bütün rol sekmelerinde aynıdır. */}
             <TanitimDosyalari proje={secim.proje} />
             <OnboardingDosyalari proje={secim.proje} sekme={secim.rol} />

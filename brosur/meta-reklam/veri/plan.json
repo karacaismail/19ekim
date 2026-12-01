@@ -1,0 +1,10 @@
+{
+  "surum": 1,
+  "hazirlanma": "30 Kasım 2026 Pazartesi",
+  "dosyalar": [
+    "istoc-istihdam.json",
+    "segika-istihdam.json",
+    "istoc-is-ortakligi.json",
+    "segika-is-ortakligi.json"
+  ]
+}

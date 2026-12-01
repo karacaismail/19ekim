@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures/persona';
-import { TUM_SAYFALAR } from './sayfa-gezgini';
+import { BAGIMSIZ_SAYFALAR, TUM_SAYFALAR } from './sayfa-gezgini';
 import { APPLETLER } from '../src/data/applet';
 
 /**
@@ -15,7 +15,8 @@ import { APPLETLER } from '../src/data/applet';
  */
 const TABAN = '/19ekim';
 const GEZILEN = TUM_SAYFALAR.filter((y) => !y.startsWith('/email/'));
-const VAR_OLAN = new Set(TUM_SAYFALAR.map((y) => y.replace(/\?.*$/, '')));
+// Bağımsız sayfa (Meta reklam planı) gezilmez ama vardır. Adresindeki `#k=…&s=…` bir öğe değil, açılacak kampanya ve settir.
+const VAR_OLAN = new Set([...TUM_SAYFALAR.map((y) => y.replace(/\?.*$/, '')), ...BAGIMSIZ_SAYFALAR]);
 const ARACLAR = new Set(APPLETLER.map((a) => a.id));
 
 interface Baglanti {
@@ -60,7 +61,7 @@ test.describe('iç bağlantılar', () => {
     expect([...new Set(kirik)], 'hedef sayfası olmayan bağlantı').toEqual([]);
 
     // Bölüm adresi: hedef sayfa gezildiyse kimlikleri bilinir. Gezilmeyen hedef (ör. sürümsüz adres) bir kez açılır.
-    const parcali = baglantilar.filter((b) => b.parca && VAR_OLAN.has(b.yol));
+    const parcali = baglantilar.filter((b) => b.parca && VAR_OLAN.has(b.yol) && !BAGIMSIZ_SAYFALAR.includes(b.yol));
     for (const hedef of new Set(parcali.map((b) => b.yol))) {
       if (kimlikler.has(hedef)) continue;
       await page.goto(hedef.slice(1));
