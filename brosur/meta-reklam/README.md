@@ -66,3 +66,18 @@ node brosur/meta-reklam/siteye-kopyala.mjs
 ```
 
 Komut dosyaları `public/meta-reklam/` klasörüne kopyalar. Yazı tipi dosyalarını da planın yanına koyar.
+
+## Görsel yönergesi
+
+Her reklamda “Görsel nasıl olmalı?” bölümü vardır. Bölümde kitle, görselin neden ilgi çektiği ve promptlar yazar.
+Prompt, görsel üreten yapay zekâya verilen metindir. Promptlar İngilizcedir.
+
+Yönergeleri `gorsel-veri.mjs` dosyası yazar. Yönergeyi değiştirmek için bu dosyayı düzenleyin. Sonra iki komutu sırayla çalıştırın:
+
+```bash
+node brosur/meta-reklam/gorsel-veri.mjs
+```
+
+```bash
+node brosur/meta-reklam/siteye-kopyala.mjs
+```

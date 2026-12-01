@@ -373,6 +373,20 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/istoc/istoc-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "Toptancıya hizmet veren firmalar görür. Örneğin katalog stüdyoları ve yazılım firmaları görür.",
+            "cekim": "Firma kendi işini görür. Müşterisine bir hizmet daha sunabileceğini düşünür.",
+            "maddeler": [
+              "Ürün çekimi yapılan gerçek bir stüdyo gösterin.",
+              "Tablet ekranı boş kalsın."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "A small product photography studio in Istanbul, a Turkish photographer in his 30s arranges a pair of shoes on a white table under a softbox, a tablet on a stand next to the table with a blank screen, cables and light stands visible, behind-the-scenes feeling. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 4:5 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -653,6 +667,20 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/istoc/istoc-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "Ticaret ve e-ihracat üzerine içerik üreten kişiler görür.",
+            "cekim": "İçerik üreticisi kendi çekim tarzını görür. Kitlesine yararlı bir araç anlatabileceğini düşünür.",
+            "maddeler": [
+              "Videoyu içerik üreticisi kendi çeksin. Prompt yalnız kapak görseli içindir.",
+              "Videoda “Reklam” veya “Tanıtım” etiketi görünsün. Bu etiket 1 Ağustos 2026’dan beri zorunludur."
+            ],
+            "istemler": [
+              {
+                "ad": "Video kapağı",
+                "prompt": "A Turkish content creator in his late 20s films himself with a smartphone in a busy wholesale market corridor, he holds the phone at arm length and talks to the camera, shop fronts with goods behind him. Keep the main subject in the middle of the frame, leave the top and bottom fifth of the frame free of faces and hands. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 9:16 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -919,6 +947,20 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/istoc/istoc-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "iStoc kullanan satıcılar görür.",
+            "cekim": "Satıcı komşusuyla sohbetini görür. Tavsiye doğal bir konuşma gibi görünür.",
+            "maddeler": [
+              "İki dükkân sahibi çay içerken konuşsun.",
+              "Telefon ekranı boş kalsın."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "Two Turkish shop owners in their 40s and 50s chat in front of neighboring wholesale shops with glasses of Turkish tea, one shows the other something on his smartphone, the phone screen is blank, warm everyday moment. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, square 1:1 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -1065,5 +1107,25 @@
       "url": "https://business-auth.facebook.com/business/ads/pricing",
       "bakildi": "30 Kasım 2026 Pazartesi"
     }
-  ]
+  ],
+  "gorselYonergesi": {
+    "baslik": "Bütün reklam görselleri için kurallar",
+    "aciklama": "Görsel, reklamı gören kişinin kendi işini tanıdığı bir an olmalı. Görsel ilgi çekmeli ama gerçeği abartmamalı.",
+    "kurallar": [
+      "Görselde bir kişi ve bir iş anı gösterin. Telefon ekranında görsel küçük görünür. Kalabalık sahne okunmaz.",
+      "Kişi, reklamın kitlesine benzesin. Örneğin mali müşavir reklamında bir müşavir bürosu görünsün.",
+      "Reklamlarda farklı yaştan ve cinsiyetten kişiler kullanın. İş ilanında tek bir yaşı veya cinsiyeti öne çıkarmayın.",
+      "Gerçek mekân gösterin. Örneğin İstoç çarşısını veya gerçek ofisi gösterin.",
+      "Doğal ışık ve sade renk kullanın. Abartılı gülümseme ve poz verilmiş el sıkışma kullanmayın.",
+      "Para, banknot, lüks araba ve “zengin olun” görüntüsü kullanmayın. Meta gerçek dışı sonuç vaadini reddeder.",
+      "iStoc ekranını yapay zekâya çizdirmeyin. Yapay zekâ ekranı yanlış çizer. Gerçek ekran görüntüsünü sonra ekleyin.",
+      "Görsele yazıyı yapay zekâ ile yazdırmayın. Yazıyı sonra tasarım programında ekleyin. Görseldeki yazı en çok 8 kelime olsun.",
+      "Görselin üst ve alt kenarına önemli öğe koymayın. Reels’te bu alanları profil adı ve düğmeler kapatır.",
+      "Gerçek fotoğraf çekebiliyorsanız gerçek fotoğrafı kullanın. Görselde görünen kişiden yazılı izin alın.",
+      "Gerçek çekim yapılamazsa aşağıdaki promptları kullanın. Üretilen görseli “çalışanımız” diye tanıtmayın."
+    ],
+    "promptNotu": "Prompt, görsel üreten yapay zekâya verilen metindir. Promptlar İngilizcedir. Bu araçlar İngilizce metni daha doğru anlar. Promptu kopyalayın ve görsel aracına yapıştırın.",
+    "negatif": "text, letters, words, captions, watermark, logo, brand name, readable screen content, user interface, money, banknotes, coins, luxury car, gold, exaggerated smile, thumbs up, posed stock photo, studio backdrop, plastic skin, extra fingers, distorted hands, deformed face, cartoon, illustration, 3d render, oversaturated colors, heavy filter",
+    "negatifNotu": "Negatif prompt, görselde istemediğiniz şeylerin listesidir. Aracınızda “Negative prompt” alanı varsa bu metni oraya yapıştırın."
+  }
 }

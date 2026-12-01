@@ -497,6 +497,20 @@
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
             "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          },
+          "gorsel": {
+            "kitle": "Emlak danışmanlığı yapmış, sahada müşteriyle konuşmaya alışık kişiler görür.",
+            "cekim": "Kişi kendi becerisini tanır. Müşteriyle yüz yüze konuşma, yeni bir sektörde de işe yarar.",
+            "maddeler": [
+              "Satış uzmanı ve toptancı aynı karede konuşsun.",
+              "Tablet ekranı okunmasın. iStoc ekranını sonra ekleyin."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "Istanbul wholesale market arcade, a Turkish field sales representative in his late 30s in a smart casual navy jacket stands at a textile wholesaler counter and shows a tablet to the shop owner in his 50s, both in real conversation, folded fabric rolls on shelves behind them, eye level, 35mm lens, shallow depth of field. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 4:5 aspect ratio."
+              }
+            ]
           }
         },
         {
@@ -634,6 +648,20 @@
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
             "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          },
+          "gorsel": {
+            "kitle": "Emlak danışmanlığı yapmış ve saha işini seven kişiler görür.",
+            "cekim": "Kişi bir iş gününü baştan sona görür. Ulaşımın kolay olduğunu da görür.",
+            "maddeler": [
+              "Videoyu gerçek bir çalışan telefonla çeksin. Prompt yalnız kapak görseli içindir.",
+              "Sahneler şunlardır: metro durağı, ofis, toptancı ziyareti ve akşam kaydı."
+            ],
+            "istemler": [
+              {
+                "ad": "Video kapağı",
+                "prompt": "A Turkish woman in her early 30s working as a field sales representative walks out of a metro station exit toward large wholesale market buildings in the morning, holding a phone and a small shoulder bag, confident relaxed walk, no readable signs. Keep the main subject in the middle of the frame, leave the top and bottom fifth of the frame free of faces and hands. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 9:16 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -1032,6 +1060,20 @@
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
             "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          },
+          "gorsel": {
+            "kitle": "Plasiyerlik, POS, telekom veya sigorta satışı yapmış kişiler görür.",
+            "cekim": "Kişi esnafı tanır. Bu tanışıklık yeni üründe de işe yarar.",
+            "maddeler": [
+              "El sıkışma poz gibi durmasın. Konuşmanın içinden bir an olsun.",
+              "Arkada gerçek raflar ve ürünler görünsün."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "In front of a wholesale shop in an Istanbul trade center, a Turkish field salesman in his 40s with a sales bag on his shoulder shakes hands with the shop owner in a work apron in the middle of a friendly conversation, shelves full of boxed goods behind them, slight side angle, 35mm lens. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 4:5 aspect ratio."
+              }
+            ]
           }
         },
         {
@@ -1169,6 +1211,28 @@
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
             "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          },
+          "gorsel": {
+            "kitle": "Saha satışı deneyimi olan kişiler görür. Bu kişiler işi adım adım görmek ister.",
+            "cekim": "Kişi kartları kaydırarak işin bir gününü tanır. Belirsizlik azalır.",
+            "maddeler": [
+              "Dört kart aynı kişiyi ve aynı ışığı kullansın.",
+              "4. kart fotoğraf değildir. Maaş, prim ve SGK yazısını tasarım programında düz zemine yazın."
+            ],
+            "istemler": [
+              {
+                "ad": "Kart 1: Sabah ofiste",
+                "prompt": "A Turkish field sales representative in his 40s sits at a simple office desk in the morning and marks a printed visit list with a pen, a glass of tea next to him, window light. Keep the center of the frame calm and empty for text added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, square 1:1 aspect ratio."
+              },
+              {
+                "ad": "Kart 2: Toptancı ziyareti",
+                "prompt": "The same salesman enters a wholesale clothing shop and greets the owner at the doorway, racks of garments inside, Istanbul trade center corridor behind him. Keep the center of the frame calm and empty for text added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, square 1:1 aspect ratio."
+              },
+              {
+                "ad": "Kart 3: Kataloğu gösterme",
+                "prompt": "Close-up of a shop counter, the salesman holds a smartphone toward the shop owner, the phone screen is plain and blank so a real screenshot can be placed later, hands look natural. Keep the center of the frame calm and empty for text added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, square 1:1 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -1565,6 +1629,20 @@
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
             "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          },
+          "gorsel": {
+            "kitle": "Toptan ticarette çalışmış ve toptancının dilini bilen kişiler görür.",
+            "cekim": "Kişi tanıdığı ortamı görür. Kendi deneyiminin değerli olduğunu hisseder.",
+            "maddeler": [
+              "Dükkân içi gerçek bir toptancı dükkânı olsun.",
+              "Telefon ekranı boş kalsın. iStoc kataloğunu sonra ekleyin."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "Inside a wholesale clothing shop in Istanbul, a Turkish woman in her 30s who works in wholesale trade stands between racks of hanging garments and checks her smartphone, focused expression, cardboard boxes stacked on the side. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 4:5 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -1951,6 +2029,20 @@
             ],
             "onay": "Ek onay kutusu: “İş fırsatları için benimle telefonla ve e-postayla iletişim kurulmasını kabul ediyorum.” Bu kutu isteğe bağlıdır.",
             "bitis": "Başvurunuz bize ulaştı. Ekibimiz başvurunuzu inceleyecek. Uygun adayları telefonla arayacağız."
+          },
+          "gorsel": {
+            "kitle": "Çağrı merkezi veya telefonla satış deneyimi olan kişiler görür.",
+            "cekim": "Kişi masa başı ve düzenli bir işi görür. Sakin bir ofis güven verir.",
+            "maddeler": [
+              "Kulaklık, masa ve takvim görünsün.",
+              "Ekrandaki takvim okunmasın."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "A Turkish office worker in her late 20s wearing a headset sits at a tidy desk in a small modern office and looks at an appointment calendar on a monitor, a paper notebook and pen on the desk, window light from the side. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 4:5 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -2231,5 +2323,25 @@
       "url": "https://github.com/karacaismail/19ekim/blob/main/src/data/roles.ts",
       "bakildi": "30 Kasım 2026 Pazartesi"
     }
-  ]
+  ],
+  "gorselYonergesi": {
+    "baslik": "Bütün reklam görselleri için kurallar",
+    "aciklama": "Görsel, reklamı gören kişinin kendi işini tanıdığı bir an olmalı. Görsel ilgi çekmeli ama gerçeği abartmamalı.",
+    "kurallar": [
+      "Görselde bir kişi ve bir iş anı gösterin. Telefon ekranında görsel küçük görünür. Kalabalık sahne okunmaz.",
+      "Kişi, reklamın kitlesine benzesin. Örneğin mali müşavir reklamında bir müşavir bürosu görünsün.",
+      "Reklamlarda farklı yaştan ve cinsiyetten kişiler kullanın. İş ilanında tek bir yaşı veya cinsiyeti öne çıkarmayın.",
+      "Gerçek mekân gösterin. Örneğin İstoç çarşısını veya gerçek ofisi gösterin.",
+      "Doğal ışık ve sade renk kullanın. Abartılı gülümseme ve poz verilmiş el sıkışma kullanmayın.",
+      "Para, banknot, lüks araba ve “zengin olun” görüntüsü kullanmayın. Meta gerçek dışı sonuç vaadini reddeder.",
+      "iStoc ekranını yapay zekâya çizdirmeyin. Yapay zekâ ekranı yanlış çizer. Gerçek ekran görüntüsünü sonra ekleyin.",
+      "Görsele yazıyı yapay zekâ ile yazdırmayın. Yazıyı sonra tasarım programında ekleyin. Görseldeki yazı en çok 8 kelime olsun.",
+      "Görselin üst ve alt kenarına önemli öğe koymayın. Reels’te bu alanları profil adı ve düğmeler kapatır.",
+      "Gerçek fotoğraf çekebiliyorsanız gerçek fotoğrafı kullanın. Görselde görünen kişiden yazılı izin alın.",
+      "Gerçek çekim yapılamazsa aşağıdaki promptları kullanın. Üretilen görseli “çalışanımız” diye tanıtmayın."
+    ],
+    "promptNotu": "Prompt, görsel üreten yapay zekâya verilen metindir. Promptlar İngilizcedir. Bu araçlar İngilizce metni daha doğru anlar. Promptu kopyalayın ve görsel aracına yapıştırın.",
+    "negatif": "text, letters, words, captions, watermark, logo, brand name, readable screen content, user interface, money, banknotes, coins, luxury car, gold, exaggerated smile, thumbs up, posed stock photo, studio backdrop, plastic skin, extra fingers, distorted hands, deformed face, cartoon, illustration, 3d render, oversaturated colors, heavy filter",
+    "negatifNotu": "Negatif prompt, görselde istemediğiniz şeylerin listesidir. Aracınızda “Negative prompt” alanı varsa bu metni oraya yapıştırın."
+  }
 }

@@ -372,6 +372,20 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "Mali müşavirler ve bordro büroları görür.",
+            "cekim": "Müşavir kendi bürosunu görür. Müşterisine teşvik takibi sunabileceğini düşünür.",
+            "maddeler": [
+              "Gerçek bir mali müşavir bürosu gösterin.",
+              "Ekranda teşvik listesi okunmasın. Rakam görünmesin."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "A Turkish certified public accountant in his 50s sits in his office with shelves of labeled binders and talks to a client on the phone, a monitor with a blurred table in front of him, reading glasses, calm and experienced look. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 4:5 aspect ratio."
+              }
+            ]
           }
         },
         {
@@ -480,6 +494,24 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "Mali müşavirler ve bordro büroları görür.",
+            "cekim": "Müşavir 2026 değişikliklerini kısa kartlarda görür. Bilgi işine yarar.",
+            "maddeler": [
+              "1. ve 2. kart bilgi kartıdır. Fotoğrafı yalnız zemin olarak kullanın.",
+              "Kartlardaki tarih ve oranları tasarım programında yazın. Yapay zekâya yazdırmayın."
+            ],
+            "istemler": [
+              {
+                "ad": "Kart 1 ve 2: Zemin",
+                "prompt": "Top-down flat lay of a tidy accounting desk, a closed payroll folder, a calculator and a pen on a light wooden surface, soft even daylight, lots of empty space. Keep the center of the frame calm and empty for text added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, square 1:1 aspect ratio."
+              },
+              {
+                "ad": "Kart 3: Ortaklık",
+                "prompt": "A Turkish accountant in her 40s and a business owner in his 50s review a printed document together at an office table, the document is not readable, respectful working conversation. Keep the center of the frame calm and empty for text added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, square 1:1 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -755,6 +787,20 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "İnsan kaynakları danışmanları ve iş güvenliği firmaları görür.",
+            "cekim": "Danışman işverenle yaptığı gerçek toplantıyı görür. Yeni hizmet bu toplantıya uyar.",
+            "maddeler": [
+              "Toplantı bir fabrikanın toplantı odasında geçsin.",
+              "Masadaki çalışan listesi okunmasın."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "A meeting room in a factory, a Turkish HR consultant in her 40s talks with the employer in his 50s across the table, a printed staff list lies face down on the table, a safety helmet on a shelf in the background. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 4:5 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -1034,6 +1080,20 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "Bordro, SGK veya insan kaynakları üzerine içerik üreten kişiler görür.",
+            "cekim": "İçerik üreticisi bilgi veren bir video görür. Kitlesine güncel teşvik bilgisini anlatabileceğini düşünür.",
+            "maddeler": [
+              "Videoyu içerik üreticisi kendi çeksin. Prompt yalnız kapak görseli içindir.",
+              "Videonun üstünde “Reklam” yazısı görünsün. Bu etiket 1 Ağustos 2026’dan beri zorunludur."
+            ],
+            "istemler": [
+              {
+                "ad": "Video kapağı",
+                "prompt": "A Turkish woman in her 30s who creates content about payroll and HR talks to a smartphone on a small tripod in her home office, a bookshelf with binders behind her, explaining with one hand, soft window light. Keep the main subject in the middle of the frame, leave the top and bottom fifth of the frame free of faces and hands. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, vertical 9:16 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -1304,6 +1364,20 @@
             "gizlilik": "Şirketin aydınlatma metninin adresini ekleyin. Adres bir PDF dosyası olamaz. Bu sayfa henüz yoksa önce sayfayı hazırlayın.",
             "onay": "Ek onay kutusu: “Ticari elektronik ileti almayı kabul ediyorum.” Bu kutu isteğe bağlıdır. Onayı 3 iş günü içinde İleti Yönetim Sistemine (İYS) kaydedin.",
             "bitis": "Bilgileriniz bize ulaştı. İş ortaklığı ekibimiz bilgilerinizi inceleyecek. Kılavuzu şimdi okuyabilirsiniz: https://karacaismail.github.io/19ekim/indir/segika/segika-is-ortakligi-el-kitapcigi.pdf"
+          },
+          "gorsel": {
+            "kitle": "Segika kullanan firmaların yöneticileri görür.",
+            "cekim": "Yönetici bir sektör toplantısındaki sohbeti görür. Tavsiye meslektaşlar arasında doğal görünür.",
+            "maddeler": [
+              "İki yönetici kahve arasında konuşsun.",
+              "Yaka kartlarında okunur yazı olmasın."
+            ],
+            "istemler": [
+              {
+                "ad": "Görsel",
+                "prompt": "Two Turkish HR managers, a woman in her 40s and a man in his 50s, talk during a coffee break at an industry meeting, holding coffee cups, blank name badges, a conference hall foyer behind them. Keep the top quarter of the frame calm and empty for a headline added later. photorealistic candid documentary photo, natural daylight, realistic skin texture, true-to-life colors, no text, no logos, any screen is blank or blurred and not readable, square 1:1 aspect ratio."
+              }
+            ]
           }
         }
       ]
@@ -1526,5 +1600,25 @@
       "url": "https://www.turmob.org.tr/Arsiv/FCKEditor/userfiles/file/TURMOB-2023-YASA-YONETMELIK-MM/14.pdf",
       "bakildi": "30 Kasım 2026 Pazartesi"
     }
-  ]
+  ],
+  "gorselYonergesi": {
+    "baslik": "Bütün reklam görselleri için kurallar",
+    "aciklama": "Görsel, reklamı gören kişinin kendi işini tanıdığı bir an olmalı. Görsel ilgi çekmeli ama gerçeği abartmamalı.",
+    "kurallar": [
+      "Görselde bir kişi ve bir iş anı gösterin. Telefon ekranında görsel küçük görünür. Kalabalık sahne okunmaz.",
+      "Kişi, reklamın kitlesine benzesin. Örneğin mali müşavir reklamında bir müşavir bürosu görünsün.",
+      "Reklamlarda farklı yaştan ve cinsiyetten kişiler kullanın. İş ilanında tek bir yaşı veya cinsiyeti öne çıkarmayın.",
+      "Gerçek mekân gösterin. Örneğin İstoç çarşısını veya gerçek ofisi gösterin.",
+      "Doğal ışık ve sade renk kullanın. Abartılı gülümseme ve poz verilmiş el sıkışma kullanmayın.",
+      "Para, banknot, lüks araba ve “zengin olun” görüntüsü kullanmayın. Meta gerçek dışı sonuç vaadini reddeder.",
+      "Segika ekranını yapay zekâya çizdirmeyin. Yapay zekâ ekranı yanlış çizer. Gerçek ekran görüntüsünü sonra ekleyin.",
+      "Görsele yazıyı yapay zekâ ile yazdırmayın. Yazıyı sonra tasarım programında ekleyin. Görseldeki yazı en çok 8 kelime olsun.",
+      "Görselin üst ve alt kenarına önemli öğe koymayın. Reels’te bu alanları profil adı ve düğmeler kapatır.",
+      "Gerçek fotoğraf çekebiliyorsanız gerçek fotoğrafı kullanın. Görselde görünen kişiden yazılı izin alın.",
+      "Gerçek çekim yapılamazsa aşağıdaki promptları kullanın. Üretilen görseli “çalışanımız” diye tanıtmayın."
+    ],
+    "promptNotu": "Prompt, görsel üreten yapay zekâya verilen metindir. Promptlar İngilizcedir. Bu araçlar İngilizce metni daha doğru anlar. Promptu kopyalayın ve görsel aracına yapıştırın.",
+    "negatif": "text, letters, words, captions, watermark, logo, brand name, readable screen content, user interface, money, banknotes, coins, luxury car, gold, exaggerated smile, thumbs up, posed stock photo, studio backdrop, plastic skin, extra fingers, distorted hands, deformed face, cartoon, illustration, 3d render, oversaturated colors, heavy filter",
+    "negatifNotu": "Negatif prompt, görselde istemediğiniz şeylerin listesidir. Aracınızda “Negative prompt” alanı varsa bu metni oraya yapıştırın."
+  }
 }

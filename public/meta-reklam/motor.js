@@ -341,13 +341,40 @@
     return el('section', { sinif: 'bolum', id: 'reklamlar', 'aria-labelledby': 'b3' },
       el('h2', { id: 'b3' }, el('span', { sinif: 'no', metin: '3.' }), `Reklamlar: ${set.baslik}`),
       el('p', { sinif: 'bolum-aciklama', metin: 'Bu reklamlar seçili reklam setinin içindedir. Başka bir setin reklamları için 2. adımda o seti seçin.' }),
+      gorselKurallari(x.gorselYonergesi),
       el('div', { sinif: 'reklamlar' }, set.reklamlar.map((r) => el('article', { sinif: 'reklam', 'aria-labelledby': `r-${r.id}` },
         el('h3', { id: `r-${r.id}`, metin: r.baslik }),
         onizleme(x, r.onizleme),
         el('div', { sinif: 'sekme-panel' },
+          gorselCiz(r.gorsel),
           alanListesi(x, r.alanlar, `reklam:${set.id}:${r.id}`),
           r.form ? formCiz(r.form) : null)))));
   }
+  /* ---------- Görsel yönergesi ---------- */
+  const promptKutusu = (ad, metin, dugme) => el('div', { sinif: 'prompt' },
+    el('p', { sinif: 'prompt-ad', metin: ad }),
+    el('pre', { lang: 'en', metin }),
+    el('button', { type: 'button', sinif: 'dugme', onclick: () => kopyala(metin) }, dugme));
+  function gorselKurallari(g) {
+    if (!g) return null;
+    return el('details', { sinif: 'gorsel-kurallar' },
+      el('summary', { metin: g.baslik }),
+      el('p', { metin: g.aciklama }),
+      el('ol', {}, g.kurallar.map((k) => el('li', { metin: k }))),
+      el('p', { metin: g.promptNotu }),
+      el('p', { metin: g.negatifNotu }),
+      promptKutusu('Negatif prompt (bütün görseller için aynı)', g.negatif, 'Negatif promptu kopyalayın'));
+  }
+  function gorselCiz(g) {
+    if (!g) return null;
+    return el('section', { sinif: 'gorsel', 'aria-label': 'Görsel nasıl olmalı?' },
+      el('h4', { metin: 'Görsel nasıl olmalı?' }),
+      el('p', {}, el('strong', { metin: 'Kim görür? ' }), g.kitle),
+      el('p', {}, el('strong', { metin: 'Neden ilgisini çeker? ' }), g.cekim),
+      el('ul', {}, g.maddeler.map((m) => el('li', { metin: m }))),
+      ...g.istemler.map((i) => promptKutusu(`Prompt: ${i.ad}`, i.prompt, 'Promptu kopyalayın')));
+  }
+
   function onizleme(x, o) {
     if (!o) return el('div');
     return el('figure', { sinif: 'onizleme', 'aria-label': 'Reklamın telefondaki görünümü' },

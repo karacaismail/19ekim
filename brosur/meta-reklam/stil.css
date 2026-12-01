@@ -301,3 +301,17 @@ main > *, .bolum > *, .sekme-panel > *, .kitle > *, .reklam > * { min-inline-siz
 .durumlar div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2); }
 .durumlar dd { margin: 0; color: var(--renk-metin-2); }
 .alan-ad .hap { vertical-align: middle; margin-inline-start: var(--b-1); }
+
+/* ---------- Görsel yönergesi ---------- */
+.gorsel-kurallar { padding: var(--b-4); border-radius: var(--yaricap-2); background: var(--renk-yuzey); display: grid; gap: var(--b-3); }
+.gorsel-kurallar > summary { cursor: pointer; min-block-size: 44px; display: flex; align-items: center; font-weight: var(--kalinlik-guclu); }
+.gorsel-kurallar[open] > summary { margin-block-end: var(--b-2); }
+.gorsel-kurallar ol, .gorsel ul { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--b-2); }
+.gorsel-kurallar p { margin: 0; }
+.gorsel { display: grid; gap: var(--b-3); padding: var(--b-4); border-radius: var(--yaricap-2); background: var(--renk-yuzey); }
+.gorsel h4 { font-size: var(--boy-govde); }
+.gorsel p { margin: 0; }
+.prompt { display: grid; gap: var(--b-2); grid-template-columns: minmax(0, 1fr); }
+.prompt-ad { font-weight: var(--kalinlik-orta); }
+.prompt pre { margin: 0; padding: var(--b-3); border-radius: var(--yaricap-1); background: var(--renk-yuzey-2); font-family: var(--yazi); font-size: var(--boy-kucuk); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt .dugme { justify-self: start; }
