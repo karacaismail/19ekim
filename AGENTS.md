@@ -1759,6 +1759,12 @@ ayar değişince sayfalar farklı gelir gösteriyordu. Kullanıcı 14 Kasım 202
   Kadrolu uzman satış uzmanı belgesini indirir. CRM masası kendi belgesini indirir.
   Liste `onboardingDosyalari` adıyla aynı dosyadadır. Bölüm `src/components/OnboardingDosyalari.tsx` dosyasıdır.
   `tests/politika-onboarding-indirme.spec.ts` bu bağlantıları denetler.
+- 3 Aralık 2026 Perşembe günü (AJA-6956) iki bölüm persona başına oldu. Her proje ve personanın beş dosyası vardır.
+  "Tanıtım dosyaları" bölümü üç dosya indirtir: tanıtım sunumu (PPTX), tanıtım kılavuzu (PDF, A4 dikey) ve tanıtım sunumu (PDF, A4 yatay).
+  "Onboarding eğitim dosyaları" bölümü iki dosya indirtir: onboarding el kitapçığı (PDF, A4 dikey) ve eğitim sunumu (PPTX).
+  Adlar `<proje>-<persona>-tanitim-...` ve `<proje>-<persona>-onboarding-...` biçimindedir. Liste `tanitimDosyalari` ve `onboardingDosyalari` işlevleridir.
+  50 dosyayı `brosur/onboarding/` klasöründe `npm run uret:persona` üretir. Metin `persona.mjs` dosyasında kurulur.
+  Eski ortak dosyalar (`INDIRILECEKLER` ve eski onboarding dosyaları) yerinde kalır. Meta reklam planı eski kılavuza bağlantı verir.
 - Kullanıcı 1 Aralık 2026 Salı günü her sekmeye "Reklam planı" bağlantısını istedi. Bağlantı rol sekmelerinin hemen altındadır.
   Bağlantı Meta reklam planını yeni sekmede açar. Sağında sağ üstü gösteren ok simgesi vardır.
   Her sekme kendi kampanyasına ve reklam setine gider. Eşleme `src/data/politikalar/reklamPlani.ts` dosyasındadır.

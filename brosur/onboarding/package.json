@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Segika ve iStoc (Thoptan) için onboarding el kitapçıkları (PDF) ve eğitim sunumları (PPTX).",
   "scripts": {
-    "uret": "node uret.mjs"
+    "uret": "node uret.mjs",
+    "uret:persona": "node uret.mjs persona"
   },
   "dependencies": {
     "pptxgenjs": "3.12.0"

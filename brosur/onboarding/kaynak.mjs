@@ -16,7 +16,7 @@ register('./ts-yukleyici.mjs', import.meta.url);
 
 const KOK = resolve(import.meta.dirname, '../..');
 const VERI = resolve(KOK, 'src/data');
-const yukle = (yol) => import(resolve(VERI, yol));
+export const yukle = (yol) => import(resolve(VERI, yol));
 
 export const TARIH = '30 Kasım 2026 Pazartesi';
 export const MARKA = { segika: 'Segika', istoc: 'iStoc' };
@@ -95,13 +95,13 @@ async function duzelt(pol) {
   return pol;
 }
 
-const politika = async (proje, id) => duzelt(structuredClone((await yukle(`politikalar/${proje}/${id}.ts`)).politika));
+export const politika = async (proje, id) => duzelt(structuredClone((await yukle(`politikalar/${proje}/${id}.ts`)).politika));
 
 // Blok türleri: p (paragraflar), madde, adimlar, kitle, sorun, gorev, harita, asama, durumlar, not.
-const p = (...metin) => ({ t: 'p', metin: metin.flat() });
+export const p = (...metin) => ({ t: 'p', metin: metin.flat() });
 
 /** Bir rehberin "işiniz" ve "iş akışı" bölümleri. Başlıklar sitedeki rehber sayfasıyla aynıdır. */
-function rehberBolumleri(pol, { kadrolu, marka }) {
+export function rehberBolumleri(pol, { kadrolu, marka, kazancBelgesi = KAZANC_BELGESI[marka] }) {
   const b = [
     { baslik: 'Bu iş nedir?', bloklar: [p(pol.iliski), p(pol.amac)] },
     { baslik: 'Bu işte sizden ne bekleniyor?', bloklar: [{ t: 'madde', metin: pol.gorev }] },
@@ -114,14 +114,14 @@ function rehberBolumleri(pol, { kadrolu, marka }) {
     bloklar: [p('Aşağıdaki işletmeler örnek hedef kitlelerdir. Hazır müşteri veya alınmış iletişim izni değildir.'), { t: 'kitle', items: pol.kitleler }],
   });
   if (pol.ortakBulma?.length) b.push({ baslik: 'Yeni ortak adaylarını nasıl bulursunuz?', bloklar: [{ t: 'madde', metin: pol.ortakBulma }] });
-  if (!kadrolu) b.push({ baslik: 'Kazancınız', bloklar: [p(`Kazanç hesabı ve ödeme koşulları “${KAZANC_BELGESI[marka]}” belgesinde yazar.`)] });
+  if (!kadrolu) b.push({ baslik: 'Kazancınız', bloklar: [p(`Kazanç hesabı ve ödeme koşulları “${kazancBelgesi}” belgesinde yazar.`)] });
   b.push({ baslik: 'Bir sorun çıkarsa ne yapacaksınız?', bloklar: [{ t: 'sorun', items: pol.sorunlar }] });
   b.push({ baslik: 'Başlamadan neleri yazılı kabul edeceğiz?', bloklar: [{ t: 'adimlar', items: pol.anlasma, numarasiz: true }] });
   b.push({ baslik: 'Haftalık kontrol', bloklar: [{ t: 'madde', metin: pol.haftalik }] });
   return b;
 }
 
-const ONBOARDING_ACIKLAMA = 'Onboarding, işe başlangıç eğitimi demektir. Bu kılavuz işe başlarken bilmeniz gerekenleri anlatır.';
+export const ONBOARDING_ACIKLAMA = 'Onboarding, işe başlangıç eğitimi demektir. Bu kılavuz işe başlarken bilmeniz gerekenleri anlatır.';
 
 async function ortakBelgesi(proje) {
   const pols = await Promise.all(ORTAK_SIRASI.map((id) => politika(proje, id)));
@@ -159,14 +159,14 @@ async function uzmanBelgesi(proje) {
 }
 
 /** Rol kartındaki "kime bağlı" bilgisi kaynakta eksik cümledir. Belgede tam cümle olarak yazılır. Anlam aynıdır. */
-const BAGLI = {
+export const BAGLI = {
   istoc: { kaynak: '1 Aralık Salı gününe kadar İsmail Karaca. 1 Aralık Salı gününden başlayarak ekip lideri.', metin: ['1 Aralık 2026 Salı gününe kadar İsmail Karaca’ya bağlısınız.', '1 Aralık 2026 Salı gününden başlayarak ekip liderine bağlısınız.'] },
   segika: { kaynak: 'İsmail Karaca', metin: ['İsmail Karaca’ya bağlısınız.'] },
 };
 /** Segika rol kartındaki bu cümle iStoc rolünü anlatır. Segika belgesinde iStoc metni bulunmaz (kullanıcı kararı). */
-const SEGIKA_ISTOC_ATFI = ' Bu rol, İstoç Pazarlama CRM uzmanı rolüyle aynı yöntemle çalışır.';
+export const SEGIKA_ISTOC_ATFI = ' Bu rol, İstoç Pazarlama CRM uzmanı rolüyle aynı yöntemle çalışır.';
 
-async function crmBelgesi(proje) {
+export async function crmBelgesi(proje) {
   const { BASE_ROLES } = await yukle('roles.ts');
   const rol = BASE_ROLES.find((r) => r.slug === (proje === 'istoc' ? 'pazarlamaci' : 'segika'));
   if (rol.reportsTo !== BAGLI[proje].kaynak) throw new Error(`Rol kartında "kime bağlı" bilgisi değişti (${proje}): ${rol.reportsTo}`);

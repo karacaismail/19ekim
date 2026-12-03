@@ -1,22 +1,22 @@
 import { existsSync, statSync } from 'node:fs';
 import { expect, test, type Page } from './fixtures/persona';
-import { ONBOARDING_GRUBU, onboardingDosyalari, baglantiMetni } from '../src/data/politikalar/indirilecekler';
+import { onboardingDosyalari, baglantiMetni } from '../src/data/politikalar/indirilecekler';
 
-/* Rehber sayfasında her sekme kendi onboarding dosyalarını indirtir. Beşinci sekme pazarlama CRM masasıdır. */
+/* Rehber sayfasında her sekme kendi onboarding dosyalarını indirtir. Her personanın ayrı dosyası vardır (AJA-6956). */
 const PROJELER = ['istoc', 'segika'] as const;
 const SEKMELER = [
-  { ad: 'Çözüm ortağı', rol: 'cozum', dosya: 'satis-uzmanligi' },
-  { ad: 'Kadrolu uzman', rol: 'kadrolu', dosya: 'satis-uzmani' },
-  { ad: 'Mevcut müşteri', rol: 'tavsiye', dosya: 'satis-uzmanligi' },
-  { ad: 'Marka elçisi', rol: 'elci', dosya: 'satis-uzmanligi' },
-  { ad: 'CRM masası', rol: 'crm', dosya: 'pazarlama-crm-masasi' },
+  { ad: 'Çözüm ortağı', rol: 'cozum', dosya: 'cozum-ortagi' },
+  { ad: 'Kadrolu uzman', rol: 'kadrolu', dosya: 'kadrolu-uzman' },
+  { ad: 'Mevcut müşteri', rol: 'tavsiye', dosya: 'mevcut-musteri' },
+  { ad: 'Marka elçisi', rol: 'elci', dosya: 'marka-elcisi' },
+  { ad: 'CRM masası', rol: 'crm', dosya: 'crm-masasi' },
 ] as const;
 const bolum = (page: Page) => page.getByRole('region', { name: 'Onboarding eğitim dosyaları' });
 
 test('her sekmenin iki dosyası doğru adla tutulur ve public klasöründe vardır', () => {
   for (const proje of PROJELER) for (const s of SEKMELER) {
-    const yollar = onboardingDosyalari(proje, ONBOARDING_GRUBU[s.rol]).map((d) => d.dosya);
-    expect(yollar).toEqual([`indir/${proje}/${proje}-onboarding-${s.dosya}-el-kitapcigi.pdf`, `indir/${proje}/${proje}-onboarding-${s.dosya}-sunum.pptx`]);
+    const yollar = onboardingDosyalari(proje, s.rol).map((d) => d.dosya);
+    expect(yollar).toEqual([`indir/${proje}/${proje}-${s.dosya}-onboarding-el-kitapcigi.pdf`, `indir/${proje}/${proje}-${s.dosya}-onboarding-sunumu.pptx`]);
     for (const y of yollar) expect(existsSync(`public/${y}`) && statSync(`public/${y}`).size > 0, y).toBe(true);
   }
 });
@@ -27,7 +27,7 @@ for (const proje of PROJELER) test(`${proje}: beş sekmenin her biri kendi onboa
     await page.getByRole('tablist', { name: 'Çalışma rolü' }).getByRole('tab', { name: s.ad, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`proje=${proje}&rol=${s.rol}`));
     const linkler = bolum(page).getByRole('link');
-    const beklenen = onboardingDosyalari(proje, ONBOARDING_GRUBU[s.rol]);
+    const beklenen = onboardingDosyalari(proje, s.rol);
     await expect(linkler).toHaveText(beklenen.map(baglantiMetni));
     for (const [i, d] of beklenen.entries()) {
       await expect(linkler.nth(i)).toHaveAttribute('href', `/19ekim/${d.dosya}`);

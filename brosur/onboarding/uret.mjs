@@ -8,6 +8,9 @@
  *   brosur/onboarding/onizleme/*.png
  * PDF için kök depodaki @playwright/test Chromium'u kullanılır. Önce kökte `npm ci` çalışmış olmalıdır.
  * İsteğe bağlı süzgeç: `node uret.mjs segika` ya da `node uret.mjs istoc crm`.
+ *
+ * Persona kipi (AJA-6956): `npm run uret:persona` ya da `node uret.mjs persona [proje]`.
+ * Her proje ve persona için beş dosya üretir. Belgeler `persona.mjs` dosyasında kurulur. Toplam 50 dosya.
  */
 import { mkdirSync, writeFileSync, rmSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -17,12 +20,15 @@ import { createRequire } from 'node:module';
 import { belgeler } from './kaynak.mjs';
 import { kitapcikHtml } from './kitapcik.mjs';
 import { sunumUret, sunumOnizlemeHtml } from './sunum.mjs';
+import { personaBelgeleri } from './persona.mjs';
 
 const burasi = import.meta.dirname;
 const kok = resolve(burasi, '../..');
 const ara = resolve(burasi, '.uretim');
 const onizleme = resolve(burasi, 'onizleme');
-const [projeSuzgeci, turSuzgeci] = process.argv.slice(2);
+const argumanlar = process.argv.slice(2);
+const personaKipi = argumanlar[0] === 'persona';
+const [projeSuzgeci, turSuzgeci] = personaKipi ? argumanlar.slice(1) : argumanlar;
 const { chromium } = createRequire(resolve(kok, 'package.json'))('@playwright/test');
 
 mkdirSync(ara, { recursive: true });
@@ -51,7 +57,7 @@ async function pdfUret(baglam, b, hedef) {
       .map((e) => `${e.tagName.toLowerCase()}.${e.className}: ${e.textContent.trim().slice(0, 50)}`);
   });
   if (tasan.length) throw new Error(`${b.dosya}: taşan öğe var:\n${tasan.join('\n')}`);
-  const pdfYolu = resolve(hedef, `${b.dosya}-el-kitapcigi.pdf`);
+  const pdfYolu = resolve(hedef, b.pdfAdi ?? `${b.dosya}-el-kitapcigi.pdf`);
   await sayfa.pdf({ path: pdfYolu, preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
   await sayfa.close();
   const n = await pdfOnizle(baglam, pdfYolu, `${b.dosya}-kitapcik`);
@@ -99,6 +105,25 @@ async function pdfOnizle(baglam, pdfYolu, onek) {
   }
 }
 
+/** Tanıtım sunumunun A4 yatay PDF'i. Sayfalar PPTX ile aynı yerleşimden çizilir. */
+async function yatayPdfUret(tarayici, b, slaytlar, hedef) {
+  const htmlYolu = resolve(ara, `${b.dosya}-yatay.html`);
+  writeFileSync(htmlYolu, sunumOnizlemeHtml(b, slaytlar, { yazdir: true }));
+  const ctx = await tarayici.newContext();
+  const sayfa = await ctx.newPage();
+  await sayfa.goto(pathToFileURL(htmlYolu).href, { waitUntil: 'load' });
+  await sayfa.emulateMedia({ media: 'print' });
+  await sayfa.evaluate(() => document.fonts.ready);
+  const pdfYolu = resolve(hedef, b.yatayPdfAdi);
+  await sayfa.pdf({ path: pdfYolu, preferCSSPageSize: true, printBackground: true, tagged: true });
+  await ctx.close();
+  const baglam = await tarayici.newContext({ deviceScaleFactor: 1 });
+  const n = await pdfOnizle(baglam, pdfYolu, `${b.dosya}-yatay`);
+  await baglam.close();
+  if (n !== slaytlar.length) throw new Error(`${b.yatayPdfAdi}: ${slaytlar.length} slayt var, PDF'te ${n} sayfa çıktı.`);
+  console.log(`${pdfYolu} (${n} sayfa)`);
+}
+
 async function sunumDenetle(tarayici, b, slaytlar) {
   const htmlYolu = resolve(ara, `${b.dosya}-sunum.html`);
   writeFileSync(htmlYolu, sunumOnizlemeHtml(b, slaytlar));
@@ -124,14 +149,15 @@ try {
     if (projeSuzgeci && projeSuzgeci !== proje) continue;
     const hedef = resolve(kok, `public/indir/${proje}`);
     mkdirSync(hedef, { recursive: true });
-    for (const b of await belgeler(proje)) {
+    for (const b of await (personaKipi ? personaBelgeleri(proje) : belgeler(proje))) {
       if (turSuzgeci && turSuzgeci !== b.tur) continue;
       const baglam = await tarayici.newContext({ deviceScaleFactor: 1 });
       await pdfUret(baglam, b, hedef);
       await baglam.close();
-      const pptxYolu = resolve(hedef, `${b.dosya}-sunum.pptx`);
+      const pptxYolu = resolve(hedef, b.pptxAdi ?? `${b.dosya}-sunum.pptx`);
       const slaytlar = await sunumUret(b, pptxYolu);
       await sunumDenetle(tarayici, b, slaytlar);
+      if (b.yatayPdfAdi) await yatayPdfUret(tarayici, b, slaytlar, hedef);
       console.log(`${pptxYolu} (${slaytlar.length} slayt)`);
       if (!existsSync(pptxYolu)) throw new Error(`Sunum yazılmadı: ${pptxYolu}`);
     }

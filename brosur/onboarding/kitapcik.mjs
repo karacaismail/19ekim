@@ -78,6 +78,7 @@ blockquote + p { margin-top: var(--b2); }
 .sablon .govde { white-space: pre-wrap; margin-top: var(--b2); }
 .cikislar { list-style: none; display: grid; gap: var(--b3); margin-top: var(--b2); }
 .giris { margin-bottom: var(--b4); }
+ol + .giris, ul + .giris, dl + .giris, .kartlar + .giris { margin-top: var(--b4); }
 .bolme { white-space: nowrap; }
 `;
 }
@@ -92,8 +93,8 @@ function kapak(b, t) {
     <p style="font-size:26pt;font-weight:800;letter-spacing:-0.03em;line-height:1">Segika<span style="display:inline-block;width:0.26em;height:0.26em;border-radius:50%;background:var(--vurgu-sekil);margin-left:0.06em"></span></p>
     <p style="margin-top:9mm;font-size:13pt;font-weight:600;color:var(--vurgu-sekil)">${kac(b.kime)}</p>
     <h1 style="color:var(--koyu-metin);font-size:30pt;margin:2mm 0 0">${kac(baslik)}</h1>
-    <p style="margin-top:6mm;font-size:12pt;max-width:150mm">Onboarding, işe başlangıç eğitimi demektir.</p>
-    <p style="margin-top:auto;font-size:12pt;color:var(--koyu-ikincil)">${TARIH}</p>
+    <p style="margin-top:6mm;font-size:12pt;max-width:150mm">${kac(b.kapakNot ?? 'Onboarding, işe başlangıç eğitimi demektir.')}</p>
+    <p style="margin-top:auto;font-size:12pt;color:var(--koyu-ikincil)">${b.tarih ?? TARIH}</p>
   </div>
 </section>`;
   }
@@ -103,9 +104,9 @@ function kapak(b, t) {
     <div style="height:2.4mm;width:40mm;background:var(--metin);margin-bottom:10mm"></div>
     <p style="font-size:13pt;font-weight:600">${kac(b.kime)}</p>
     <h1 style="color:var(--metin);font-size:34pt;margin:3mm 0 0">${kac(baslik)}</h1>
-    <p style="margin-top:7mm;font-size:12pt;max-width:150mm">Onboarding, işe başlangıç eğitimi demektir.</p>
+    <p style="margin-top:7mm;font-size:12pt;max-width:150mm">${kac(b.kapakNot ?? 'Onboarding, işe başlangıç eğitimi demektir.')}</p>
   </div>
-  <p style="margin-top:18mm;font-size:12pt;font-weight:500">${TARIH}</p>
+  <p style="margin-top:18mm;font-size:12pt;font-weight:500">${b.tarih ?? TARIH}</p>
 </section>`;
 }
 

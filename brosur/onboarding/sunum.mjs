@@ -135,8 +135,8 @@ function ciz(b, sl, no) {
         m(KENAR, 0.7, 5.5, 0.7, tekPar('Segika', 32, t.koyuMetin, true)),
         m(KENAR, 1.85, px - 2 * KENAR + 0.3, 0.8, tekPar(b.kime, 20, t.vurguSekil, true)),
         m(KENAR, 2.8, px - 2 * KENAR + 0.3, 2.35, tekPar(baslik, 36, t.koyuMetin, true)),
-        m(KENAR, 5.3, px - 2 * KENAR + 0.3, 0.5, tekPar('Onboarding, işe başlangıç eğitimi demektir.', 18, t.koyuMetin)),
-        m(KENAR, 6.5, px - 2 * KENAR, 0.45, tekPar(TARIH, 16, t.koyuIkincil)),
+        m(KENAR, 5.3, px - 2 * KENAR + 0.3, 0.5, tekPar(b.kapakNot ?? 'Onboarding, işe başlangıç eğitimi demektir.', 18, t.koyuMetin)),
+        m(KENAR, 6.5, px - 2 * KENAR, 0.45, tekPar(b.tarih ?? TARIH, 16, t.koyuIkincil)),
       ];
     }
     return [
@@ -145,8 +145,8 @@ function ciz(b, sl, no) {
       { tip: 'kutu', x: KENAR, y: 2.45, w: 1.6, h: 0.09, renk: t.metin },
       m(KENAR, 2.75, GOVDE_W, 0.5, tekPar(b.kime, 20, t.metin, true)),
       m(KENAR, 3.3, GOVDE_W, 1.9, tekPar(baslik, 40, t.metin, true)),
-      m(KENAR, 5.3, GOVDE_W, 0.5, tekPar('Onboarding, işe başlangıç eğitimi demektir.', 18, t.metin)),
-      m(KENAR, 6.5, GOVDE_W, 0.45, tekPar(TARIH, 16, t.metin, true)),
+      m(KENAR, 5.3, GOVDE_W, 0.5, tekPar(b.kapakNot ?? 'Onboarding, işe başlangıç eğitimi demektir.', 18, t.metin)),
+      m(KENAR, 6.5, GOVDE_W, 0.45, tekPar(b.tarih ?? TARIH, 16, t.metin, true)),
     ];
   }
   if (sl.tur === 'ayirac') {
@@ -222,16 +222,26 @@ export async function sunumUret(b, yol) {
 }
 
 /** Ölçüm ve önizleme için aynı yerleşimin HTML'i. 1 inç 144 piksel, 1 pt 2 piksel olur. */
-export function sunumOnizlemeHtml(b, slaytlar) {
+/**
+ * `yazdir: true` ise her slayt A4 yatay bir sayfaya yerleşir. Bu biçim tanıtım sunumunun PDF'idir.
+ * Slayt sayfa genişliğine ölçeklenir (297 mm / 13,333 inç). Gövde yazısı 18 pt'den yaklaşık 15,8 pt'ye iner.
+ * Sayfanın kalan üst ve alt boşluğu slaytın zemin rengini alır.
+ */
+export function sunumOnizlemeHtml(b, slaytlar, { yazdir = false } = {}) {
   const px = (x) => `${(x * 144).toFixed(1)}px`;
   const kac = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const resim = (yol) => `data:image/${yol.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(yol).toString('base64')}`;
-  const govde = slaytlar.map((sl, i) => `<div class="slayt">${ciz(b, sl, i + 1).map((o) => {
+  const govde = slaytlar.map((sl, i) => `${yazdir ? `<div class="sayfa" style="background:${ciz(b, sl, i + 1)[0].renk}">` : ''}<div class="slayt">${ciz(b, sl, i + 1).map((o) => {
     const yer = `left:${px(o.x)};top:${px(o.y)};width:${px(o.w)};height:${px(o.h)}`;
     if (o.tip === 'kutu') return `<div style="position:absolute;${yer};background:${o.renk}"></div>`;
     if (o.tip === 'resim') return `<img style="position:absolute;${yer};object-fit:cover;object-position:${KIRPMA_X * 100}% 50%" src="${resim(o.yol)}" alt="">`;
     return `<div class="metin" data-slayt="${i + 1}" style="position:absolute;${yer};text-align:${o.hiza ?? 'left'}">${o.paragraflar.map((p) => `<p class="${p.madde ? 'madde' : ''}" style="font-size:${p.boyut * 2}px;color:${p.renk};font-weight:${p.kalin ? 700 : 400};margin-top:${(p.once || 0) * 2}px">${kac(p.metin)}</p>`).join('')}</div>`;
-  }).join('')}</div>`).join('\n');
+  }).join('')}</div>${yazdir ? '</div>' : ''}`).join('\n');
+  const yazdirCss = yazdir ? `@page { size: 297mm 210mm; margin: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: none; }
+.sayfa { width: 297mm; height: 210mm; display: flex; align-items: center; justify-content: center; overflow: hidden; break-after: page; }
+.slayt { margin: 0; zoom: ${(297 / 25.4 * 96 / 1920).toFixed(4)}; flex: none; }` : '';
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
 body { margin: 0; background: #888; font-family: Arial; }
 .slayt { position: relative; width: 1920px; height: 1080px; overflow: hidden; margin-bottom: 20px; }
@@ -239,5 +249,6 @@ body { margin: 0; background: #888; font-family: Arial; }
 .metin p { margin: 0; line-height: 1.2; white-space: pre-wrap; overflow-wrap: break-word; }
 .metin p.madde { padding-left: 36px; position: relative; }
 .metin p.madde::before { content: "•"; position: absolute; left: 4px; }
+${yazdirCss}
 </style></head><body>${govde}</body></html>`;
 }

@@ -127,8 +127,8 @@ function RehberSekmeleri({ eskiRol }: { eskiRol?: RolId }) {
             </Tabs.List>
             {/* Her rol kendi reklam setine gider. Plan yeni sekmede açılır. */}
             <ReklamPlaniBaglantisi proje={secim.proje} sekme={secim.rol} />
-            {/* Tanıtım dosyaları dört rolü de anlatır. Bu yüzden bölüm bütün rol sekmelerinde aynıdır. */}
-            <TanitimDosyalari proje={secim.proje} />
+            {/* Her proje ve persona kendi beş dosyasını indirtir (AJA-6956): üç tanıtım ve iki onboarding dosyası. */}
+            <TanitimDosyalari proje={secim.proje} sekme={secim.rol} />
             <OnboardingDosyalari proje={secim.proje} sekme={secim.rol} />
             {ROLLER.map((p) => <Tabs.Panel key={p.id} value={p.id}>
               {/* Kullanıcı kararı 17 Kasım 2026 Salı: önce seçenekler ve kararlar, sonra iş sırası gelir. */}
