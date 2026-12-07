@@ -24,7 +24,7 @@ Görünüm `src/views/FiyatlandirmaPage.tsx`, stil `src/styles/pazar.css`, test 
   - Platinium (`pro`) ortadadır: `data-one` ve `data-edge="top"` taşır. Kartta `span.chip.pz-cip.pz-one-cip` “Önerimiz” yazar.
   - Kart sırası: `.pz-paket-seviye` (“Seviye 2: Büyüme”), `h3.pz-paket-ad`, `.pz-paket-baslik` (kartın `baslik`),
     `.pz-paket-kimin`, `.pz-paket-fiyat` > `.pz-paket-tutar` + `.pz-paket-birim`, `.pz-paket-yillik`, `.pz-paket-is`
-    (“Bu paketin işi: …”), `ul.pz-paket-maddeler` (her `oneCikanlar` satırı için hücre metni; hücre hazırlığı “hazir”
+    (kendi satırında “Bu paketin işi” etiketi, altında `is` cümlesi), `ul.pz-paket-maddeler` (her `oneCikanlar` satırı için hücre metni; hücre hazırlığı “hazir”
     değilse yanında `span.chip.pz-cip[data-hazirlik]` ve `DEGER_HAZIRLIK_ADI`), `.pz-paket-ekip` (başlık “Ekibimiz sizin
     için” ve `ekip` maddeleri), yalnız Platinium’da `.pz-paket-nedenler` (başlık “Neden Platinium?”), `.pz-paket-gecis`.
   - Fiyat, birim, yıllık, kimin ve geçiş `ONERI_PAKETLERI` kaydından gelir. Test `#oneri-pro .pz-paket-tutar` = “599 €”,
@@ -53,7 +53,7 @@ Görünüm `src/views/FiyatlandirmaPage.tsx`, stil `src/styles/pazar.css`, test 
 - İpucu paneli Mantine `Popover` ile açılır (`classNames.dropdown: 'pz-ipucu-panel'`). Fareyle üzerine gelince açılır,
   çıkınca kapanır. Tıklama ve Enter/Space paneli sabitler ya da kapatır. Escape kapatır, odak düğmeye döner.
   Panel içeriği: `p.pz-ipucu-baslik` (“Neden önemli” ya da “{paket} paketinde neden önemli”), `p.pz-ipucu-metin`,
-  satır ipucunda `p.pz-ipucu-dayanak` (“Dayanak: {yazar}, {eser}. {ilke}”), grup ipucunda Kotler düzeyi.
+  satır ipucunda `p.pz-ipucu-dayanak` (kendi satırında “Dayanak” etiketi, sonra `cite[data-yalin="kunye"]` içinde yazar ve eser, sonra ilke), grup ipucunda Kotler düzeyi.
   Düğmede `aria-expanded` ve açıkken `aria-controls` vardır.
 - Tablonun altında `ul.pz-ilkeler` > `li.pz-ilke#ilke-{id}` (her `SUNUM_ILKELERI` kaydı: ad, yazar, uygulama).
 

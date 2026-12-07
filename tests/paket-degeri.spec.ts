@@ -324,7 +324,7 @@ test('paket değeri: satır ipucu tıklamayla açılır, nedeni ve dayanağı ya
   await expect(panel.locator('.pz-ipucu-baslik')).toHaveText('Neden önemli');
   await expect(panel.locator('.pz-ipucu-metin')).toHaveText(s.neden);
   const dayanak = panel.locator('.pz-ipucu-dayanak');
-  await expect(dayanak).toContainText('Dayanak:');
+  await expect(dayanak).toContainText('Dayanak');
   await expect(dayanak).toContainText(s.dayanak.yazar);
   await expect(dayanak).toContainText(s.dayanak.eser);
   await expect(dayanak).toContainText(s.dayanak.ilke);
@@ -435,7 +435,7 @@ test('paket değeri 390×844: tablolar kayıt listesi, kayıttaki ipucu çalış
   const panel = acikPanel(page);
   await expect(panel).toHaveCount(1);
   await expect(panel.locator('.pz-ipucu-metin')).toHaveText(s.neden);
-  await expect(panel).toContainText('Dayanak:');
+  await expect(panel).toContainText('Dayanak');
   await expect(panel).toContainText(s.dayanak.yazar);
   await expect(dugme).toHaveAttribute('aria-expanded', 'true');
 

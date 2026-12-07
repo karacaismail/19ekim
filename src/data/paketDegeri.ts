@@ -265,7 +265,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
             vurgu: `Tek dükkânlı toptancının vitrinindeki ürün sayısı çoğunlukla bu sınırın altındadır. ${BASIC} paket dükkânın tamamını dijitale taşır.`,
           }),
           pro: h(3, `${c('quota.max_products', 'pro')} kayıtlı ürün`),
-          kurumsal: h(3, `${c('quota.max_products', 'kurumsal').toLocaleLowerCase('tr-TR')} kayıtlı ürün`),
+          kurumsal: h(3, `${c('quota.max_products', 'kurumsal')} kayıtlı ürün`),
         },
       },
       {
@@ -336,7 +336,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         neden:
           'Satıcı ürünlerini tek tek girmek zorunda kalırsa vitrin yarım kalır. Toplu aktarım bir öğleden sonrada bütün kataloğu yükler. Vitrin dolu açılır ve ilk talep daha erken gelir.',
         dayanak: {
-          yazar: 'BJ Fogg',
+          yazar: 'B. J. Fogg',
           eser: 'Tiny Habits',
           ilke: 'Davranış, yapılması kolaylaşınca gerçekleşir. Zor kurulum en güçlü motivasyonu bile durdurur.',
         },
@@ -345,7 +345,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(2, 'Excel şablonuyla toplu aktarım', {
             vurgu: `${BASIC} paket kurulumu satıcıya bırakmaz. Şablonu doldurup yükleyen satıcının vitrini aynı gün dolar.`,
           }),
-          pro: h(3, 'Excel ve CSV dosyası, XML ürün akışıyla kendiliğinden güncelleme', {
+          pro: h(3, 'Excel ve CSV dosyası, XML (ürün listesi dosyası) akışıyla kendiliğinden güncelleme', {
             vurgu: 'Kendi sisteminizin ya da tedarikçinizin XML akışı ürünlerinizi her gün kendiliğinden günceller. Stok ve fiyatı tek tek değiştirmezsiniz.',
           }),
           kurumsal: h(3, 'Dosya ve yazılım bağlantısıyla (API) otomatik aktarım'),
@@ -395,7 +395,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     ad: 'Sipariş, para ve muhasebe',
     soz: 'Siparişten faturaya, tahsilattan mutabakata tek akış.',
     duzey: 'Artırılmış ürün',
-    duzeyNeden: `${KOTLER}: rakibin vermediği ek faydadır. Satıcıyı platforma bağlayan şey çoğunlukla bu işlerdir, çünkü işin her gün tekrar eden kısmını ortadan kaldırırlar.`,
+    duzeyNeden: `${KOTLER}: rakibin vermediği ek faydadır. Satıcıyı platforma çoğunlukla bu işler bağlar. Bu işler her gün tekrar eden emeği ortadan kaldırır.`,
     satirlar: [
       {
         id: 'komisyon',
@@ -515,7 +515,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         sozler: [2],
         pano: 'Ödeme: kart, tek çekim, taksit, havale, dekont yükleme, parçalı ödeme',
         hucre: {
-          standart: h(1, 'Havale ve EFT, dekont yükleme ve onay'),
+          standart: h(1, 'Havale ve EFT (elektronik fon transferi), dekont yükleme ve onay'),
           pro: h(2, 'Satıcının onayladığı vadeli taksit planı ve parçalı ödeme'),
           kurumsal: h(3, 'Kartla ödeme ve alıcıya özel ödeme koşulu', { hazirlik: 'hazir-degil' }),
         },
@@ -588,7 +588,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         hucre: {
           standart: h(1, 'Üç ayda bir hesap sağlığı özeti'),
           pro: h(2, 'Ayda bir büyüme görüşmesi ve hedef takibi', {
-            vurgu: `${PLATINIUM} pakette hesap yöneticiniz her ay satış verinizi sizinle okur. En çok satan ürününüzü ve en çok dönen müşterinizi büyütmek için tek bir sonraki adım belirlenir.`,
+            vurgu: `${PLATINIUM} pakette hesap yöneticiniz her ay satış verinizi sizinle okur. En çok satan ürün ve en çok dönen müşteri için bir sonraki adım belirlenir.`,
           }),
           kurumsal: h(3, 'Ortak satış planı ve üç ayda bir yönetim sunumu'),
         },
@@ -599,7 +599,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         tur: 'hizmet',
         hazirlik: 'ekip',
         neden:
-          'Esnafın en büyük engeli zaman ve alışkanlıktır. Ekibimiz fotoğrafı çeker ve ürünü yükler. Satıcı ilk günden dolu bir vitrinle açılır, ilk talep daha erken gelir ve satıcı platformu bırakmaz.',
+          'Esnafın en büyük engeli zaman ve alışkanlıktır. Ekibimiz fotoğrafı çeker ve ürünü yükler. Satıcı ilk günden dolu bir vitrinle açılır. İlk talep erken gelir ve satıcı platformda kalır.',
         dayanak: {
           yazar: 'Robert Cialdini',
           eser: 'Influence',
@@ -647,7 +647,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         sozler: [34, 39],
         hucre: {
-          standart: h(2, 'Aylık açık eğitim: dijital satış, e-fatura, e-ihracat'),
+          standart: h(2, 'Her ay açık eğitim (dijital satış, e-fatura ve e-ihracat)'),
           pro: h(2, 'Açık eğitim ve ekibinize özel eğitim'),
           kurumsal: h(3, 'Yönetici eğitimi ve ihracat atölyesi'),
         },
@@ -693,7 +693,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           ilke: 'Güven arttıkça iş hızlanır ve maliyet düşer. Kayıtlı koşul, pazarlığı ve anlaşmazlığı kısaltır.',
         },
         hucre: {
-          standart: h(3, 'Siparişte koşul onayı ve KVKK araçları', {
+          standart: h(3, 'Siparişte koşul onayı ve KVKK (kişisel verileri koruma kanunu) araçları', {
             vurgu: `Hukuki güvence ${BASIC} pakette de eksiksizdir. Satış koşullarınız her siparişte alıcıya onaylatılır ve kayıt altında kalır.`,
           }),
           pro: h(3, 'Siparişte koşul onayı ve KVKK araçları'),
@@ -844,7 +844,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         canli: ['feature.analytics.basic', 'feature.functional.commission_report', 'feature.analytics.export', 'feature.analytics.advanced'],
         hucre: {
           standart: h(2, 'Ürün ve ilan istatistikleri', {
-            vurgu: `${BASIC} pakette de hangi ürününüzün ilgi gördüğünü ve hangisinin durduğunu görürsünüz.`,
+            vurgu: `${BASIC} pakette de ilgi gören ve duran ürünlerinizi görürsünüz.`,
           }),
           pro: h(2, 'İlan istatistikleri, müşteri göstergeleri ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
           kurumsal: h(3, 'Gelişmiş raporlar ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
@@ -914,6 +914,8 @@ export interface PaketKarti {
   ekip: string[];
   /** Yalnız öne çıkan pakette: neden bu paket? */
   nedenler?: string[];
+  /** Bir üst pakete geçiş cümlesi. Yalnız söz verilebilen özelliğe dayanır (hazır olmayan özellik geçiş nedeni yazılmaz). */
+  gecis?: string;
 }
 
 export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
@@ -924,6 +926,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     is: 'Tek dükkânlı satıcının vitrinini dijitale taşır ve düzenli talep akışı kurar.',
     oneCikanlar: ['teklif-yaniti', 'komisyon', 'urun-sayisi', 'toplu-aktarim', 'bulunurluk', 'sozlesme', 'rapor', 'egitim'],
     ekip: ['Uygun talebi size iletir.', 'Kurulumda görüntülü yardım eder.', 'Her ay açık eğitim verir.'],
+    gecis: `Beden ve renk seçeneği, müşteri kayıtları ya da ekip hesabı gerekince ${PLATINIUM} paket gerekir.`,
   },
   pro: {
     seviye: 2,
@@ -941,12 +944,13 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
       `CRM pakete dahildir. ${BASIC} paket ve CRM eki birlikte ${PLATINIUM} fiyatına yaklaşır.`,
       'Teklif yanıtı iki katına çıkar ve size atanmış bir hesap yöneticisi gelir.',
     ],
+    gecis: `Sınırsız teklif yanıtı, daha çok kullanıcı ve size ayrılmış destek gerekince ${ENTERPRISE} paket gerekir.`,
   },
   kurumsal: {
     seviye: 3,
     seviyeAdi: 'Ölçek',
     baslik: 'Kurumsal alıcıya kurumsal altyapıyla satın.',
-    is: 'Çok markalı ve çok kullanıcılı işletmeye sınırsız katalog, özel destek ve kurumsal satış ekibi verir.',
+    is: 'Çok kullanıcılı işletmeye sınırsız katalog, özel destek ve kurumsal satış ekibi verir.',
     oneCikanlar: ['teklif-yaniti', 'dis-satis', 'urun-sayisi', 'kullanici', 'destek', 'baglanti', 'kurulum', 'sozlesme'],
     ekip: ['Hedef kurumsal alıcılarınıza ulaşır.', 'Ortak satış planı hazırlar.', 'Haftanın her günü ve her saatinde yanınızdadır.'],
   },

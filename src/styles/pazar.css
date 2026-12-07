@@ -1600,6 +1600,7 @@
 }
 
 .pz-paket-is-etiket {
+  display: block;
   font-weight: var(--weight-semibold);
 }
 
@@ -1940,6 +1941,17 @@
 .pz-ipucu-dayanak,
 .pz-ipucu-tur {
   color: var(--text-secondary);
+}
+
+/* Etiket kendi satırındadır: “Dayanak” ayrı satırda, künye ve ilke altında (yalın Türkçe: etiket dizisi yok). */
+.pz-ipucu-etiket {
+  display: block;
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.pz-ipucu-dayanak cite {
+  font-style: normal;
 }
 
 /* Sunum ilkeleri */

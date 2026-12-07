@@ -230,7 +230,7 @@ function PaketKartiOgesi({ id }: { id: UcretliPaketId }) {
       </p>
       <p className="pz-paket-yillik">{p.yillik}</p>
       <p className="pz-paket-is">
-        <span className="pz-paket-is-etiket">Bu paketin işi:</span> {k.is}
+        <span className="pz-paket-is-etiket">Bu paketin işi</span> {k.is}
       </p>
       <ul className="pz-paket-maddeler" aria-label={`${p.ad} paketinde öne çıkanlar`}>
         {maddeler.map((s) => {
@@ -275,7 +275,7 @@ function PaketKartiOgesi({ id }: { id: UcretliPaketId }) {
           </ul>
         </div>
       ) : null}
-      <p className="pz-paket-gecis">{p.gecis}</p>
+      <p className="pz-paket-gecis">{k.gecis ?? p.gecis}</p>
     </li>
   );
 }
@@ -337,7 +337,11 @@ const DEGER_SUTUNLARI: Column<DegerSatiri>[] = [
             <p className="pz-ipucu-baslik">Neden önemli</p>
             <p className="pz-ipucu-metin">{s.neden}</p>
             <p className="pz-ipucu-dayanak">
-              Dayanak: {s.dayanak.yazar}, {s.dayanak.eser}. {s.dayanak.ilke}
+              <span className="pz-ipucu-etiket">Dayanak</span>{' '}
+              <cite data-yalin="kunye">
+                {s.dayanak.yazar}, {s.dayanak.eser}
+              </cite>
+              . {s.dayanak.ilke}
             </p>
             <p className="pz-ipucu-tur">Değerin türü: {DEGER_TURU_ADI[s.tur]}</p>
           </>
