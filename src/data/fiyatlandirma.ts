@@ -720,7 +720,12 @@ export const KARARLAR: Karar[] = [
     soru: `${STANDART.ad} paketin ${fiyatMetni(STANDART.aylikEur)} fiyatı korunsun mu?`,
     oneri: 'Bu sayfa şimdilik korunmasını önerir. Önce ödemeyi değere bağlayan düzeni deneyin. Ücretsizden ücretliye geçiş oranı ölçülünce fiyatı yeniden değerlendirin.',
   },
-  { id: 'deger-onerisi', soru: 'Değer önerisi 7 ve 20 nasıl düzelsin?', oneri: 'Söz 7’yi Ücretsiz paketle uyumlu hale getirin. Söz 20 için kurulumun ücretli olup olmayacağına karar verin.' },
+  { id: 'deger-onerisi', soru: 'Değer önerisi 7 ve 20 nasıl düzelsin?', oneri: 'Söz 7’yi Ücretsiz paketle uyumlu hale getirin. Söz 20’yi kurulum sorusunun cevabına göre düzeltin.' },
+  {
+    id: 'kurulum',
+    soru: `Kurulum hizmeti ${PRO.ad} paketin içinde olsun mu?`,
+    oneri: `Bu sayfa evet önerir. Kurulum hizmeti dükkânda fotoğraf çekimi ve ürün yüklemedir. ${STANDART.ad} pakette kurulum bir kez ödenen ek hizmet olarak kalır. Satıcının dijital satışa başlamasındaki en büyük engel kurulumdur. Bu engel ${PRO.ad} pakette kalkınca orta paket en mantıklı seçim olur. Hiçbir fiyat değişmez.`,
+  },
   ...(/Trade Assurance|Ticaret Güvencesi/.test(GUVENCE_ADI)
     ? [{ id: 'guvence', soru: '“Ticaret Güvencesi” adı değişsin mi?', oneri: 'Bu sayfa değişmesini önerir. Emanet ödeme hazır olana kadar ad, hizmetin yaptığı işi söylesin.' }]
     : []),
@@ -733,6 +738,12 @@ export const KARARLAR: Karar[] = [
         : hazirModeller.length === 1
           ? `Bu sayfa ${hazirModeller[0].ad.toLocaleLowerCase('tr')} modülünü önerir. Gelir modellerinde “${HAZIR}” olan tek modül budur.`
           : `Bu sayfa önce ${liste(hazirModeller.map((m) => m.ad.toLocaleLowerCase('tr')))} modüllerini önerir. Gelir modellerinde “${HAZIR}” olan modüller bunlardır.`,
+  },
+  {
+    id: 'ekip-hizmetleri',
+    soru: 'Ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?',
+    oneri:
+      'Bu sayfa hayır önerir. Aylık büyüme görüşmesi, hesap yöneticisi, talep toplama ve esnaf akademisi ekibimizin yaptığı işlerdir. Her hizmet, işi yapacak rol kadroya girince söz olarak verilsin. Rollerin başlama sırası İstihdam takvimi sayfasındaki 2027 kadro planındadır. O güne kadar satış görüşmesinde bu hizmetler anlatılmasın.',
   },
 ];
 
