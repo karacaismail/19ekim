@@ -51,7 +51,8 @@ export function Ipucu({
   // Safari (WebKit) fareyle basılan düğmeye odak vermez. Odak düğmede olsun ki Escape ve dışarı tıklama odağı düğmeye
   // döndürsün ve klavye kullanıcısı nerede kaldığını kaybetmesin.
   const tikla = (e: MouseEvent<HTMLButtonElement>) => {
-    e.currentTarget.focus();
+    // preventScroll: odak sayfayı kaydırırsa panel eski konuma göre ölçülür ve kısa kalır.
+    e.currentTarget.focus({ preventScroll: true });
     if (sabit) kapat();
     else {
       setAcik(true);

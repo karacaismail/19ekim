@@ -1884,6 +1884,8 @@
 
 .pz-ipucu-panel {
   max-inline-size: min(22rem, calc(100vw - 2rem));
+  /* Yer darsa panelin yüksekliği ekranla sınırlanır (konum ara katmanı). Metin panelden taşmaz, panelin içinde kayar. */
+  overflow-y: auto;
   padding: var(--inset-sm);
   border: var(--hairline) solid var(--rule);
   border-radius: 0;
