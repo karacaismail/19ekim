@@ -1038,6 +1038,35 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
 - Ek modüllerin hazırlığı ve örnek hesabı `gelirModelleri.ts` dosyasından gelir. Hazır olmayan modül satılmaz ve esnafa söz
   verilmez. Kapsam tabloları `.pz-kapsam` içinde aynı sütun hizasında durur.
 - Veri `src/data/fiyatlandirma.ts`, görünüm `src/views/FiyatlandirmaPage.tsx`, test `tests/fiyatlandirma.spec.ts`.
+- Paket değer tablosu (kullanıcı isteği 7 Aralık 2026 Pazartesi):
+  - Sayfaya `#deger` bölümü eklendi. Bölüm `#paketler` bölümünden sonra, `#kapsam` bölümünden önce gelir. Veri
+    `src/data/paketDegeri.ts` dosyasındadır. Paketin değeri yalnız yazılım değildir. Ekip hizmeti, iş akışı, güvence ve
+    topluluk da pakete dağıtılır.
+  - Ücretsiz paket karşılaştırmaya girmez. Paketlerin önünde giriş şerididir (`BASLANGIC`). Üç ücretli kart yan yana
+    durur. Platinium ortadadır, öne çıkar ve “Önerimiz” hapını taşır.
+  - Tablo altı gruptur. Her grup Philip Kotler’in ürün düzeylerinden birine bağlanır (`duzey`, `duzeyNeden`): çekirdek
+    fayda, beklenen ürün, artırılmış ürün ve potansiyel ürün. Grup başlığındaki ipucu bu düzeyi söyler.
+  - Her satırın başlığında nedensellik ipucu vardır. İpucu satırın neden değer ürettiğini (`neden`) ve dayanağını
+    (`dayanak`: yazar, eser, ilke) yazar.
+  - Her hücre pakete göre seviyeyi yazar: 0 Yok, 1 Temel, 2 Güçlü, 3 Tam (`SEVIYE_ADI`). Pakette öne çıkan hücrenin ayrı
+    ipucu vardır (`vurgu`). İpucu bu özelliğin bu pakette neden önemli olduğunu söyler.
+  - Altı hazırlık adı vardır: “Bugün çalışır”, “Ayarla açılır”, “Ekip hizmeti”, “Yakında”, “Hazır değil” ve “Planlanan”
+    (`DEGER_HAZIRLIK_ADI`). Satış görüşmesinde yalnız “Bugün çalışır”, “Ayarla açılır” ve “Ekip hizmeti” satırları söz
+    olarak verilir (`SOZ_VERILIR`).
+  - Dürüstlük testi satırları `YAZILIM_DURUMU` listesine bağlar. Canlı özellik anahtarı yazılım incelemesinde hazır
+    değilse satır hazır yazılamaz.
+  - Tablonun altında sunum ve fiyat psikolojisi ilkeleri görünür (`SUNUM_ILKELERI`). Sayfa bu ilkeleri okura açıkça yazar.
+  - `paketDegeri.ts` içinde euro tutarı yazılmaz. Fiyat `ONERI_PAKETLERI` ve fiyat tablosundan gelir. Test bunu denetler.
+  - Görünüm, stil, test ve belge işlerinin ortak sözleşmesi `docs/fiyat-tablosu-sozlesmesi.md` dosyasıdır. Test
+    `tests/paket-degeri.spec.ts`.
+  - Geliştirme panosunun fotoğrafları satırların `pano` alanına kaynak oldu. Panolar muhasebe, ödeme, lojistik, fiyat
+    kural motoru, SEO ve GEO, CRM yapay zekâ ile kayıt, hakediş ve sipariş motorlarıdır.
+  - Hazırlık tradehub_core 15. sürüm koduyla denetlendi.
+  - İki yeni karar sorusu `KARARLAR` listesine girdi. `kurulum`: kurulum hizmeti (fotoğraf çekimi ve ürün yükleme)
+    Platinium paketin içinde olsun mu? `ekip-hizmetleri`: ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?
+    Söz 20 sorusu kurulum kararına bağlandı.
+  - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
+    sorudur, simgeler değiştirilmedi.
 
 ### Oyunlaştırma sayfası (kullanıcı kararları 2026-11-04)
 
