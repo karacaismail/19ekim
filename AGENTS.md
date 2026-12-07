@@ -1036,7 +1036,7 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
 - Küresel fiyatlar 12 Kasım 2026 günü okundu. TL karşılığı TCMB’nin o günkü döviz satış kuruyla hesaplanır (`KUR`). Bir
   fiyat değişirse kaynak yeniden okunur ve tarih güncellenir.
 - Ek modüllerin hazırlığı ve örnek hesabı `gelirModelleri.ts` dosyasından gelir. Hazır olmayan modül satılmaz ve esnafa söz
-  verilmez. Kapsam tabloları `.pz-kapsam` içinde aynı sütun hizasında durur.
+  verilmez. Kapsam satırları 7 Aralık 2026’dan beri paket değer tablosunun içindedir.
 - Veri `src/data/fiyatlandirma.ts`, görünüm `src/views/FiyatlandirmaPage.tsx`, test `tests/fiyatlandirma.spec.ts`.
 - Paket değer tablosu (kullanıcı isteği 7 Aralık 2026 Pazartesi):
   - Sayfaya `#deger` bölümü eklendi. Bölüm `#paketler` bölümünden sonra, `#kapsam` bölümünden önce gelir. Veri
@@ -1070,7 +1070,8 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     Platinium paketin içinde olsun mu? `ekip-hizmetleri`: ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?
     Söz 20 sorusu kurulum kararına bağlandı.
   - Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Fiyat bloğu: önerilen paketler, paket
-    değer tablosu, paket kapsamı (sayılarla sınırlar, Platinium sütunu vurgulu) ve ek modüller. Sonra öneri özeti (eski
+    değer tablosu ve ek modüller. Eski kapsam tabloları ayrı durmaz, her satırı değer tablosundadır (`DegerSatiri.kapsam`,
+    test denetler). Yeni satırlar: aynı anda yayında ürün (Yakında) ve anahtar kelime reklamı (Hazır değil). Sonra öneri özeti (eski
     giriş kutusu, artık bir bölüm), bugünkü planlar, sorunlar, deneme, karar soruları ve kaynaklar. Sayfa iskeleti (K8) sayfa önü kutusunu bölümlerden önce istediği için giriş kutusu
     bölüme dönüştü ve bu sayfada bölüm dizini kaldırıldı. Test: `paket değeri: bölüm sırası`.
   - Masaüstündeki board klasörünün 180 fotoğrafı okundu (7 Aralık 2026 Pazartesi, 6 paralel ajan) ve tradehub_core kodunda

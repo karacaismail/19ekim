@@ -105,6 +105,8 @@ export interface DegerSatiri {
   sozler?: number[];
   /** Satırın kaynağı olan geliştirme panosu başlığı. */
   pano?: string;
+  /** Bu satırın içine aldığı eski kapsam tablosu satırları (`KAPSAM`). Kapsam ayrı tablo olarak gösterilmez. */
+  kapsam?: string[];
   hucre: Record<UcretliPaketId, DegerHucresi>;
 }
 
@@ -134,6 +136,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     satirlar: [
       {
         id: 'teklif-yaniti',
+        kapsam: ['gorme', 'yanit'],
         ad: 'Teklif isteğine yanıt',
         tur: 'yazilim',
         hazirlik: 'ayar',
@@ -146,13 +149,13 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         canli: ['quota.rfq_quotes_monthly', 'feature.functional.rfq'],
         hucre: {
-          standart: h(2, `Ayda ${ONERI_SAYILARI.standartYanit} teklif isteğine yanıt`, {
+          standart: h(2, `Teklif isteklerini görür, ayda ${ONERI_SAYILARI.standartYanit} isteğe yanıt verir`, {
             vurgu: `${BASIC} paketin lider özelliği budur. Ücretsiz paket talebi görür ama yanıt veremez. Ayda ${ONERI_SAYILARI.standartYanit} sıcak talebe yanıt, düzenli satış için yeterli bir akış kurar.`,
           }),
-          pro: h(3, `Ayda ${ONERI_SAYILARI.proYanit} teklif isteğine yanıt`, {
+          pro: h(3, `Teklif isteklerini görür, ayda ${ONERI_SAYILARI.proYanit} isteğe yanıt verir`, {
             vurgu: `Yanıt hakkı iki katına çıkar. Talep akışı büyüyen satıcı için ${PLATINIUM} paketin asıl gerekçesi budur.`,
           }),
-          kurumsal: h(3, 'Teklif isteğine sınırsız yanıt'),
+          kurumsal: h(3, 'Teklif isteklerini görür, sınırsız yanıt verir'),
         },
       },
       {
@@ -202,6 +205,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'oncelik',
+        kapsam: ['arama', 'one-cikan'],
         ad: 'Aramada öncelik ve öne çıkan ürün',
         tur: 'yazilim',
         hazirlik: 'yakinda',
@@ -217,6 +221,26 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(1, 'Ücretsiz paketlerin önünde görünür'),
           pro: h(2, `${c('feature.marketing.search_boost', 'pro')} öncelik ve ayda ${c('quota.featured_listings_monthly', 'pro')} öne çıkan ürün`),
           kurumsal: h(3, `${c('feature.marketing.search_boost', 'kurumsal')} öncelik ve ${c('quota.featured_listings_monthly', 'kurumsal').toLocaleLowerCase('tr-TR')} öne çıkan ürün`),
+        },
+      },
+      {
+        id: 'reklam',
+        ad: 'Anahtar kelime reklamı',
+        tur: 'yazilim',
+        hazirlik: 'hazir-degil',
+        kapsam: ['reklam'],
+        neden:
+          'Alıcının aradığı kelimede üstte çıkmak en hızlı görünürlüktür. Satıcı yalnız tıklama için öder. Yeni ürün ya da sezon başında talep hızla toplanır.',
+        dayanak: {
+          yazar: 'David Ogilvy',
+          eser: 'Ogilvy on Advertising',
+          ilke: 'Reklam, alıcı satın almayı düşünürken karşısına çıktığında en çok satar.',
+        },
+        canli: ['feature.marketing.keyword_ads', 'quota.ad_credit_monthly'],
+        hucre: {
+          standart: h(0, 'Yok'),
+          pro: h(2, 'Tıklama başı anahtar kelime reklamı'),
+          kurumsal: h(3, 'Anahtar kelime reklamı ve aylık reklam kredisi'),
         },
       },
       {
@@ -241,6 +265,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'ziyaretci',
+        kapsam: ['ziyaretci'],
         ad: 'Profilinizi ziyaret eden şirketler',
         tur: 'yazilim',
         hazirlik: 'planlanan',
@@ -268,6 +293,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     satirlar: [
       {
         id: 'urun-sayisi',
+        kapsam: ['kayitli'],
         ad: 'Kayıtlı ürün',
         tur: 'yazilim',
         hazirlik: 'hazir',
@@ -288,6 +314,26 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           kurumsal: h(3, `${c('quota.max_products', 'kurumsal')} kayıtlı ürün`, {
             vurgu: 'Katalog büyüdükçe sınır sorunu yaşamazsınız. Birden çok marka ve binlerce ürün tek mağazada durur.',
           }),
+        },
+      },
+      {
+        id: 'yayinda',
+        ad: 'Aynı anda yayında ürün',
+        tur: 'yazilim',
+        hazirlik: 'yakinda',
+        kapsam: ['urun'],
+        neden:
+          'Kayıtlı ürünün hepsi aynı anda vitrinde durmak zorunda değildir. Yayındaki ürün alıcının o an gördüğü seçenektir. Sezon ürününü yayına alıp eskisini kaldırmak vitrini taze tutar.',
+        dayanak: {
+          yazar: 'Barry Schwartz',
+          eser: 'The Paradox of Choice',
+          ilke: 'Fazla ve dağınık seçenek kararı zorlaştırır. Güncel ve düzenli vitrin karar vermeyi kolaylaştırır.',
+        },
+        canli: ['quota.max_active_listings'],
+        hucre: {
+          standart: h(1, `${c('quota.max_active_listings', 'standart')} ürün`),
+          pro: h(2, `${c('quota.max_active_listings', 'pro')} ürün`),
+          kurumsal: h(3, `${c('quota.max_active_listings', 'kurumsal')} ürün`),
         },
       },
       {
@@ -313,6 +359,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'dil',
+        kapsam: ['dil'],
         ad: 'Vitrin dili ve çeviri',
         tur: 'yazilim',
         hazirlik: 'hazir',
@@ -333,6 +380,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'vitrin-turu',
+        kapsam: ['tema', 'alan-adi'],
         ad: 'Vitrin türü, tema ve video',
         tur: 'yazilim',
         hazirlik: 'hazir',
@@ -522,6 +570,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'fatura',
+        kapsam: ['erp'],
         ad: 'Proforma ve e-fatura',
         tur: 'is-akisi',
         hazirlik: 'hazir',
@@ -636,6 +685,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     satirlar: [
       {
         id: 'destek',
+        kapsam: ['destek'],
         ad: 'Destek düzeyi',
         tur: 'hizmet',
         hazirlik: 'ekip',
@@ -747,6 +797,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     satirlar: [
       {
         id: 'dogrulama',
+        kapsam: ['dogrulama'],
         ad: 'Şirket doğrulaması',
         tur: 'guvence',
         hazirlik: 'hazir',
@@ -843,6 +894,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'denetim',
+        kapsam: ['rozet'],
         ad: 'Yerinde denetim rozeti',
         tur: 'guvence',
         hazirlik: 'planlanan',
@@ -891,6 +943,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     satirlar: [
       {
         id: 'kullanici',
+        kapsam: ['kullanici'],
         ad: 'Ekip hesabı ve yetki',
         tur: 'yazilim',
         hazirlik: 'hazir',
@@ -958,6 +1011,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'rapor',
+        kapsam: ['analitik', 'disa-aktarim', 'gelismis'],
         ad: 'Satış ve veri raporları',
         tur: 'yazilim',
         hazirlik: 'hazir',

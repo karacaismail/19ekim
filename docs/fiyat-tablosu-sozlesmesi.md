@@ -9,18 +9,19 @@ Görünüm `src/views/FiyatlandirmaPage.tsx`, stil `src/styles/pazar.css`, test 
 Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Sayfa başlığından hemen sonra paket kartları
 gelir. Bu sayfada bölüm dizini yoktur. Eski giriş kutusu (`.pz-giris`) artık “Öneri özeti” bölümünün içindedir.
 
-Fiyat bloğu ilk dört bölümdür (kullanıcı isteği 7 Aralık 2026 Pazartesi: kapsam ve ek modüller fiyat tablosunun parçasıdır).
+Fiyat bloğu ilk üç bölümdür (kullanıcı isteği 7 Aralık 2026 Pazartesi). Eski “Paket kapsamı” tabloları ayrı durmaz: her kapsam
+satırı değer tablosunda bir satırın içindedir (`DegerSatiri.kapsam`, test denetler). Teklif kotası notu (`KOTA_NOTU`) değer
+tablosunun notundadır. Ücretsiz paketin sınırları başlangıç şeridindedir.
 
 1. `paketler` Önerilen paketler
-2. `deger` Paket değer tablosu
-3. `kapsam` Paket kapsamı (sayılarla sınırlar, Ücretsiz sütunu dahil, Platinium sütunu vurgulu)
-4. `ek-moduller` Paket dışı ek modüller
-5. `oz` Öneri özeti (eski giriş kutusu: önerinin özü, bugün ve öneri farkları, sayfa notu)
-6. `bugun` Bugünkü fiyat planları
-7. `elestiri` Bugünkü planların sorunları
-8. `deneme` Deneme ve ödeme duvarı
-9. `kararlar` Karar bekleyen sorular
-10. `kaynaklar` Kaynaklar
+2. `deger` Paket değer tablosu (eski kapsam satırları dahil)
+3. `ek-moduller` Paket dışı ek modüller
+4. `oz` Öneri özeti (eski giriş kutusu: önerinin özü, bugün ve öneri farkları, sayfa notu)
+5. `bugun` Bugünkü fiyat planları
+6. `elestiri` Bugünkü planların sorunları
+7. `deneme` Deneme ve ödeme duvarı
+8. `kararlar` Karar bekleyen sorular
+9. `kaynaklar` Kaynaklar
 
 ## `#paketler`
 

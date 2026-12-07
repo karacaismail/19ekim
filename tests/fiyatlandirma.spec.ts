@@ -8,6 +8,7 @@ import {
   KAPSAM,
   KARARLAR,
   KOTA_NOTU,
+  ONERI_SAYILARI,
   ONERI_PAKETLERI,
   SAYFA_NOTU,
   aciklamaCeliskileriBul,
@@ -62,10 +63,11 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     // Paket değer tablosu: her değer grubu bir tablodur.
     await expect(page.locator('#deger .pz-deger-grup')).toHaveCount(DEGER_GRUPLARI.length);
 
-    await expect(page.locator('.pz-kapsam .table-block')).toHaveCount(KAPSAM.length);
+    // Kapsam satırları fiyat tablosunun içindedir (kullanıcı isteği 7 Aralık 2026 Pazartesi). Ayrı kapsam bölümü yoktur.
+    await expect(page.locator('#kapsam, .pz-kapsam')).toHaveCount(0);
     await expect(page.locator('.pz-modul')).toHaveCount(EK_MODULLER.length);
     await expect(page.locator('#kararlar .pz-kural')).toHaveCount(KARARLAR.length);
-    await expect(page.locator('#kapsam .pz-notlar')).toContainText(KOTA_NOTU);
+    await expect(page.locator('#deger .pz-notlar')).toContainText(KOTA_NOTU);
     await expect(page.locator('.pz-giris')).toContainText(SAYFA_NOTU);
     // Dar ekranda bugünkü planlar kayıt listesidir. Kayıt başlıkları paket adlarıdır.
     if (genislik < 768) for (const p of CANLI_PAKETLER) await expect(page.locator('#bugun .table-block[data-kabuk="kayit"]')).toContainText(p.ad);
@@ -132,9 +134,10 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
   expect(tutarlar.length).toBeGreaterThan(3);
   for (const t of tutarlar) expect(izinli.has(t), `${t} €`).toBe(true);
   await expect(page.locator('#paketler')).toContainText(FIYAT_TABLOSU_NOTU);
-  // Kapsam tablosunda bugünden farklı hücre etiketlidir: Basic ve Platinium’da teklif yanıtı yenidir.
-  const yanit = page.locator('#kapsam table tbody tr', { hasText: 'Teklif isteğine yanıt (aylık)' });
-  await expect(yanit.locator('.chip', { hasText: 'Yeni' })).toHaveCount(2);
+  // Teklif yanıt kotası fiyat tablosunun satırındadır: Basic ayda 20, Platinium ayda 40 yanıt verir.
+  const yanit = page.locator('#deger-grup-talep table tbody tr', { hasText: 'Teklif isteğine yanıt' });
+  await expect(yanit).toContainText(`ayda ${ONERI_SAYILARI.standartYanit}`);
+  await expect(yanit).toContainText(`ayda ${ONERI_SAYILARI.proYanit}`);
 });
 
 /**

@@ -34,7 +34,6 @@
 .pz-alan,
 .pz-yol,
 .pz-ilgili,
-.pz-kapsam,
 .pz-elestiri,
 .pz-modul {
   grid-template-columns: minmax(0, 1fr);
@@ -227,19 +226,6 @@
 
 .chip.pz-cip[data-ton='yok'],
 .chip.pz-cip[data-ton='planlandi'] {
-  background-color: var(--surface-break);
-  color: var(--text-secondary);
-}
-
-/* Fiyatlandırma kapsamı: bugüne göre değişen ve yeni hücre değişim yüzeyindedir. Planlanan ve vizyon nötrdür. */
-.chip.pz-cip[data-durum='degisti'],
-.chip.pz-cip[data-durum='yeni'] {
-  background-color: var(--surface-changed);
-  color: var(--text-primary);
-}
-
-.chip.pz-cip[data-durum='planlanan'],
-.chip.pz-cip[data-durum='vizyon'] {
   background-color: var(--surface-break);
   color: var(--text-secondary);
 }
@@ -1292,13 +1278,6 @@
   font-size: var(--text-sm);
 }
 
-.pz-hucre {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-}
-
 .pz-moduller {
   display: grid;
   gap: var(--space-4);
@@ -1354,12 +1333,6 @@
 
 .pz-modul-bilgi dd {
   margin: 0;
-}
-
-/* Altı kapsam tablosu aynı sütun hizasında durur: sütun genişliği içerikten değil tablodan gelir. */
-.pz-kapsam {
-  display: grid;
-  gap: var(--space-2);
 }
 
 
@@ -1469,15 +1442,6 @@
 
   .pz-degisimler {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* Geniş ekranda altı kapsam tablosu aynı sütun hizasında durur. Daha darda sütunlar içeriğe göre genişler. */
-  .pz-kapsam table {
-    table-layout: fixed;
-  }
-
-  .pz-kapsam th:first-child {
-    width: 30%;
   }
 }
 
@@ -1817,15 +1781,6 @@
 }
 
 .pz-deger-grup table :is(th, td):nth-child(3) .chip.pz-cip[data-hazirlik='yakinda'] {
-  background-color: var(--surface-raised);
-}
-
-/* Kapsam tabloları fiyat bloğunun parçasıdır: Platinium sütunu (Özellik, Ücretsiz, Basic, Platinium) aynı vurguyu taşır. */
-.pz-kapsam table :is(th, td):nth-child(4) {
-  background-color: var(--surface-accent);
-}
-
-.pz-kapsam table :is(th, td):nth-child(4) .chip.pz-cip {
   background-color: var(--surface-raised);
 }
 

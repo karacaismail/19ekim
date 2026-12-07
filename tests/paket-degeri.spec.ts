@@ -17,6 +17,7 @@ import {
   type UcretliPaketId,
 } from '../src/data/paketDegeri';
 import { YAZILIM_DURUMU } from '../src/data/hizmetler';
+import { KAPSAM } from '../src/data/fiyatlandirma';
 
 /**
  * Paket değer tablosu (kullanıcı isteği 7 Aralık 2026 Pazartesi, `/pricing/#deger`). Testler ortak DOM sözleşmesine
@@ -210,6 +211,13 @@ test('paket değeri: Ücretsiz şerit, üç kart, Platinium ortada ve önerimiz'
   }
 });
 
+/** Kullanıcı isteği 7 Aralık 2026 Pazartesi: kapsam tablosunun her satırı fiyat tablosunda bir satırla karşılanır. */
+test('paket değeri veri: kapsam tablosunun her satırı fiyat tablosunun içindedir', () => {
+  const karsilanan = new Set(DEGER_SATIRLARI.flatMap((s) => s.kapsam ?? []));
+  const eksik = KAPSAM.flatMap((g) => g.satirlar).map((s) => s.id).filter((id) => !karsilanan.has(id));
+  expect(eksik).toEqual([]);
+});
+
 /**
  * Kullanıcı isteği 7 Aralık 2026 Pazartesi: sayfa fiyat tablosuyla başlar. Paket kartları ve değer tablosu en üstte,
  * bugünkü planlar, sorunlar, karar soruları ve kaynaklar sayfanın altındadır.
@@ -219,7 +227,7 @@ test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa fiyat tablosuyla 
   // Sayfa başlığından sonraki ilk blok paket kartlarıdır. Giriş özeti ve bölüm dizini değer tablosundan sonra gelir.
   expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('paketler');
   expect(await page.evaluate(() => !!(document.getElementById('deger')!.compareDocumentPosition(document.querySelector('.pz-giris')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  const sira = ['paketler', 'deger', 'kapsam', 'ek-moduller', 'oz', 'bugun', 'elestiri', 'deneme', 'kararlar', 'kaynaklar'];
+  const sira = ['paketler', 'deger', 'ek-moduller', 'oz', 'bugun', 'elestiri', 'deneme', 'kararlar', 'kaynaklar'];
   const dogru = await page.evaluate((ids) => {
     const els = ids.map((id) => document.getElementById(id));
     if (els.some((e) => !e)) return ids.filter((_, i) => !els[i]);

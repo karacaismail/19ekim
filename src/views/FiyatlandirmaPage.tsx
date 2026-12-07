@@ -11,12 +11,9 @@ import {
   DENEME_BUGUN,
   DENEME_KANITLARI,
   DENEME_ONERI,
-  DURUM_ADI,
   ELESTIRILER,
   EK_MODULLER,
   FIYAT_TABLOSU_NOTU,
-  KAPSAM,
-  KAPSAM_NOTU,
   KARARLAR,
   KAYNAK_GRUPLARI,
   KOTA_NOTU,
@@ -27,7 +24,6 @@ import {
   TL_NOTU,
   type BugunkuSatir,
   type Kaynak,
-  type KapsamSatiri,
   type OneriPaketId,
 } from '../data/fiyatlandirma';
 import { OKUNDU } from '../data/hizmetler';
@@ -57,17 +53,17 @@ import '../styles/pazar.css';
  * Fiyatlandırma önerisi (kullanıcı isteği 2026-11-12, adres `/pricing/`). Sayfa fiyat tablosuyla başlar (7 Aralık 2026
  * Pazartesi): önerilen paketler (Ücretsiz başlangıç şeridi ve üç ücretli kart) → paket değer tablosu
  * (`src/data/paketDegeri.ts`, sözleşme `docs/fiyat-tablosu-sozlesmesi.md`) → öneri özeti (bugün ve öneri farkları) →
- * bugünkü istoc.com fiyat planları → eleştiri → paket kapsamı → deneme ve ödeme duvarı → paket dışı ek modüller → karar bekleyen sorular → kaynaklar. Bugünkü değerler canlı paket anlık görüntüsünden, önerilen fiyat sitenin
+ * bugünkü istoc.com fiyat planları → eleştiri → deneme ve ödeme duvarı → karar bekleyen sorular → kaynaklar. Ek modüller fiyat
+ * bloğunda, değer tablosundan sonradır. Eski kapsam satırları değer tablosunun içindedir (`DegerSatiri.kapsam`). Bugünkü değerler canlı paket anlık görüntüsünden, önerilen fiyat sitenin
  * fiyat tablosundan (`paketler(params)`) gelir. Sayfa öneridir: fiyat tablosu, canlı paketler ve gelir planı değişmez.
  * Veri `src/data/fiyatlandirma.ts`, stil `src/styles/pazar.css`.
  */
 
-// Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Fiyat bloğu: paketler, değer tablosu, kapsam
-// (sayılarla sınırlar) ve ek modüller. Bugünkü durum, sorunlar, deneme ve sorular aşağıdadır.
+// Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Fiyat bloğu: paketler, değer tablosu (eski kapsam
+// satırları dahil) ve ek modüller. Bugünkü durum, sorunlar, deneme ve sorular aşağıdadır.
 const BOLUMLER = [
   { id: 'paketler', baslik: 'Önerilen paketler' },
   { id: 'deger', baslik: 'Paket değer tablosu' },
-  { id: 'kapsam', baslik: 'Paket kapsamı' },
   { id: 'ek-moduller', baslik: 'Paket dışı ek modüller' },
   { id: 'oz', baslik: 'Öneri özeti' },
   { id: 'bugun', baslik: 'Bugünkü fiyat planları' },
@@ -127,24 +123,6 @@ function Notlar({ notlar }: { notlar: string[] }) {
   );
 }
 
-/** Kapsam hücresi: değer ve bugüne göre durumu. Durum hapı nötrdür, metni durumu söyler. */
-function Hucre({ s, p }: { s: KapsamSatiri; p: OneriPaketId }) {
-  const h = s.hucre[p];
-  return (
-    <span className="pz-hucre">
-      <span>{h.deger}</span>
-      {h.durum === 'ayni' ? null : (
-        <span className="chip pz-cip" data-durum={h.durum}>
-          {DURUM_ADI[h.durum]}
-        </span>
-      )}
-    </span>
-  );
-}
-const hucreMetni = (s: KapsamSatiri, p: OneriPaketId) => {
-  const h = s.hucre[p];
-  return h.durum === 'ayni' ? h.deger : `${h.deger} (${DURUM_ADI[h.durum]})`;
-};
 
 /* ---------- Önerilen paketler ve paket değer tablosu (sözleşme: docs/fiyat-tablosu-sozlesmesi.md) ---------- */
 
@@ -377,7 +355,7 @@ const DEGER_SUTUNLARI: Column<DegerSatiri>[] = [
 function DegerTablosu() {
   return (
     <>
-      <Notlar notlar={[DEGER_TABLOSU_NOTU]} />
+      <Notlar notlar={[DEGER_TABLOSU_NOTU, KOTA_NOTU]} />
       <div className="pz-lejantlar">
         <div className="pz-lejant-blok">
           <p className="pz-lejant-baslik">Hazırlık</p>
@@ -490,45 +468,7 @@ function Icerik() {
           <DegerTablosu />
         </Section>
 
-        <Section id="kapsam" index={3} title={BOLUMLER[2].baslik} desc={KAPSAM_NOTU}>
-          <Notlar notlar={[KOTA_NOTU]} />
-          <ul className="pz-lejant" aria-label="Hücre etiketleri">
-            {(['degisti', 'yeni', 'planlanan', 'vizyon'] as const).map((d) => (
-              <li key={d}>
-                <span className="chip pz-cip" data-durum={d}>
-                  {DURUM_ADI[d]}
-                </span>
-                {d === 'degisti' ? 'Bugünkü pakettekinden farklı' : d === 'yeni' ? 'Bugün hiçbir pakette yok' : d === 'planlanan' ? 'Gelir modellerinde planlı' : 'Henüz planda yok'}
-              </li>
-            ))}
-          </ul>
-          <div className="pz-kapsam">
-            {KAPSAM.map((g) => (
-              <DataTable
-              key={g.id}
-              id={`kapsam-${g.id}`}
-              title={g.ad}
-              columns={[
-                { key: 'ad', header: 'Özellik', rowHeader: true, minWidth: '12rem', render: (s) => s.ad, text: (s) => s.ad },
-                ...ONERI_PAKETLERI.map(
-                  (p): Column<KapsamSatiri> => ({
-                    key: p.id,
-                    header: p.ad,
-                    minWidth: '9rem',
-                    summary: p.id === 'standart',
-                    render: (s) => <Hucre s={s} p={p.id} />,
-                    text: (s) => hucreMetni(s, p.id),
-                  }),
-                ),
-              ] satisfies Column<KapsamSatiri>[]}
-              rows={g.satirlar}
-              rowKey={(s) => s.id}
-            />
-            ))}
-          </div>
-        </Section>
-
-        <Section id="ek-moduller" index={4} title={BOLUMLER[3].baslik} desc={MODUL_KURALI}>
+        <Section id="ek-moduller" index={3} title={BOLUMLER[2].baslik} desc={MODUL_KURALI}>
           <ul className="pz-moduller">
             {EK_MODULLER.map((m) => (
               <li key={m.id} className="pz-modul" id={`modul-${m.id}`}>
@@ -572,7 +512,7 @@ function Icerik() {
           </ul>
         </Section>
 
-        <Section id="oz" index={5} title={BOLUMLER[4].baslik} desc="Önerinin özü ve bugünkü durumla farkı. Ayrıntılar aşağıdaki bölümlerdedir.">
+        <Section id="oz" index={4} title={BOLUMLER[3].baslik} desc="Önerinin özü ve bugünkü durumla farkı. Ayrıntılar aşağıdaki bölümlerdedir.">
         <div className="pz-giris" data-edge="top">
           <div className="pz-giris-blok">
             <p className="pz-etiket">{ONERI.etiket}</p>
@@ -604,7 +544,7 @@ function Icerik() {
         </Section>
 
 
-        <Section id="bugun" index={6} title={BOLUMLER[5].baslik} desc={`Bu tablo istoc.com satıcı paketlerinden ${OKUNDU} günü okundu.`}>
+        <Section id="bugun" index={5} title={BOLUMLER[4].baslik} desc={`Bu tablo istoc.com satıcı paketlerinden ${OKUNDU} günü okundu.`}>
           <DataTable
             id="bugunku-tablo"
             title="istoc.com fiyat planları bugün"
@@ -631,8 +571,8 @@ function Icerik() {
 
         <Section
           id="elestiri"
-          index={7}
-          title={BOLUMLER[6].baslik}
+          index={6}
+          title={BOLUMLER[5].baslik}
           desc={`Bugünkü fiyat planlarında ${ELESTIRILER.length} sorun var. Sorunlar önem sırasıyla yazıldı. Her sorunun altında bugünkü durum, sorunun neden önemli olduğu ve öneri yer alır.`}
         >
           <ol className="pz-elestiriler">
@@ -670,7 +610,7 @@ function Icerik() {
           </ol>
         </Section>
 
-        <Section id="deneme" index={8} title={BOLUMLER[7].baslik} desc={DENEME_ONERI.giris}>
+        <Section id="deneme" index={7} title={BOLUMLER[6].baslik} desc={DENEME_ONERI.giris}>
           <div className="pz-yollar">
             <div className="pz-yol">
               <h3 className="pz-yol-ad">Bugün</h3>
@@ -728,7 +668,7 @@ function Icerik() {
           </ul>
         </Section>
 
-        <Section id="kararlar" index={9} title={BOLUMLER[8].baslik} desc="Öneri uygulanmadan önce bu soruların cevabı gerekir. Her sorunun yanında bu sayfanın önerisi yazar.">
+        <Section id="kararlar" index={8} title={BOLUMLER[7].baslik} desc="Öneri uygulanmadan önce bu soruların cevabı gerekir. Her sorunun yanında bu sayfanın önerisi yazar.">
           <ol className="pz-kurallar" aria-label="Karar bekleyen sorular">
             {KARARLAR.map((k) => (
               <li key={k.id} className="pz-kural" id={`karar-${k.id}`}>
@@ -763,8 +703,8 @@ function Icerik() {
 
         <Section
           id="kaynaklar"
-          index={10}
-          title={BOLUMLER[9].baslik}
+          index={9}
+          title={BOLUMLER[8].baslik}
           desc="Bu sayfadaki fiyatlar 12 Kasım 2026 Perşembe günü aşağıdaki sayfalardan okundu. Fiyatlar okunduğu güne aittir ve değişebilir."
         >
           <ul className="pz-kaynaklar">
