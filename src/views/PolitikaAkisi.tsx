@@ -1,7 +1,8 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ComponentProps } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { Accordion } from '@mantine/core';
 import { Choice, Section } from '../components/ui';
 import { PersonaSyncStatus } from '../components/PersonaSyncStatus';
+import { ParcaDurumu } from '../components/ParcaDurumu';
 import { Sec } from '../components/sadeKit';
 import { rehberKosulListesi, seciliKosul } from '../data/kosullar';
 import { SEVIYE_ADI, type Marka, type RolId, type Seviye } from '../data/satisOrtakligi';
@@ -11,22 +12,16 @@ import { usePersonaAyar } from '../lib/personaStore';
 import { useKazancPlani } from '../components/KazancPlaniBolumu';
 import { planliAyar } from '../data/kazancPlani';
 import { useMotionMs } from '../lib/motion';
+import { acilacakBolum, acilacakBolumuSil, useParca } from '../lib/parcaYukleme';
 import { acikAd } from '../data/politikalar/terimler';
 import '../styles/politikalar.css';
 
 type AyrintiProps = ComponentProps<typeof import('./PolitikaAkisAyrinti').default>;
+const ayrintiYukle = () => import('./PolitikaAkisAyrinti').then((m) => m.default);
+// Ayrıntı parçası gelmezse adımlar korunur. Yeniden deneme de olmazsa sayfa açık bölümle yeniden açılır (`useParca`).
 function Ayrinti(props: AyrintiProps) {
-  const [component, setComponent] = useState<ComponentType<AyrintiProps> | null>(null);
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    let active = true; setError(false);
-    import('./PolitikaAkisAyrinti').then((m) => { if (active) setComponent(() => m.default); }).catch(() => { if (active) setError(true); });
-    return () => { active = false; };
-  }, [attempt]);
-  if (error) return <div role="alert"><p>Ayrıntılar yüklenemedi. İş adımlarınız korunuyor.</p><button className="pol-sekme" onClick={() => setAttempt(attempt + 1)}>Ayrıntıları yeniden yükle</button></div>;
-  const Component = component;
-  return Component ? <Component {...props} /> : <p role="status">Ayrıntılar yükleniyor.</p>;
+  const { deger: Component, durum, yenidenDene } = useParca(ayrintiYukle, 'ayrinti', { proje: props.proje, rol: props.rol, bolum: props.bolum });
+  return Component ? <Component {...props} /> : <ParcaDurumu durum={durum} yenidenDene={yenidenDene} />;
 }
 const EK_ADI = { kitle: 'Hedef kitleyi ve ilk mesajı görün', kazanc: 'Hesabı ve ödeme koşullarını görün', anlasma: 'Anlaşmada yazılacakları görün', sinir: 'Yetkinizin sınırlarını görün', plan: 'İş planını görün' };
 
@@ -42,9 +37,12 @@ export function PolitikaAkisi({ proje, rol, olustur }: { proje: Marka; rol: RolI
   const cacheKey = `turksab-rehber-adim-v1-${proje}-${rol}`;
   const [record, setRecord] = useState<{ fingerprint: string; answers: AkisYaniti[] }>({ fingerprint, answers: [] });
   const [notice, setNotice] = useState('');
-  const [full, setFull] = useState<string | null>(() => window.location.hash ? 'belge' : null);
-  const [detail, setDetail] = useState<string | null>(null);
-  const [bosluk, setBosluk] = useState<string | null>(null);
+  // Ayrıntı yüklenemediği için sayfa yeniden açıldıysa aynı bölüm açık gelir (`useParca`).
+  const [acilacak] = useState(() => acilacakBolum(proje, rol));
+  const [full, setFull] = useState<string | null>(() => window.location.hash || acilacak === 'full' ? 'belge' : null);
+  const [detail, setDetail] = useState<string | null>(() => acilacak && acilacak !== 'full' && acilacak !== 'bosluk' ? 'ek' : null);
+  const [bosluk, setBosluk] = useState<string | null>(() => acilacak === 'bosluk' ? 'bosluk' : null);
+  useEffect(() => { if (acilacak) acilacakBolumuSil(); }, [acilacak]);
   const focusNext = useRef(false);
   const restored = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -78,7 +76,11 @@ export function PolitikaAkisi({ proje, rol, olustur }: { proje: Marka; rol: RolI
   function yanitla(answers: AkisYaniti[]) {
     const next = { fingerprint, answers };
     focusNext.current = true; setRecord(next); setDetail(null); setNotice('');
-    try { localStorage.setItem(cacheKey, JSON.stringify(next)); } catch { setNotice('Adımlar yalnız bu sekmede tutuluyor. Tarayıcı kaydı yapılamadı.'); }
+    try { localStorage.setItem(cacheKey, JSON.stringify(next)); } catch {
+      // Sekme kaydı da okunur. Ayrıntı yüklenemeyip sayfa yeniden açılırsa yanıtlar buradan gelir.
+      try { sessionStorage.setItem(cacheKey, JSON.stringify(next)); } catch { /* Yanıtlar yalnız bellekte kalır. */ }
+      setNotice('Adımlar yalnız bu sekmede tutuluyor. Tarayıcı kaydı yapılamadı.');
+    }
   }
   const seviyeKey = rol === 'oncu' ? 'oncuSeviye' : rol === 'cozum' ? 'cozumSeviye' : rol === 'elci' ? 'elciSeviye' : null;
   const katkili = seciliKosul(ayar, rol).id === 'ana' && seviyeKey && !(rol === 'cozum' && proje === 'segika');

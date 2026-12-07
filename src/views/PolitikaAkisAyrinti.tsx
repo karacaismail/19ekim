@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { Ayar, Marka, RolId } from '../data/satisOrtakligi';
-import type { ProjePolitika } from '../data/politikalar/types';
 import { rehberHesabi } from '../data/politikalar/hesap';
 import { seciliKosul } from '../data/kosullar';
 import { PolitikaBelgesi } from './PolitikaPage';
+import { ParcaDurumu } from '../components/ParcaDurumu';
+import { useParca } from '../lib/parcaYukleme';
 
 const loaders = {
   'istoc/oncu': () => import('../data/politikalar/istoc/oncu'),
@@ -18,19 +19,13 @@ const loaders = {
   'segika/elci': () => import('../data/politikalar/segika/elci'),
 };
 export default function PolitikaAkisAyrinti({ proje, rol, ayar, bolum }: { proje: Marka; rol: RolId; ayar: Ayar; bolum: string }) {
-  const [policy, setPolicy] = useState<ProjePolitika | null>(null);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    let valid = true;
-    loaders[`${proje}/${rol}`]().then(({ politika }) => { if (valid) setPolicy(politika); }).catch(() => { if (valid) setError(true); });
-    return () => { valid = false; };
-  }, [proje, rol]);
+  // Belge verisi de ayrı parçadır. Gelmezse aynı kurtarma yolu kullanılır (`useParca`).
+  const { deger: policy, durum, yenidenDene } = useParca(() => loaders[`${proje}/${rol}`]().then((m) => m.politika), `${proje}/${rol}`, { proje, rol, bolum });
   useEffect(() => {
     if (bolum !== 'full' || !policy || !window.location.hash) return;
     try { document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView(); } catch { /* Geçersiz bölüm kodu yok sayılır. */ }
   }, [policy, bolum]);
-  if (error) return <p role="alert">Ayrıntılar yüklenemedi. Bölümü kapatıp yeniden açın.</p>;
-  if (!policy || policy.proje !== proje || policy.id !== rol) return <p role="status">Ayrıntılar yükleniyor.</p>;
+  if (!policy) return <ParcaDurumu durum={durum} yenidenDene={yenidenDene} />;
   const hesap = rehberHesabi(rol, proje, ayar);
   if (bolum === 'full') return <PolitikaBelgesi politika={policy} hesap={hesap} />;
   const program = seciliKosul(ayar, rol);
