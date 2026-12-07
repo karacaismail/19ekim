@@ -15,12 +15,16 @@ import {
 } from '../src/data/fiyatlandirma';
 import { BASIC, ENTERPRISE, HAZIRLIK_ADI, MODELLER, PLATINIUM, UCRETSIZ_URUN, paketler } from '../src/data/gelirModelleri';
 import { DEFAULT_PARAMS } from '../src/data/params';
+import { BASLANGIC, DEGER_GRUPLARI, UCRETLI_PAKETLER } from '../src/data/paketDegeri';
 
 /**
  * Fiyatlandırma önerisi (kullanıcı isteği 2026-11-12, adres `/pricing/`): bugünkü fiyat tablosu canlı veriden gelir,
- * eleştiri dokuz sorunu kaynağıyla yazar, önerilen dört paketin Basic ve Platinium fiyatı fiyat tablosuyla aynıdır, kapsam
+ * eleştiri dokuz sorunu kaynağıyla yazar, önerilen paketlerin Basic ve Platinium fiyatı fiyat tablosuyla aynıdır, kapsam
  * altı başlıkta aynı hizadadır, ek modüllerin hazırlığı gelir modellerinden gelir. Sayfa öneridir: fiyat tablosu değişmez.
  * Paketler bölümünde fiyat tablosunda olmayan bir euro tutarı yazılmaz (indirim yasağı, 2026-11-10).
+ * Yeniden tasarım (7 Aralık 2026 Pazartesi, `docs/fiyat-tablosu-sozlesmesi.md`): Ücretsiz paket karşılaştırmaya girmez,
+ * kartların önünde bir şerittir. Üç ücretli paket kartı ve paket değer tablosu (`#deger`) gelir. Değer tablosunun ayrıntılı
+ * testleri `tests/paket-degeri.spec.ts` içindedir.
  */
 
 const GENISLIKLER: [number, number][] = [
@@ -37,7 +41,7 @@ const GENISLIKLER: [number, number][] = [
 ];
 
 for (const [genislik, yukseklik] of GENISLIKLER) {
-  test(`fiyatlandırma ${genislik}×${yukseklik}: eleştiri, paketler, kapsam, modüller, taşma yok, metin ≥ 14 px`, async ({ page }) => {
+  test(`fiyatlandırma ${genislik}×${yukseklik}: eleştiri, paketler, değer tablosu, kapsam, modüller, taşma yok, metin ≥ 14 px`, async ({ page }) => {
     await page.setViewportSize({ width: genislik, height: yukseklik });
     await page.goto('pricing/');
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
@@ -48,9 +52,15 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     // Her eleştiride üç alan var: bugün, neden önemli ve öneri.
     await expect(page.locator('.pz-elestiri .pz-alan')).toHaveCount(ELESTIRILER.length * 3);
 
+    // Üç ücretli paket kartı. Ücretsiz paket kartların önündeki şerittir ve karşılaştırmaya girmez.
     const paketlerListesi = page.locator('#paketler .pz-paket');
-    await expect(paketlerListesi).toHaveCount(ONERI_PAKETLERI.length);
-    await expect(paketlerListesi.locator('.pz-paket-ad')).toHaveText(['Ücretsiz', BASIC, PLATINIUM, ENTERPRISE]);
+    await expect(paketlerListesi).toHaveCount(UCRETLI_PAKETLER.length);
+    await expect(paketlerListesi.locator('.pz-paket-ad')).toHaveText([BASIC, PLATINIUM, ENTERPRISE]);
+    const ucretsiz = page.locator('#paketler #oneri-ucretsiz.pz-baslangic');
+    await expect(ucretsiz.locator('.pz-paket-ad')).toHaveText('Ücretsiz');
+    await expect(ucretsiz.locator('.pz-paket-tutar')).toHaveText('0 €');
+    // Paket değer tablosu: her değer grubu bir tablodur.
+    await expect(page.locator('#deger .pz-deger-grup')).toHaveCount(DEGER_GRUPLARI.length);
 
     await expect(page.locator('.pz-kapsam .table-block')).toHaveCount(KAPSAM.length);
     await expect(page.locator('.pz-modul')).toHaveCount(EK_MODULLER.length);
@@ -71,10 +81,25 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
         .filter((e) => !e.parentElement?.closest('.table-scroll') && e.getBoundingClientRect().right > innerWidth + 1)
         .map((e) => e.className || e.tagName),
       metin: document.querySelector<HTMLElement>('.pz-sayfa')!.textContent ?? '',
+      // Değer tablosu bölümü de taşmaz: tablo kendi kutusunda kayar ya da dar ekranda kayıt listesidir.
+      deger: (() => {
+        const d = document.querySelector<HTMLElement>('#deger')!;
+        const r = d.getBoundingClientRect();
+        return {
+          tasma: d.scrollWidth - d.clientWidth,
+          sag: r.right - innerWidth,
+          disari: [...d.querySelectorAll<HTMLElement>('*')]
+            .filter((e) => !e.parentElement?.closest('.table-scroll') && e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1)
+            .map((e) => e.className || e.tagName),
+        };
+      })(),
     }));
     expect(olcum.tasma).toBeLessThanOrEqual(0);
     expect(olcum.disari).toEqual([]);
     expect(olcum.kucuk).toEqual([]);
+    expect(olcum.deger.tasma).toBeLessThanOrEqual(1);
+    expect(olcum.deger.sag).toBeLessThanOrEqual(1);
+    expect(olcum.deger.disari).toEqual([]);
     expect(olcum.metin).not.toMatch(/[;—]/);
     expect(olcum.metin).toContain('12 Kasım 2026');
     expect(olcum.metin).not.toMatch(/\d{1,2}\.\d{1,2}\.\d{4}/);
@@ -94,6 +119,7 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
   await expect(page.locator('#oneri-standart .pz-paket-tutar')).toHaveText(fiyat('standart'));
   await expect(page.locator('#oneri-pro .pz-paket-tutar')).toHaveText(fiyat('pro'));
   await expect(page.locator('#oneri-ucretsiz .pz-paket-tutar')).toHaveText('0 €');
+  await expect(page.locator('#oneri-ucretsiz')).toContainText(BASLANGIC.metin);
   await expect(page.locator('#oneri-kurumsal .pz-paket-tutar')).toHaveText('Teklif');
   // Yıllık peşin fiyat da fiyat tablosundan gelir ve kaç aylık ücrete eşit olduğu yazılır.
   for (const id of ['standart', 'pro'] as const) {
