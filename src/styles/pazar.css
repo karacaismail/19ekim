@@ -1284,11 +1284,6 @@
   margin: 0;
 }
 
-.pz-paket-vaat {
-  margin: 0;
-  font-weight: var(--weight-medium);
-}
-
 .pz-paket-gecis {
   margin: 0;
   padding-top: var(--space-3);
@@ -1483,5 +1478,558 @@
 
   .pz-kapsam th:first-child {
     width: 30%;
+  }
+}
+
+/* ---- Fiyatlandırma: önerilen paketler ve paket değer tablosu (7 Aralık 2026 Pazartesi) ----
+ * Sözleşme `docs/fiyat-tablosu-sozlesmesi.md`. Ücretsiz paket ince başlangıç şerididir. Üç ücretli kartın ortasındaki
+ * Platinium yükseltilmiş yüzeyde, gölgeyle ve üst vurgu kenarıyla (data-edge) durur. Hizmetler sayfasının paket kartları
+ * `data-sayi` taşımaz. Bu bölümdeki kurallar yalnız `data-sayi='3'` ve yeni sınıflara bağlıdır.
+ */
+
+.pz-baslangic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-6);
+  padding: var(--inset-sm);
+  background-color: var(--surface-sunken);
+}
+
+.pz-baslangic-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.pz-baslangic .pz-paket-ad {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.pz-baslangic .pz-paket-fiyat {
+  margin: 0;
+}
+
+.pz-baslangic .pz-paket-tutar {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.pz-baslangic-govde {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pz-baslangic-baslik,
+.pz-baslangic-metin {
+  margin: 0;
+}
+
+.pz-baslangic-baslik {
+  font-weight: var(--weight-semibold);
+}
+
+.pz-baslangic-maddeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.pz-baslangic-maddeler li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pz-baslangic .pz-paket-gecis {
+  align-self: center;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Kart parçaları */
+.pz-paketler[data-sayi='3'] .pz-paket {
+  gap: var(--space-4);
+}
+
+.pz-paket-seviye {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.pz-paket[data-one] .pz-paket-seviye {
+  color: var(--accent-strong);
+}
+
+.chip.pz-cip.pz-one-cip {
+  gap: var(--space-1);
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.pz-paket-baslik {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-wrap: pretty;
+}
+
+.pz-paket[data-one] .pz-paket-tutar {
+  font-size: calc(var(--text-stat) * 1.2);
+}
+
+.pz-paket-is {
+  margin: 0;
+  padding: var(--space-3);
+  background-color: var(--surface-sunken);
+}
+
+.pz-paket[data-one] .pz-paket-is {
+  background-color: var(--surface-accent);
+}
+
+.pz-paket-is-etiket {
+  font-weight: var(--weight-semibold);
+}
+
+.pz-paket li > svg {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+.pz-paket-maddeler li > svg {
+  color: var(--status-karar-fg);
+}
+
+.pz-paket-madde .chip.pz-cip {
+  vertical-align: middle;
+}
+
+.pz-paket-alt-baslik {
+  margin: 0 0 var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.pz-paket .pz-paket-ekip ul,
+.pz-paket .pz-paket-nedenler ul {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pz-paket-ekip li > svg,
+.pz-paket-nedenler li > svg {
+  color: var(--accent-strong);
+}
+
+.pz-paket-nedenler {
+  padding: var(--space-3);
+  background-color: var(--surface-accent);
+}
+
+.pz-paket-nedenler .pz-paket-alt-baslik {
+  color: var(--text-primary);
+}
+
+/* Değer tablosu: lejantlar */
+.pz-lejantlar {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-6);
+}
+
+.pz-lejant-baslik {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.pz-lejant.pz-hazirlik-lejanti,
+.pz-lejant.pz-seviye-lejanti {
+  margin: 0;
+}
+
+.pz-lejant.pz-hazirlik-lejanti {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pz-lejant.pz-hazirlik-lejanti li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: start;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.pz-lejant.pz-seviye-lejanti li {
+  gap: var(--space-2);
+}
+
+/* Hazırlık hapı: söz verilebilen üç hazırlık yeşil, yakında turuncu, hazır değil kırmızı, planlanan nötrdür. */
+.chip.pz-cip[data-hazirlik='hazir'],
+.chip.pz-cip[data-hazirlik='ayar'],
+.chip.pz-cip[data-hazirlik='ekip'] {
+  background-color: var(--hazirlik-hazir-bg);
+  color: var(--hazirlik-hazir-fg);
+}
+
+.chip.pz-cip[data-hazirlik='yakinda'] {
+  background-color: var(--hazirlik-yakinda-bg);
+  color: var(--hazirlik-yakinda-fg);
+}
+
+.chip.pz-cip[data-hazirlik='hazir-degil'] {
+  background-color: var(--hazirlik-degil-bg);
+  color: var(--hazirlik-degil-fg);
+}
+
+.chip.pz-cip[data-hazirlik='planlanan'] {
+  background-color: var(--surface-break);
+  color: var(--text-secondary);
+}
+
+/* Seviye ölçüsü: üç yükselen çubuk. Dolu çubuk sayısı seviyedir. Seviyenin adı hep yanında yazar. */
+.pz-seviye {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  block-size: 1rem;
+}
+
+.pz-seviye > span {
+  inline-size: 0.375rem;
+  background-color: var(--viz-track);
+}
+
+.pz-seviye > span:nth-child(1) {
+  block-size: 0.5rem;
+}
+
+.pz-seviye > span:nth-child(2) {
+  block-size: 0.75rem;
+}
+
+.pz-seviye > span:nth-child(3) {
+  block-size: 1rem;
+}
+
+.pz-seviye[data-seviye='1'] > span:nth-child(-n + 1),
+.pz-seviye[data-seviye='2'] > span:nth-child(-n + 2),
+.pz-seviye[data-seviye='3'] > span:nth-child(-n + 3) {
+  background-color: var(--accent-strong);
+}
+
+.pz-seviye-ad {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+/* Değer tablosu: gruplar */
+/* Sütun kapsayıcının genişliğini aşmaz. Tablo ölçüsü (ui.tsx useKabuk) kapsayıcıyı okur, tabloyu değil. */
+.pz-deger-gruplar,
+.pz-lejantlar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pz-deger-gruplar {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.pz-deger-grup {
+  min-inline-size: 0;
+}
+
+.pz-deger-grup-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+  margin: 0 0 var(--space-2);
+}
+
+/* Grup adı tablonun başlığıdır: görünür kopya başlık satırındadır, tablonun kendi başlığı yalnız ekran okuyucu içindir. */
+.pz-deger-grup-ad {
+  flex: 1 0 100%;
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.pz-deger-grup .table-block {
+  margin-top: 0;
+}
+
+.pz-deger-grup .table-block > .block-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pz-deger-grup {
+  position: relative;
+}
+
+.pz-deger-soz {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.pz-sutun-baslik {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.pz-sutun-ad {
+  color: var(--text-primary);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+}
+
+.pz-sutun-seviye {
+  font-weight: var(--weight-regular);
+}
+
+/* Öne çıkan sütun (Platinium): tablo görünümünde vurgu yüzeyinde. */
+.pz-deger-grup table :is(th, td):nth-child(3) {
+  background-color: var(--surface-accent);
+}
+
+.pz-deger-grup table :is(th, td):nth-child(3) .chip.pz-cip[data-hazirlik='yakinda'] {
+  background-color: var(--surface-raised);
+}
+
+.pz-deger-hucre {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.pz-deger-hucre[data-seviye='0'] {
+  color: var(--text-secondary);
+}
+
+.pz-seviye-satir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pz-deger-metin {
+  text-wrap: pretty;
+}
+
+/* İpucu düğmesi: gerçek düğme, en az 44 px. Odak göstergesi genel kuraldaki tek alt çizgidir. */
+.pz-ipucu-dugme {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--hit-min);
+  min-inline-size: var(--hit-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--motion-duration-fast);
+  transition-timing-function: var(--motion-ease-standard);
+}
+
+.pz-ipucu-icerik {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pz-ipucu-dugme[data-tur='neden'] .pz-satir-ad,
+.pz-ipucu-dugme[data-tur='grup'] .pz-ipucu-icerik > span {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.2em;
+}
+
+/* Satır adı sarınca bilgi simgesi son sözcüğün yanında kalır. */
+.pz-ipucu-dugme[data-tur='neden'] .pz-ipucu-icerik {
+  display: inline;
+}
+
+.pz-ipucu-dugme[data-tur='neden'] .pz-ipucu-simge {
+  margin-inline-start: var(--space-1);
+  vertical-align: -0.2em;
+}
+
+.pz-ipucu-dugme[data-tur='grup'] {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.pz-ipucu-dugme[data-tur='vurgu'] {
+  inline-size: 100%;
+  padding-block: var(--space-1);
+}
+
+.pz-ipucu-dugme[data-tur='vurgu'] .pz-ipucu-icerik {
+  display: grid;
+  justify-items: start;
+}
+
+.pz-ipucu-dugme:hover,
+.pz-ipucu-dugme[data-sabit] {
+  background-color: var(--surface-hover);
+}
+
+.pz-ipucu-simge {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.pz-ipucu-panel {
+  max-inline-size: min(22rem, calc(100vw - 2rem));
+  padding: var(--inset-sm);
+  border: var(--hairline) solid var(--rule);
+  border-radius: 0;
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-soft);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.pz-ipucu-panel:not([data-sabit]) {
+  pointer-events: none;
+}
+
+.pz-ipucu-govde {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: min(20rem, calc(100vw - 4rem));
+}
+
+.pz-ipucu-panel p {
+  margin: 0;
+}
+
+.pz-ipucu-baslik {
+  font-weight: var(--weight-bold);
+}
+
+.pz-ipucu-dayanak,
+.pz-ipucu-tur {
+  color: var(--text-secondary);
+}
+
+/* Sunum ilkeleri */
+.pz-ilkeler-baslik {
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.pz-ilkeler {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pz-ilke {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--inset-sm);
+  background-color: var(--surface-raised);
+}
+
+.pz-ilke p {
+  margin: 0;
+}
+
+.pz-ilke-ad {
+  font-weight: var(--weight-semibold);
+}
+
+.pz-ilke-yazar {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 48em) {
+  .pz-paketler[data-sayi='3'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pz-lejant.pz-hazirlik-lejanti,
+  .pz-ilkeler {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .pz-baslangic {
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 18rem);
+    align-items: start;
+  }
+
+  /* Merkez sahne: üç kart yan yana, ortadaki kart komşularından biraz uzundur. Taşma yok, dönüşüm yok. */
+  .pz-paketler[data-sayi='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .pz-paketler[data-sayi='3'] > .pz-paket:not([data-one]) {
+    margin-block: var(--space-5);
+  }
+
+  .pz-paketler[data-sayi='3'] > .pz-paket[data-one] {
+    padding-block: var(--space-10);
+  }
+
+  .pz-lejantlar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  /* Altı değer tablosu aynı sütun hizasında durur (kapsam tablolarıyla aynı kalıp). */
+  .pz-deger-grup table {
+    table-layout: fixed;
+  }
+
+  .pz-deger-grup table th:first-child {
+    width: 22%;
+  }
+
+  .pz-deger-grup table th:last-child {
+    width: 11rem;
+  }
+
+  .pz-lejant.pz-hazirlik-lejanti {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pz-ilkeler {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
