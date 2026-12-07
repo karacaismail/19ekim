@@ -248,7 +248,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     satirlar: [
       {
         id: 'urun-sayisi',
-        ad: 'Kayıtlı ve yayında ürün',
+        ad: 'Kayıtlı ürün',
         tur: 'yazilim',
         hazirlik: 'hazir',
         neden:
@@ -258,14 +258,14 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           eser: 'The Long Tail',
           ilke: 'Az satan çok sayıda ürün toplamda büyük satış eder. Katalog sınırı satıcının uzun kuyruğunu belirler.',
         },
-        canli: ['quota.max_products', 'quota.max_active_listings'],
+        canli: ['quota.max_products'],
         hucre: {
-          standart: h(2, `${c('quota.max_products', 'standart')} kayıtlı, ${c('quota.max_active_listings', 'standart')} yayında ürün`, {
+          standart: h(2, `${c('quota.max_products', 'standart')} kayıtlı ürün`, {
             hazirlik: 'hazir',
             vurgu: `Tek dükkânlı toptancının vitrinindeki ürün sayısı çoğunlukla bu sınırın altındadır. ${BASIC} paket dükkânın tamamını dijitale taşır.`,
           }),
-          pro: h(3, `${c('quota.max_products', 'pro')} kayıtlı, ${c('quota.max_active_listings', 'pro')} yayında ürün`),
-          kurumsal: h(3, `${c('quota.max_products', 'kurumsal')} kayıtlı, ${c('quota.max_active_listings', 'kurumsal')} yayında ürün`),
+          pro: h(3, `${c('quota.max_products', 'pro')} kayıtlı ürün`),
+          kurumsal: h(3, `${c('quota.max_products', 'kurumsal').toLocaleLowerCase('tr-TR')} kayıtlı ürün`),
         },
       },
       {
