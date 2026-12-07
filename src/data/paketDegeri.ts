@@ -9,6 +9,10 @@
  *   ilkesine dayanır (`dayanak`).
  * - Her hücre pakete göre seviyeyi yazar (`seviye`: 0 yok, 1 temel, 2 güçlü, 3 tam). Pakette öne çıkan hücrede ayrıca
  *   ipucu vardır (`vurgu`): bu özellik bu pakette neden önemlidir.
+ * - Pakette öne çıkan hücre (`vurgu`) yalnız söz verilebilen hücrede olur (`SOZ_VERILIR`). Hazır olmayan özellik lider
+ *   özellik gibi sunulmaz.
+ * - Hazırlık 7 Aralık 2026 günü tradehub_core sürüm 15 kodu okunarak denetlendi (kart ödemesi, e-fatura entegratörü,
+ *   kargo firması bağlantısı, Merchant Center akışı ve WhatsApp bildirimi kodda çalışmıyor).
  * - Hazırlık dürüst yazılır (`hazirlik`). Satış görüşmesinde yalnız “Bugün çalışır”, “Ayarla açılır” ve “Ekip hizmeti”
  *   satırları söz olarak verilir. Canlı özellik anahtarı yazılım incelemesinde hazır değilse satır hazır yazılamaz
  *   (`YAZILIM_DURUMU`, test denetler).
@@ -178,7 +182,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         id: 'bulunurluk',
         ad: 'Google’da ve yapay zekâ aramalarında bulunma',
         tur: 'yazilim',
-        hazirlik: 'yakinda',
+        hazirlik: 'hazir',
         neden:
           'Alıcı toptancıyı önce Google’da, giderek yapay zekâ asistanlarında arar. Ürün sayfası orada çıkmazsa satıcı rafta yokmuş gibidir. Arama sayfaları satıcıyı reklam bütçesi harcamadan alıcının önüne çıkarır.',
         dayanak: {
@@ -189,11 +193,11 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         sozler: [10],
         pano: 'Programlı SEO, AEO ve GEO görünürlük, küresel SEO ve Merchant Center',
         hucre: {
-          standart: h(1, 'Ürün sayfalarınız aramada adınızla çıkar'),
-          pro: h(2, '4 dilde arama sayfaları ve Google Merchant Center ürün akışı', {
-            vurgu: 'Ürünleriniz Google Alışveriş sonuçlarında da görünür. Yabancı alıcı sizi kendi dilinde arayarak bulur.',
+          standart: h(2, 'Ürün sayfalarınız Google için hazırlanır: site haritası, zengin sonuç ve adınızla arama', {
+            vurgu: `Arama görünürlüğünün teknik temeli bütün paketlerde aynıdır. ${BASIC} paketteki ürününüz de Google’da adınızla ve zengin sonuçla çıkar.`,
           }),
-          kurumsal: h(3, '6 dilde arama sayfaları, marka sayfası ve yapay zekâ aramalarına özel içerik'),
+          pro: h(2, '4 dilde arama sayfaları ve Google Merchant Center ürün akışı', { hazirlik: 'yakinda' }),
+          kurumsal: h(3, 'Marka sayfası ve yapay zekâ aramalarına özel içerik', { hazirlik: 'yakinda' }),
         },
       },
       {
@@ -289,7 +293,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         id: 'dil',
         ad: 'Vitrin dili ve çeviri',
         tur: 'yazilim',
-        hazirlik: 'ayar',
+        hazirlik: 'hazir',
         neden:
           'Dil, ülkeler arasındaki ticarette en büyük engellerden biridir. Alıcı kendi dilinde okuduğu ürüne daha çok güvenir. Her yeni dil yeni bir alıcı havuzu açar.',
         dayanak: {
@@ -341,7 +345,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(2, 'Excel şablonuyla toplu aktarım', {
             vurgu: `${BASIC} paket kurulumu satıcıya bırakmaz. Şablonu doldurup yükleyen satıcının vitrini aynı gün dolar.`,
           }),
-          pro: h(3, 'Excel ve CSV dosyasıyla toplu aktarım'),
+          pro: h(3, 'Excel ve CSV dosyası, XML ürün akışıyla kendiliğinden güncelleme', {
+            vurgu: 'Kendi sisteminizin ya da tedarikçinizin XML akışı ürünlerinizi her gün kendiliğinden günceller. Stok ve fiyatı tek tek değiştirmezsiniz.',
+          }),
           kurumsal: h(3, 'Dosya ve yazılım bağlantısıyla (API) otomatik aktarım'),
         },
       },
@@ -362,6 +368,24 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(1, 'Ürün metni önerisi'),
           pro: h(2, 'Alan eşleştirme, eksik bilgi uyarısı ve ürün metni önerisi'),
           kurumsal: h(3, 'Kurumsal kataloğun yapay zekâ ile toplu eşleştirilmesi'),
+        },
+      },
+      {
+        id: 'oneri',
+        ad: 'Benzer ve tamamlayıcı ürün önerisi',
+        tur: 'yazilim',
+        hazirlik: 'hazir',
+        neden:
+          'Alıcı bir ürüne bakarken yanında tamamlayıcısını görürse sepete ekler. Benzer ürün önerisi alıcıyı başka satıcıya göndermeden mağazada tutar. Sipariş başına tutar büyür.',
+        dayanak: {
+          yazar: 'Paco Underhill',
+          eser: 'Why We Buy',
+          ilke: 'Alışveriş edenler birbirini tamamlayan ürünler yan yana durduğunda daha çok alır.',
+        },
+        hucre: {
+          standart: h(2, 'Ürün sayfasında benzer ve tamamlayıcı ürünleriniz'),
+          pro: h(2, 'Ürün sayfasında benzer ve tamamlayıcı ürünleriniz'),
+          kurumsal: h(2, 'Ürün sayfasında benzer ve tamamlayıcı ürünleriniz'),
         },
       },
     ],
@@ -416,9 +440,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'fatura',
-        ad: 'Siparişten e-fatura',
+        ad: 'Proforma ve e-fatura',
         tur: 'is-akisi',
-        hazirlik: 'yakinda',
+        hazirlik: 'hazir',
         neden:
           'Faturayı elle kesen satıcı her siparişte aynı bilgiyi ikinci kez yazar. Siparişten kendiliğinden kesilen fatura zaman kazandırır ve hatayı azaltır. Muhasebe yazılımına aktarım ay sonu mutabakatını kısaltır.',
         dayanak: {
@@ -430,11 +454,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         sozler: [19],
         pano: 'Muhasebe: siparişten fatura, e-fatura, e-arşiv, proforma, entegratör bağlantısı',
         hucre: {
-          standart: h(1, 'Siparişten e-fatura ve e-arşiv'),
-          pro: h(2, 'Proforma ve muhasebe yazılımı bağlantısı (Logo, Mikro, Paraşüt)', {
-            vurgu: 'Fatura muhasebe programınıza kendiliğinden geçer. Mali müşavirinize ay sonunda ayrı liste göndermezsiniz.',
-          }),
-          kurumsal: h(3, 'Çok şirketli faturalama ve entegratör bağlantısı'),
+          standart: h(1, 'Proforma ve kendi faturanızı siparişe ekleme (4 dilde)'),
+          pro: h(2, 'Siparişten e-fatura ve e-arşiv, muhasebe yazılımı bağlantısı (Logo, Mikro, Paraşüt)', { hazirlik: 'hazir-degil' }),
+          kurumsal: h(3, 'Çok şirketli faturalama ve entegratör bağlantısı', { hazirlik: 'hazir-degil' }),
         },
       },
       {
@@ -453,9 +475,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         pano: 'Muhasebe: cari, ekstre, mahsuplaşma, eşleşmeyen ödemeler',
         hucre: {
           standart: h(1, 'Cari hesap ekstresi'),
-          pro: h(2, 'Ekstre ve WhatsApp ile otomatik ödeme hatırlatması', {
-            vurgu: 'Tahsilatı siz hatırlatmazsınız, sistem hatırlatır. Müşteriyle ilişkiniz para konuşmasıyla yorulmaz.',
-          }),
+          pro: h(2, 'Ekstre ve WhatsApp ile otomatik ödeme hatırlatması'),
           kurumsal: h(3, 'Mahsuplaşma ve eşleşmeyen ödeme uyarısı'),
         },
       },
@@ -475,9 +495,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         pano: 'Fiyat kural motoru: toplu fiyatlandırma, koşullu fiyatlandırma',
         hucre: {
           standart: h(1, 'Kur değişince toplu fiyat güncelleme'),
-          pro: h(2, 'Müşteri grubuna özel fiyat, adede göre fiyat ve teklif PDF’i', {
-            vurgu: 'Herkes standart fiyatı görür, onayladığınız müşteri kendi fiyatını görür. Bayi ve perakendeci aynı vitrinden doğru fiyatla alır.',
-          }),
+          pro: h(2, 'Müşteri grubuna özel fiyat, adede göre fiyat ve teklif PDF’i'),
           kurumsal: h(3, 'Koşullu fiyat kuralları ve alıcıya özel fiyat listesi'),
         },
       },
@@ -485,7 +503,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         id: 'odeme',
         ad: 'Ödeme ve vade seçenekleri',
         tur: 'yazilim',
-        hazirlik: 'hazir-degil',
+        hazirlik: 'yakinda',
         neden:
           'Alıcının tercih ettiği yolla ödeyememesi siparişi son adımda durdurur. Kartla taksit, havale ve parçalı ödeme her alıcıya bir yol bırakır. Vade riskini satıcı değil ödeme ortağı taşır.',
         dayanak: {
@@ -497,16 +515,16 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         sozler: [2],
         pano: 'Ödeme: kart, tek çekim, taksit, havale, dekont yükleme, parçalı ödeme',
         hucre: {
-          standart: h(1, 'Kartla tek çekim ve havale'),
-          pro: h(2, 'Taksit, parçalı ödeme ve dekont yükleme'),
-          kurumsal: h(3, 'Alıcıya özel vade ve ödeme koşulu'),
+          standart: h(1, 'Havale ve EFT, dekont yükleme ve onay'),
+          pro: h(2, 'Satıcının onayladığı vadeli taksit planı ve parçalı ödeme'),
+          kurumsal: h(3, 'Kartla ödeme ve alıcıya özel ödeme koşulu', { hazirlik: 'hazir-degil' }),
         },
       },
       {
         id: 'kargo',
         ad: 'Kargo ve teslimat',
         tur: 'is-akisi',
-        hazirlik: 'yakinda',
+        hazirlik: 'hazir',
         neden:
           'Toptan siparişte kargo maliyeti kârı doğrudan etkiler. Anlaşmalı tarife ve kargo bağlantısı her gönderide zaman ve para kazandırır. Takip numarası alıcının “kargom nerede” sorusunu ortadan kaldırır.',
         dayanak: {
@@ -518,9 +536,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         sozler: [21],
         pano: 'Lojistik: kargo kataloğu, etiket, takip, iade lojistiği, çok taşıyıcılı teklif',
         hucre: {
-          standart: h(1, 'Anlaşmalı kargo tarifesi', { hazirlik: 'planlanan' }),
-          pro: h(2, 'Kargo firması bağlantısı, etiket ve takip'),
-          kurumsal: h(3, 'Çok taşıyıcılı fiyat karşılaştırma ve palet gönderimi'),
+          standart: h(1, 'Gönderi kaydı, barkodlu etiket ve takip bağlantısı'),
+          pro: h(2, 'Kargo firması bağlantısı ve anlaşmalı kargo tarifesi', { hazirlik: 'hazir-degil' }),
+          kurumsal: h(3, 'Çok taşıyıcılı fiyat karşılaştırma ve palet gönderimi', { hazirlik: 'yakinda' }),
         },
       },
     ],
@@ -550,7 +568,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           pro: h(2, 'Size atanmış bir hesap yöneticisi', {
             vurgu: 'Her sorunda aynı kişiyle konuşursunuz. Hesap yöneticiniz işinizi tanır, sorunu baştan anlatmazsınız.',
           }),
-          kurumsal: h(3, 'Haftanın her günü ve her saatinde size ayrılmış destek'),
+          kurumsal: h(3, 'Haftanın her günü ve her saatinde size ayrılmış destek', {
+            vurgu: 'Kurumsal alıcı mesai saati beklemez. Sorun gece ya da hafta sonu çıksa da size ayrılmış ekip yanıt verir.',
+          }),
         },
       },
       {
@@ -608,9 +628,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           ilke: 'Müşteriye kendi işi hakkında yeni bir şey öğreten satıcı kazanır. Rapor satıcıya pazarını öğretir.',
         },
         hucre: {
-          standart: h(1, 'Ayda bir kategori talep özeti', {
-            vurgu: `${BASIC} paket de kör satmaz. Kategorinizde alıcıların en çok aradığı ürünleri her ay görürsünüz.`,
-          }),
+          standart: h(1, 'Ayda bir kategori talep özeti'),
           pro: h(2, 'Kategori raporu, aranan ama bulunamayan ürünler ve fiyat aralığı'),
           kurumsal: h(3, 'Size özel pazar araştırması'),
         },
@@ -663,6 +681,26 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
+        id: 'sozlesme',
+        ad: 'Sözleşme ve kişisel veri güvencesi',
+        tur: 'guvence',
+        hazirlik: 'hazir',
+        neden:
+          'Alıcı her siparişte satıcının koşullarını onaylar ve onay kayda geçer. Anlaşmazlıkta kimin neyi kabul ettiği bellidir. Kişisel veriler KVKK’ya göre saklanır, dışa aktarılır ve silinir.',
+        dayanak: {
+          yazar: 'Stephen M. R. Covey',
+          eser: 'The Speed of Trust',
+          ilke: 'Güven arttıkça iş hızlanır ve maliyet düşer. Kayıtlı koşul, pazarlığı ve anlaşmazlığı kısaltır.',
+        },
+        hucre: {
+          standart: h(3, 'Siparişte koşul onayı ve KVKK araçları', {
+            vurgu: `Hukuki güvence ${BASIC} pakette de eksiksizdir. Satış koşullarınız her siparişte alıcıya onaylatılır ve kayıt altında kalır.`,
+          }),
+          pro: h(3, 'Siparişte koşul onayı ve KVKK araçları'),
+          kurumsal: h(3, 'Siparişte koşul onayı ve KVKK araçları'),
+        },
+      },
+      {
         id: 'istoc-adresi',
         ad: 'İstoç adresiyle mağaza',
         tur: 'guvence',
@@ -676,9 +714,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         sozler: [30],
         hucre: {
-          standart: h(2, 'Çarşı ve blok adresiyle görünür', {
-            vurgu: `Bu itibar ${BASIC} pakette de tamdır. Alıcı dükkânınızın gerçek ve ziyaret edilebilir olduğunu görür.`,
-          }),
+          standart: h(2, 'Çarşı ve blok adresiyle görünür'),
           pro: h(2, 'Çarşı ve blok adresiyle görünür'),
           kurumsal: h(3, 'Adres, marka sayfası ve showroom bilgisi'),
         },
@@ -697,7 +733,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         sozler: [4, 11],
         hucre: {
-          standart: h(1, 'Alıcının vergi numarası doğrulanır'),
+          standart: h(1, 'Alıcının vergi numarası biçim denetimi', { hazirlik: 'hazir' }),
           pro: h(2, 'Alıcının platformdaki ödeme geçmişi'),
           kurumsal: h(3, 'Alıcı için vade sınırı önerisi'),
         },
@@ -746,7 +782,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         hucre: {
           standart: h(1, `${c('quota.max_sub_users', 'standart')} alt kullanıcı`),
           pro: h(2, `${c('quota.max_sub_users', 'pro')} alt kullanıcı ve ${c('quota.max_co_owners', 'pro')} ortak sahip`),
-          kurumsal: h(3, `${c('quota.max_sub_users', 'kurumsal')} alt kullanıcı ve özel rol oluşturma`),
+          kurumsal: h(3, `${c('quota.max_sub_users', 'kurumsal')} alt kullanıcı, rol profilleri ve günlük onay sınırı`, {
+            vurgu: 'Satış, depo ve muhasebe çalışanınız kendi rolüyle çalışır. Büyük tutarlı işlem onay sınırına takılır ve yöneticiye gider.',
+          }),
         },
       },
       {
@@ -786,7 +824,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         hucre: {
           standart: h(0, 'Yok'),
           pro: h(2, `${c('feature.api.access', 'pro')} bağlantı, dakikada ${c('quota.api_rate_limit', 'pro')} istek ve olay bildirimi`),
-          kurumsal: h(3, `${c('feature.api.access', 'kurumsal')} bağlantı, dakikada ${c('quota.api_rate_limit', 'kurumsal')} istek ve olay bildirimi`),
+          kurumsal: h(3, `${c('feature.api.access', 'kurumsal')} bağlantı, dakikada ${c('quota.api_rate_limit', 'kurumsal')} istek ve olay bildirimi`, {
+            vurgu: 'Kendi yazılımınız stok, fiyat ve siparişi platformla kendiliğinden eşitler. Bağlantı yoğun saatte de yavaşlamaz.',
+          }),
         },
       },
       {
@@ -803,10 +843,10 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         canli: ['feature.analytics.basic', 'feature.functional.commission_report', 'feature.analytics.export', 'feature.analytics.advanced'],
         hucre: {
-          standart: h(2, 'Temel analitik ve satış raporu', {
-            vurgu: `${BASIC} pakette de en çok satan ürününüzü ve en çok satın alan müşterinizi görürsünüz.`,
+          standart: h(2, 'Ürün ve ilan istatistikleri', {
+            vurgu: `${BASIC} pakette de hangi ürününüzün ilgi gördüğünü ve hangisinin durduğunu görürsünüz.`,
           }),
-          pro: h(2, 'Temel analitik, satış raporu ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
+          pro: h(2, 'İlan istatistikleri, müşteri göstergeleri ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
           kurumsal: h(3, 'Gelişmiş raporlar ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
         },
       },
@@ -824,9 +864,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         sozler: [31, 35],
         hucre: {
-          standart: h(2, 'Kurucu satıcı kuruluna katılım (ilk 100 esnaf)', {
-            vurgu: `Kurul ${BASIC} pakete de açıktır. Platformun kurallarını ve yeni özelliklerini ilk kullananlar belirler. Yerler ilk 100 esnafla sınırlıdır.`,
-          }),
+          standart: h(2, 'Kurucu satıcı kuruluna katılım (ilk 100 esnaf)'),
           pro: h(2, 'Kurucu satıcı kurulu ve komşu dükkânlarla tek sepet'),
           kurumsal: h(3, 'Çarşı kampanyalarına ortak marka katılımı'),
         },
@@ -884,7 +922,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     seviyeAdi: 'Düzenli satış',
     baslik: 'Dükkânınız her gün ve her saat açık. Talep size gelir, siz yanıtlarsınız.',
     is: 'Tek dükkânlı satıcının vitrinini dijitale taşır ve düzenli talep akışı kurar.',
-    oneCikanlar: ['teklif-yaniti', 'komisyon', 'urun-sayisi', 'toplu-aktarim', 'rapor', 'istoc-adresi', 'icgoru', 'kurucu'],
+    oneCikanlar: ['teklif-yaniti', 'komisyon', 'urun-sayisi', 'toplu-aktarim', 'bulunurluk', 'sozlesme', 'rapor', 'egitim'],
     ekip: ['Uygun talebi size iletir.', 'Kurulumda görüntülü yardım eder.', 'Her ay açık eğitim verir.'],
   },
   pro: {
@@ -892,7 +930,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     seviyeAdi: 'Büyüme',
     baslik: 'Ekibiniz, vitrininiz, müşterileriniz ve muhasebeniz tek yerde.',
     is: 'Büyüyen işletmenin satışını, müşteri takibini ve faturasını tek akışta toplar.',
-    oneCikanlar: ['teklif-yaniti', 'varyant', 'crm', 'fiyat-kurali', 'buyume-gorusmesi', 'kurulum', 'bulunurluk', 'fatura'],
+    oneCikanlar: ['teklif-yaniti', 'varyant', 'crm', 'buyume-gorusmesi', 'kurulum', 'toplu-aktarim', 'baglanti', 'fiyat-kurali'],
     ekip: [
       'Hesap yöneticiniz her ay satış verinizi sizinle okur.',
       'Dükkânınızda fotoğraf çeker ve ürünlerinizi yükler.',
@@ -909,7 +947,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     seviyeAdi: 'Ölçek',
     baslik: 'Kurumsal alıcıya kurumsal altyapıyla satın.',
     is: 'Çok markalı ve çok kullanıcılı işletmeye sınırsız katalog, özel destek ve kurumsal satış ekibi verir.',
-    oneCikanlar: ['teklif-yaniti', 'dis-satis', 'urun-sayisi', 'kullanici', 'destek', 'baglanti', 'fiyat-kurali', 'rapor'],
+    oneCikanlar: ['teklif-yaniti', 'dis-satis', 'urun-sayisi', 'kullanici', 'destek', 'baglanti', 'kurulum', 'sozlesme'],
     ekip: ['Hedef kurumsal alıcılarınıza ulaşır.', 'Ortak satış planı hazırlar.', 'Haftanın her günü ve her saatinde yanınızdadır.'],
   },
 };
