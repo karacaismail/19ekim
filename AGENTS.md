@@ -1060,8 +1060,12 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
   - Görünüm, stil, test ve belge işlerinin ortak sözleşmesi `docs/fiyat-tablosu-sozlesmesi.md` dosyasıdır. Test
     `tests/paket-degeri.spec.ts`.
   - Geliştirme panosunun fotoğrafları satırların `pano` alanına kaynak oldu. Panolar muhasebe, ödeme, lojistik, fiyat
-    kural motoru, SEO ve GEO, CRM yapay zekâ ile kayıt, hakediş ve sipariş motorlarıdır.
-  - Hazırlık tradehub_core 15. sürüm koduyla denetlendi.
+    kural motoru, SEO ve GEO ve CRM yapay zekâ ile kayıt panolarıdır. Hakediş ve sipariş motoru panoları satıcıya
+    görünen ayrı bir değer üretmediği için tabloya satır olarak girmedi.
+  - Hazırlık tradehub_core 15. sürüm koduyla denetlendi (7 Aralık 2026 Pazartesi). Kodda kart ödemesi, e-fatura
+    entegratörü, kargo firması bağlantısı, Merchant Center akışı, WhatsApp bildirimi, SSO ve iki adımlı doğrulama yoktur.
+    Aylık teklif yanıtı kotası ve aynı anda yayında ürün sınırı kodda denetlenmez. Bu yüzden ürün satırı yalnız kayıtlı
+    ürün sınırını yazar. Pakette öne çıkan hücre (`vurgu`) yalnız söz verilebilen hücrede durur (test denetler).
   - İki yeni karar sorusu `KARARLAR` listesine girdi. `kurulum`: kurulum hizmeti (fotoğraf çekimi ve ürün yükleme)
     Platinium paketin içinde olsun mu? `ekip-hizmetleri`: ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?
     Söz 20 sorusu kurulum kararına bağlandı.
