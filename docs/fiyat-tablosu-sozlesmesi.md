@@ -6,15 +6,19 @@ Görünüm `src/views/FiyatlandirmaPage.tsx`, stil `src/styles/pazar.css`, test 
 
 ## Bölüm sırası (`BOLUMLER`)
 
-1. `bugun` Bugünkü fiyat planları
-2. `elestiri` Bugünkü planların sorunları
-3. `paketler` Önerilen paketler
-4. `deger` Paket değer tablosu
-5. `kapsam` Paket kapsamı (bugünkü sınırlar, değişmez)
-6. `deneme` Deneme ve ödeme duvarı
-7. `ek-moduller` Paket dışı ek modüller
-8. `kararlar` Karar bekleyen sorular
-9. `kaynaklar` Kaynaklar
+Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Sayfa başlığından hemen sonra paket kartları
+gelir. Bu sayfada bölüm dizini yoktur. Eski giriş kutusu (`.pz-giris`) artık “Öneri özeti” bölümünün içindedir.
+
+1. `paketler` Önerilen paketler
+2. `deger` Paket değer tablosu
+3. `oz` Öneri özeti (eski giriş kutusu: önerinin özü, bugün ve öneri farkları, sayfa notu)
+4. `bugun` Bugünkü fiyat planları
+5. `elestiri` Bugünkü planların sorunları
+6. `kapsam` Paket kapsamı (bugünkü sınırlar, değişmez)
+7. `deneme` Deneme ve ödeme duvarı
+8. `ek-moduller` Paket dışı ek modüller
+9. `kararlar` Karar bekleyen sorular
+10. `kaynaklar` Kaynaklar
 
 ## `#paketler`
 

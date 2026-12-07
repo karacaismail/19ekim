@@ -1854,7 +1854,7 @@
   font: inherit;
   text-align: start;
   cursor: pointer;
-  transition-property: background-color;
+  transition-property: color;
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--motion-ease-standard);
 }
@@ -1898,14 +1898,24 @@
   justify-items: start;
 }
 
-.pz-ipucu-dugme:hover,
-.pz-ipucu-dugme[data-sabit] {
-  background-color: var(--surface-hover);
-}
-
+/* Düğmenin zemini yoktur (iç boşluk kuralı: zeminli öğede yazı kenara yapışmaz). Üzerine gelince ve sabitlenince
+   bilgi simgesi ve alt çizgi vurgu rengine döner. */
 .pz-ipucu-simge {
   flex: none;
   color: var(--text-secondary);
+  transition-property: color;
+  transition-duration: var(--motion-duration-fast);
+  transition-timing-function: var(--motion-ease-standard);
+}
+
+.pz-ipucu-dugme:hover .pz-ipucu-simge,
+.pz-ipucu-dugme[data-sabit] .pz-ipucu-simge {
+  color: var(--accent-strong);
+}
+
+.pz-ipucu-dugme:hover .pz-satir-ad,
+.pz-ipucu-dugme[data-sabit] .pz-satir-ad {
+  text-decoration-color: var(--accent-strong);
 }
 
 .pz-ipucu-panel {
@@ -2016,8 +2026,9 @@
     margin-block: var(--space-5);
   }
 
+  /* Öne çıkan kart iç boşluk ölçeğinin bir üst kademesini kullanır (iskelet K7). Komşularından uzun durması dış payla olur. */
   .pz-paketler[data-sayi='3'] > .pz-paket[data-one] {
-    padding-block: var(--space-10);
+    padding: var(--inset-xl);
   }
 
   .pz-lejantlar {
