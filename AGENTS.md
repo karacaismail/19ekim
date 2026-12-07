@@ -1073,6 +1073,13 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     tablosu, öneri özeti (eski giriş kutusu, artık bir bölüm), bugünkü planlar, sorunlar, kapsam, deneme, ek modüller,
     karar soruları ve kaynaklar. Sayfa iskeleti (K8) sayfa önü kutusunu bölümlerden önce istediği için giriş kutusu
     bölüme dönüştü ve bu sayfada bölüm dizini kaldırıldı. Test: `paket değeri: bölüm sırası`.
+  - Masaüstündeki board klasörünün 180 fotoğrafı okundu (7 Aralık 2026 Pazartesi, 6 paralel ajan) ve tradehub_core kodunda
+    doğrulandı. Eklenen satırlar: kampanya ve Al X Öde Y, marka sayfası ve vitrini, puan ve yorum, aynı ürünü satanlar
+    arasında sıralama, iptal ve iade, sonuç güvencesi, müşteriye otomatik bildirim, kendi satış ortaklarınız. Kademeli fiyat
+    ve akıllı katalog satırları koda göre düzeltildi. Kodda çalışan: adede göre kademeli fiyat, puan ve yorum, otomatik
+    sıralama, iade, e-posta ve tarayıcı bildirimi, sütun eşleştirme güven puanı. Kodda olmayan: Al X Öde Y, müşteri grubu
+    fiyatı, vade farkı, sepeti terk hatırlatması, satış ortaklığı, emanet ödeme, sonuç güvencesi. “Buybox” adı sitede
+    kullanılmaz (13 Kasım 2026 kararı), satır “Aynı ürünü satanlar arasında sıralama” adını taşır.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
 
