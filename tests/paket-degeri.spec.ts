@@ -210,9 +210,16 @@ test('paket değeri: Ücretsiz şerit, üç kart, Platinium ortada ve önerimiz'
   }
 });
 
-test('paket değeri: bölüm sırası sözleşmeye uyar', async ({ page }) => {
+/**
+ * Kullanıcı isteği 7 Aralık 2026 Pazartesi: sayfa fiyat tablosuyla başlar. Paket kartları ve değer tablosu en üstte,
+ * bugünkü planlar, sorunlar, karar soruları ve kaynaklar sayfanın altındadır.
+ */
+test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa fiyat tablosuyla başlar', async ({ page }) => {
   await ac(page);
-  const sira = ['bugun', 'elestiri', 'paketler', 'deger', 'kapsam', 'deneme', 'ek-moduller', 'kararlar', 'kaynaklar'];
+  // Sayfa başlığından sonraki ilk blok paket kartlarıdır. Giriş özeti ve bölüm dizini değer tablosundan sonra gelir.
+  expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('paketler');
+  expect(await page.evaluate(() => !!(document.getElementById('deger')!.compareDocumentPosition(document.querySelector('.pz-giris')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  const sira = ['paketler', 'deger', 'oz', 'bugun', 'elestiri', 'kapsam', 'deneme', 'ek-moduller', 'kararlar', 'kaynaklar'];
   const dogru = await page.evaluate((ids) => {
     const els = ids.map((id) => document.getElementById(id));
     if (els.some((e) => !e)) return ids.filter((_, i) => !els[i]);
