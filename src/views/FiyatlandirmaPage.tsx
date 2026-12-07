@@ -1,6 +1,7 @@
-import { IconCheck, IconDoor, IconInfoCircle, IconSparkles } from '@tabler/icons-react';
+import { IconCheck, IconDoor, IconInfoCircle, IconStarFilled, IconUserCheck } from '@tabler/icons-react';
 import { Fragment } from 'react';
 import { AppFrame } from '../components/AppFrame';
+import { Ipucu } from '../components/Ipucu';
 import { PageHeader } from '../components/PageHeader';
 import { BolumDizini, DataTable, Section, type Column } from '../components/ui';
 import { HAZIRLIK_ADI } from '../data/gelirModelleri';
@@ -30,13 +31,33 @@ import {
   type OneriPaketId,
 } from '../data/fiyatlandirma';
 import { OKUNDU } from '../data/hizmetler';
+import {
+  BASLANGIC,
+  DEGER_GRUPLARI,
+  DEGER_HAZIRLIK_ADI,
+  DEGER_HAZIRLIK_TANIMI,
+  DEGER_SATIRLARI,
+  DEGER_TABLOSU_NOTU,
+  DEGER_TURU_ADI,
+  PAKET_KARTLARI,
+  SEVIYE_ADI,
+  SUNUM_ILKELERI,
+  UCRETLI_PAKETLER,
+  hucreHazirligi,
+  paketAdi,
+  type DegerHazirlik,
+  type DegerSatiri,
+  type Seviye,
+  type UcretliPaketId,
+} from '../data/paketDegeri';
 import { href } from '../lib/paths';
 import '../styles/pazar.css';
 
 /**
  * Fiyatlandırma önerisi (kullanıcı isteği 2026-11-12, adres `/pricing/`): öz ve bugün → öneri karşılaştırması → bugünkü
- * istoc.com fiyat planları → eleştiri → önerilen paketler → paket kapsamı → deneme ve ödeme duvarı → paket dışı ek
- * modüller → karar bekleyen sorular → kaynaklar. Bugünkü değerler canlı paket anlık görüntüsünden, önerilen fiyat sitenin
+ * istoc.com fiyat planları → eleştiri → önerilen paketler (Ücretsiz başlangıç şeridi ve üç ücretli kart) → paket değer
+ * tablosu (7 Aralık 2026 Pazartesi, `src/data/paketDegeri.ts`, sözleşme `docs/fiyat-tablosu-sozlesmesi.md`) → paket
+ * kapsamı → deneme ve ödeme duvarı → paket dışı ek modüller → karar bekleyen sorular → kaynaklar. Bugünkü değerler canlı paket anlık görüntüsünden, önerilen fiyat sitenin
  * fiyat tablosundan (`paketler(params)`) gelir. Sayfa öneridir: fiyat tablosu, canlı paketler ve gelir planı değişmez.
  * Veri `src/data/fiyatlandirma.ts`, stil `src/styles/pazar.css`.
  */
@@ -45,6 +66,7 @@ const BOLUMLER = [
   { id: 'bugun', baslik: 'Bugünkü fiyat planları' },
   { id: 'elestiri', baslik: 'Bugünkü planların sorunları' },
   { id: 'paketler', baslik: 'Önerilen paketler' },
+  { id: 'deger', baslik: 'Paket değer tablosu' },
   { id: 'kapsam', baslik: 'Paket kapsamı' },
   { id: 'deneme', baslik: 'Deneme ve ödeme duvarı' },
   { id: 'ek-moduller', baslik: 'Paket dışı ek modüller' },
@@ -120,6 +142,310 @@ const hucreMetni = (s: KapsamSatiri, p: OneriPaketId) => {
   const h = s.hucre[p];
   return h.durum === 'ayni' ? h.deger : `${h.deger} (${DURUM_ADI[h.durum]})`;
 };
+
+/* ---------- Önerilen paketler ve paket değer tablosu (sözleşme: docs/fiyat-tablosu-sozlesmesi.md) ---------- */
+
+/** Öne çıkan paket: ortadaki Platinium (merkez sahne etkisi, `SUNUM_ILKELERI`). */
+const ONE_CIKAN: UcretliPaketId = 'pro';
+const SATIRLAR = new Map(DEGER_SATIRLARI.map((s) => [s.id, s]));
+const oneriPaketi = (id: OneriPaketId) => ONERI_PAKETLERI.find((p) => p.id === id)!;
+const HAZIRLIKLAR = Object.keys(DEGER_HAZIRLIK_ADI) as DegerHazirlik[];
+const SEVIYELER: Seviye[] = [0, 1, 2, 3];
+
+function HazirlikCipi({ h }: { h: DegerHazirlik }) {
+  return (
+    <span className="chip pz-cip" data-hazirlik={h}>
+      {DEGER_HAZIRLIK_ADI[h]}
+    </span>
+  );
+}
+
+/** Üç çubuklu seviye ölçüsü: dolu çubuk sayısı seviyedir. Yalnız görseldir, seviyenin adı hep yanında yazar. */
+function SeviyeOlcusu({ seviye }: { seviye: Seviye }) {
+  return (
+    <span className="pz-seviye" data-seviye={seviye} aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </span>
+  );
+}
+
+/** Ücretsiz paket: karşılaştırmaya girmeyen ince başlangıç şeridi. */
+function Baslangic() {
+  const p = oneriPaketi('ucretsiz');
+  return (
+    <div className="pz-baslangic" id="oneri-ucretsiz">
+      <div className="pz-baslangic-ust">
+        <h3 className="pz-paket-ad">{p.ad}</h3>
+        <p className="pz-paket-fiyat">
+          <span className="pz-paket-tutar">{p.fiyat}</span>
+        </p>
+      </div>
+      <div className="pz-baslangic-govde">
+        <p className="pz-baslangic-baslik">{BASLANGIC.baslik}</p>
+        <p className="pz-baslangic-metin">{BASLANGIC.metin}</p>
+        <ul className="pz-baslangic-maddeler" aria-label={`${p.ad} pakette olanlar`}>
+          {p.maddeler.map((m) => (
+            <li key={m}>
+              <IconCheck size={18} stroke={2} aria-hidden="true" />
+              <span>{m}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="pz-paket-gecis">{p.gecis}</p>
+    </div>
+  );
+}
+
+/** Ücretli paket kartı. Fiyat, kimin için ve geçiş fiyat tablosundan (`ONERI_PAKETLERI`), değer `PAKET_KARTLARI` kaydından gelir. */
+function PaketKartiOgesi({ id }: { id: UcretliPaketId }) {
+  const p = oneriPaketi(id);
+  const k = PAKET_KARTLARI[id];
+  const one = id === ONE_CIKAN;
+  const maddeler = k.oneCikanlar.flatMap((sid) => {
+    const s = SATIRLAR.get(sid);
+    return s ? [s] : [];
+  });
+  return (
+    <li className="pz-paket" id={`oneri-${id}`} data-seviye={k.seviye} data-one={one ? '' : undefined} data-edge={one ? 'top' : undefined}>
+      <div className="pz-paket-ust">
+        <p className="pz-paket-seviye">
+          Seviye {k.seviye}: {k.seviyeAdi}
+        </p>
+        {one ? (
+          <span className="chip pz-cip pz-one-cip">
+            <IconStarFilled size={16} aria-hidden="true" />
+            Önerimiz
+          </span>
+        ) : null}
+      </div>
+      <h3 className="pz-paket-ad">{p.ad}</h3>
+      <p className="pz-paket-baslik">{k.baslik}</p>
+      <p className="pz-paket-kimin">{p.kimin}</p>
+      <p className="pz-paket-fiyat">
+        <span className="pz-paket-tutar">{p.fiyat}</span>
+        {p.birim ? <span className="pz-paket-birim">{p.birim}</span> : null}
+      </p>
+      <p className="pz-paket-yillik">{p.yillik}</p>
+      <p className="pz-paket-is">
+        <span className="pz-paket-is-etiket">Bu paketin işi:</span> {k.is}
+      </p>
+      <ul className="pz-paket-maddeler" aria-label={`${p.ad} paketinde öne çıkanlar`}>
+        {maddeler.map((s) => {
+          const h = hucreHazirligi(s, id);
+          return (
+            <li key={s.id}>
+              <IconCheck size={18} stroke={2} aria-hidden="true" />
+              <span className="pz-paket-madde">
+                <span>{s.hucre[id].metin}</span>
+                {h === 'hazir' ? null : (
+                  <>
+                    {' '}
+                    <HazirlikCipi h={h} />
+                  </>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="pz-paket-ekip">
+        <p className="pz-paket-alt-baslik">Ekibimiz sizin için</p>
+        <ul aria-label={`${p.ad} paketinde ekibimizin işleri`}>
+          {k.ekip.map((e) => (
+            <li key={e}>
+              <IconUserCheck size={18} stroke={1.75} aria-hidden="true" />
+              <span>{e}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {k.nedenler ? (
+        <div className="pz-paket-nedenler">
+          <p className="pz-paket-alt-baslik">Neden {p.ad}?</p>
+          <ul aria-label={`${p.ad} paketini seçmenin nedenleri`}>
+            {k.nedenler.map((n) => (
+              <li key={n}>
+                <IconCheck size={18} stroke={2} aria-hidden="true" />
+                <span>{n}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <p className="pz-paket-gecis">{p.gecis}</p>
+    </li>
+  );
+}
+
+/** Değer tablosunun paket hücresi: seviye ölçüsü, seviye adı ve metin. Öne çıkan hücrenin bütün içeriği ipucu düğmesidir. */
+function DegerHucresiGorunumu({ s, p }: { s: DegerSatiri; p: UcretliPaketId }) {
+  const h = s.hucre[p];
+  const hazirlik = hucreHazirligi(s, p);
+  const icerik = (
+    <>
+      <span className="pz-seviye-satir">
+        <SeviyeOlcusu seviye={h.seviye} />
+        <span className="pz-seviye-ad">{SEVIYE_ADI[h.seviye]}</span>
+        {h.vurgu ? <IconInfoCircle className="pz-ipucu-simge" size={18} stroke={1.75} aria-hidden="true" /> : null}
+      </span>
+      <span className="pz-deger-metin">{h.metin}</span>
+      {hazirlik === s.hazirlik ? null : <HazirlikCipi h={hazirlik} />}
+    </>
+  );
+  return (
+    <span className="pz-deger-hucre" data-seviye={h.seviye}>
+      {h.vurgu ? (
+        <Ipucu
+          tur="vurgu"
+          ad={`${paketAdi(p)}, ${s.ad}: bu pakette neden önemli`}
+          tanimla
+          panel={
+            <>
+              <p className="pz-ipucu-baslik">{paketAdi(p)} paketinde neden önemli</p>
+              <p className="pz-ipucu-metin">{h.vurgu}</p>
+            </>
+          }
+        >
+          {icerik}
+        </Ipucu>
+      ) : (
+        icerik
+      )}
+    </span>
+  );
+}
+
+/** Değer tablosunun ad ve paket sütunları. Özet sütunu (Durum) tablonun yanında, son sütundur. */
+const DEGER_SUTUNLARI: Column<DegerSatiri>[] = [
+  {
+    key: 'ad',
+    header: 'Değer',
+    rowHeader: true,
+    sticky: true,
+    editor: true,
+    minWidth: '12rem',
+    text: (s) => s.ad,
+    render: (s) => (
+      <Ipucu
+        tur="neden"
+        ad={`${s.ad}: neden önemli`}
+        panel={
+          <>
+            <p className="pz-ipucu-baslik">Neden önemli</p>
+            <p className="pz-ipucu-metin">{s.neden}</p>
+            <p className="pz-ipucu-dayanak">
+              Dayanak: {s.dayanak.yazar}, {s.dayanak.eser}. {s.dayanak.ilke}
+            </p>
+            <p className="pz-ipucu-tur">Değerin türü: {DEGER_TURU_ADI[s.tur]}</p>
+          </>
+        }
+      >
+        <span className="pz-satir-ad">{s.ad}</span>
+        <IconInfoCircle className="pz-ipucu-simge" size={18} stroke={1.75} aria-hidden="true" />
+      </Ipucu>
+    ),
+  },
+  ...UCRETLI_PAKETLER.map(
+    (p): Column<DegerSatiri> => ({
+      key: p,
+      header: (
+        <span className="pz-sutun-baslik">
+          <span className="pz-sutun-ad">{paketAdi(p)}</span>
+          <span className="pz-sutun-seviye">
+            Seviye {PAKET_KARTLARI[p].seviye}: {PAKET_KARTLARI[p].seviyeAdi}
+          </span>
+        </span>
+      ),
+      label: paketAdi(p),
+      editor: true,
+      minWidth: '11rem',
+      render: (s) => <DegerHucresiGorunumu s={s} p={p} />,
+    }),
+  ),
+];
+
+function DegerTablosu() {
+  return (
+    <>
+      <Notlar notlar={[DEGER_TABLOSU_NOTU]} />
+      <div className="pz-lejantlar">
+        <div className="pz-lejant-blok">
+          <p className="pz-lejant-baslik">Hazırlık</p>
+          <ul className="pz-lejant pz-hazirlik-lejanti" aria-label="Hazırlık etiketleri">
+            {HAZIRLIKLAR.map((h) => (
+              <li key={h}>
+                <HazirlikCipi h={h} />
+                <span>{DEGER_HAZIRLIK_TANIMI[h]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="pz-lejant-blok">
+          <p className="pz-lejant-baslik">Seviye</p>
+          <ul className="pz-lejant pz-seviye-lejanti" aria-label="Seviye ölçüsü">
+            {SEVIYELER.map((v) => (
+              <li key={v}>
+                <SeviyeOlcusu seviye={v} />
+                <span className="pz-seviye-ad">{SEVIYE_ADI[v]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="pz-deger-gruplar">
+        {DEGER_GRUPLARI.map((g) => (
+          <div key={g.id} className="pz-deger-grup" id={`deger-grup-${g.id}`}>
+            {/* Başlık satırı: grup adı (tablonun başlığı, görünür kopya), söz ve Kotler düzeyi ipucu. Tablonun kendi başlığı
+                ekran okuyucu içindir ve görünmez (pazar.css). */}
+            <div className="pz-deger-grup-ust">
+              <p className="pz-deger-grup-ad" aria-hidden="true">
+                {g.ad}
+              </p>
+              <p className="pz-deger-soz">{g.soz}</p>
+              <Ipucu
+                tur="grup"
+                ad={`Ürün düzeyi: ${g.duzey}`}
+                panel={
+                  <>
+                    <p className="pz-ipucu-baslik">Ürün düzeyi: {g.duzey}</p>
+                    <p className="pz-ipucu-metin">{g.duzeyNeden}</p>
+                  </>
+                }
+              >
+                <span>Ürün düzeyi: {g.duzey}</span>
+                <IconInfoCircle className="pz-ipucu-simge" size={18} stroke={1.75} aria-hidden="true" />
+              </Ipucu>
+            </div>
+            <DataTable
+              id={`deger-${g.id}`}
+              title={g.ad}
+              columns={[
+                ...DEGER_SUTUNLARI,
+                // Kapalı kaydın özeti satırın hazırlığıdır. Paket hücreleri ipucu düğmesi taşıdığı için yalnız paneldedir.
+                { key: 'durum', header: 'Durum', summary: true, minWidth: '8rem', render: (s) => <HazirlikCipi h={s.hazirlik} />, text: (s) => DEGER_HAZIRLIK_ADI[s.hazirlik] },
+              ] satisfies Column<DegerSatiri>[]}
+              rows={g.satirlar}
+              rowKey={(s) => s.id}
+            />
+          </div>
+        ))}
+      </div>
+      <h3 className="pz-ilkeler-baslik">Tablonun dayandığı sunum ilkeleri</h3>
+      <ul className="pz-ilkeler">
+        {SUNUM_ILKELERI.map((i) => (
+          <li key={i.id} className="pz-ilke" id={`ilke-${i.id}`}>
+            <p className="pz-ilke-ad">{i.ad}</p>
+            <p className="pz-ilke-yazar">{i.yazar}</p>
+            <p className="pz-ilke-metin">{i.uygulama}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 function Icerik() {
   return (
@@ -235,45 +561,29 @@ function Icerik() {
           id="paketler"
           index={3}
           title={BOLUMLER[2].baslik}
-          desc={`Öneri ${ONERI_PAKETLERI.length} paket kurar. ${ONERI_PAKETLERI[1].ad} ve ${ONERI_PAKETLERI[2].ad} paketlerinin fiyatı sitenin fiyat tablosuyla aynıdır. Yeni olan, kalıcı Ücretsiz pakettir. Bu paket 13 Kasım 2026 Cuma günü kararlaştırıldı.`}
+          desc={`Öneri üç ücretli paket kurar. ${paketAdi('standart')} ve ${paketAdi('pro')} paketlerinin fiyatı sitenin fiyat tablosuyla aynıdır. Ücretsiz paket karşılaştırmaya girmez, giriş kapısıdır. Bu paket 13 Kasım 2026 Cuma günü kararlaştırıldı.`}
           dizin
         >
-          <ul className="pz-paketler" data-sayi={ONERI_PAKETLERI.length}>
-            {ONERI_PAKETLERI.map((p) => (
-              <li key={p.id} className="pz-paket" id={`oneri-${p.id}`} data-one={p.one ? '' : undefined} data-edge={p.one ? 'top' : undefined}>
-                <div className="pz-paket-ust">
-                  <h3 className="pz-paket-ad">{p.ad}</h3>
-                  {p.bugunku ? null : <span className="chip pz-cip">Yeni paket</span>}
-                  {p.one ? (
-                    <span className="chip pz-cip" data-ton="ucretli">
-                      <IconSparkles size={16} stroke={1.75} aria-hidden="true" />
-                      Bugün öne çıkan paket
-                    </span>
-                  ) : null}
-                </div>
-                <p className="pz-paket-kimin">{p.kimin}</p>
-                <p className="pz-paket-fiyat">
-                  <span className="pz-paket-tutar">{p.fiyat}</span>
-                  {p.birim ? <span className="pz-paket-birim">{p.birim}</span> : null}
-                </p>
-                <p className="pz-paket-yillik">{p.yillik}</p>
-                <p className="pz-paket-vaat">{p.vaat}</p>
-                <ul aria-label={`${p.ad} paketinde öne çıkanlar`}>
-                  {p.maddeler.map((m) => (
-                    <li key={m}>
-                      <IconCheck size={18} stroke={2} aria-hidden="true" />
-                      <span>{m}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="pz-paket-gecis">{p.gecis}</p>
-              </li>
+          <Baslangic />
+          <ul className="pz-paketler" data-sayi={UCRETLI_PAKETLER.length}>
+            {UCRETLI_PAKETLER.map((id) => (
+              <PaketKartiOgesi key={id} id={id} />
             ))}
           </ul>
           <p className="pz-not">{FIYAT_TABLOSU_NOTU}</p>
         </Section>
 
-        <Section id="kapsam" index={4} title={BOLUMLER[3].baslik} desc={KAPSAM_NOTU} dizin>
+        <Section
+          id="deger"
+          index={4}
+          title={BOLUMLER[3].baslik}
+          desc={`Bu tablo üç ücretli paketin satıcıya verdiği değeri ${DEGER_GRUPLARI.length} başlıkta karşılaştırır. Değer yalnız yazılımdan gelmez. Ekibimizin hizmeti, iş akışı, güvence ve topluluk da pakete girer. Satır adının ya da ipuçlu hücrenin üzerine gelince veya basınca nedeni açılır.`}
+          dizin
+        >
+          <DegerTablosu />
+        </Section>
+
+        <Section id="kapsam" index={5} title={BOLUMLER[4].baslik} desc={KAPSAM_NOTU} dizin>
           <Notlar notlar={[KOTA_NOTU]} />
           <ul className="pz-lejant" aria-label="Hücre etiketleri">
             {(['degisti', 'yeni', 'planlanan', 'vizyon'] as const).map((d) => (
@@ -311,7 +621,7 @@ function Icerik() {
           </div>
         </Section>
 
-        <Section id="deneme" index={5} title={BOLUMLER[4].baslik} desc={DENEME_ONERI.giris} dizin>
+        <Section id="deneme" index={6} title={BOLUMLER[5].baslik} desc={DENEME_ONERI.giris} dizin>
           <div className="pz-yollar">
             <div className="pz-yol">
               <h3 className="pz-yol-ad">Bugün</h3>
@@ -369,7 +679,7 @@ function Icerik() {
           </ul>
         </Section>
 
-        <Section id="ek-moduller" index={6} title={BOLUMLER[5].baslik} desc={MODUL_KURALI} dizin>
+        <Section id="ek-moduller" index={7} title={BOLUMLER[6].baslik} desc={MODUL_KURALI} dizin>
           <ul className="pz-moduller">
             {EK_MODULLER.map((m) => (
               <li key={m.id} className="pz-modul" id={`modul-${m.id}`}>
@@ -413,7 +723,7 @@ function Icerik() {
           </ul>
         </Section>
 
-        <Section id="kararlar" index={7} title={BOLUMLER[6].baslik} desc="Öneri uygulanmadan önce bu soruların cevabı gerekir. Her sorunun yanında bu sayfanın önerisi yazar." dizin>
+        <Section id="kararlar" index={8} title={BOLUMLER[7].baslik} desc="Öneri uygulanmadan önce bu soruların cevabı gerekir. Her sorunun yanında bu sayfanın önerisi yazar." dizin>
           <ol className="pz-kurallar" aria-label="Karar bekleyen sorular">
             {KARARLAR.map((k) => (
               <li key={k.id} className="pz-kural" id={`karar-${k.id}`}>
@@ -448,8 +758,8 @@ function Icerik() {
 
         <Section
           id="kaynaklar"
-          index={8}
-          title={BOLUMLER[7].baslik}
+          index={9}
+          title={BOLUMLER[8].baslik}
           desc="Bu sayfadaki fiyatlar 12 Kasım 2026 Perşembe günü aşağıdaki sayfalardan okundu. Fiyatlar okunduğu güne aittir ve değişebilir."
           dizin
         >
