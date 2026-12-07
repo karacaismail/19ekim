@@ -1,0 +1,65 @@
+# Fiyat tablosu yeniden tasarımı: ortak DOM sözleşmesi (7 Aralık 2026)
+
+Bu belge paralel çalışan görünüm, test ve belge işlerinin ortak sözleşmesidir. Veri `src/data/paketDegeri.ts` içindedir.
+Görünüm `src/views/FiyatlandirmaPage.tsx`, stil `src/styles/pazar.css`, test `tests/fiyatlandirma.spec.ts` ve
+`tests/paket-degeri.spec.ts` dosyalarıdır.
+
+## Bölüm sırası (`BOLUMLER`)
+
+1. `bugun` Bugünkü fiyat planları
+2. `elestiri` Bugünkü planların sorunları
+3. `paketler` Önerilen paketler
+4. `deger` Paket değer tablosu
+5. `kapsam` Paket kapsamı (bugünkü sınırlar, değişmez)
+6. `deneme` Deneme ve ödeme duvarı
+7. `ek-moduller` Paket dışı ek modüller
+8. `kararlar` Karar bekleyen sorular
+9. `kaynaklar` Kaynaklar
+
+## `#paketler`
+
+- Ücretsiz paket karşılaştırmaya girmez. `div.pz-baslangic#oneri-ucretsiz` şerididir. Şeritte `.pz-paket-ad` (“Ücretsiz”),
+  `.pz-paket-tutar` (“0 €”), `BASLANGIC.metin`, Ücretsiz paketin maddeleri ve geçiş cümlesi vardır.
+- Üç ücretli paket: `ul.pz-paketler[data-sayi="3"]` > `li.pz-paket#oneri-{standart|pro|kurumsal}[data-seviye="1|2|3"]`.
+  - Platinium (`pro`) ortadadır: `data-one` ve `data-edge="top"` taşır. Kartta `span.chip.pz-cip.pz-one-cip` “Önerimiz” yazar.
+  - Kart sırası: `.pz-paket-seviye` (“Seviye 2: Büyüme”), `h3.pz-paket-ad`, `.pz-paket-baslik` (kartın `baslik`),
+    `.pz-paket-kimin`, `.pz-paket-fiyat` > `.pz-paket-tutar` + `.pz-paket-birim`, `.pz-paket-yillik`, `.pz-paket-is`
+    (“Bu paketin işi: …”), `ul.pz-paket-maddeler` (her `oneCikanlar` satırı için hücre metni; hücre hazırlığı “hazir”
+    değilse yanında `span.chip.pz-cip[data-hazirlik]` ve `DEGER_HAZIRLIK_ADI`), `.pz-paket-ekip` (başlık “Ekibimiz sizin
+    için” ve `ekip` maddeleri), yalnız Platinium’da `.pz-paket-nedenler` (başlık “Neden Platinium?”), `.pz-paket-gecis`.
+  - Fiyat, birim, yıllık, kimin ve geçiş `ONERI_PAKETLERI` kaydından gelir. Test `#oneri-pro .pz-paket-tutar` = “599 €”,
+    `#oneri-standart .pz-paket-tutar` = “399 €”, `#oneri-kurumsal .pz-paket-tutar` = “Teklif” bekler.
+- `#paketler` içinde fiyat tablosunda olmayan euro tutarı yazılmaz. `FIYAT_TABLOSU_NOTU` bölümün sonunda kalır.
+
+## `#deger`
+
+- Bölüm açıklaması tablonun ne olduğunu söyler. Hemen altında `.pz-notlar` içinde `DEGER_TABLOSU_NOTU` vardır.
+- Lejant: `ul.pz-lejant.pz-hazirlik-lejanti` altı hazırlık hapı (`span.chip.pz-cip[data-hazirlik]`) ve tanımı.
+  Seviye lejantı `ul.pz-lejant.pz-seviye-lejanti` 0–3 seviyeyi ölçüyle gösterir.
+- Her grup için `div.pz-deger-grup#deger-grup-{id}`: başlık satırı (`.pz-deger-grup-ust`: grup adı tablo başlığıdır,
+  yanında `.pz-deger-soz` grubun sözü ve Kotler düzeyi ipucu düğmesi) ve bir `DataTable` (`id="deger-{grup.id}"`,
+  `title=grup.ad`).
+- Sütunlar:
+  - `ad`: `rowHeader`, `editor: true`, `text: s.ad`, render = `Ipucu` düğmesi `button.pz-ipucu-dugme[data-tur="neden"]`.
+    Düğmenin görünen yazısı satır adı ve bilgi simgesidir. Erişilebilir adı “{satır adı}: neden önemli” olur.
+  - `standart`, `pro`, `kurumsal`: `editor: true`, başlık `span.pz-sutun-baslik` (paket adı ve “Seviye N: ad”),
+    `label` = paket adı. Hücre `span.pz-deger-hucre[data-seviye]` içinde `span.pz-seviye[data-seviye]` (üç çubuklu ölçü,
+    `aria-hidden`), `span.pz-seviye-ad` (SEVIYE_ADI), `span.pz-deger-metin`. Hücre hazırlığı satırdan farklıysa
+    `span.chip.pz-cip[data-hazirlik]`. Hücrede `vurgu` varsa bütün hücre içeriği `button.pz-ipucu-dugme[data-tur="vurgu"]`
+    içindedir (erişilebilir adı “{paket adı}, {satır adı}: bu pakette neden önemli”).
+  - `durum`: `summary: true`, editor değil, başlık “Durum”, render = `span.chip.pz-cip[data-hazirlik]` + `DEGER_HAZIRLIK_ADI`.
+- Öne çıkan sütun Platinium’dur. Tablo görünümünde Platinium başlığı ve hücreleri `--surface-changed` olmayan ama ayırt
+  edici bir zeminle (vurgu yüzeyi) çizilir. Seçici `.pz-deger-grup table :is(th, td):nth-child(3)`.
+- İpucu paneli Mantine `Popover` ile açılır (`classNames.dropdown: 'pz-ipucu-panel'`). Fareyle üzerine gelince açılır,
+  çıkınca kapanır. Tıklama ve Enter/Space paneli sabitler ya da kapatır. Escape kapatır, odak düğmeye döner.
+  Panel içeriği: `p.pz-ipucu-baslik` (“Neden önemli” ya da “{paket} paketinde neden önemli”), `p.pz-ipucu-metin`,
+  satır ipucunda `p.pz-ipucu-dayanak` (“Dayanak: {yazar}, {eser}. {ilke}”), grup ipucunda Kotler düzeyi.
+  Düğmede `aria-expanded` ve açıkken `aria-controls` vardır.
+- Tablonun altında `ul.pz-ilkeler` > `li.pz-ilke#ilke-{id}` (her `SUNUM_ILKELERI` kaydı: ad, yazar, uygulama).
+
+## Ortak kurallar
+
+- En küçük metin 14 CSS px, en ince yazı 300. Sayfa 320–1280 px arasında yatay taşmaz. Düğme en az 44 CSS px.
+- Kavisli vurgu kenarı yok, çevreleyen odak halkası yok, yüzey köşeleri 0. Hap yalnız `.chip`.
+- Renk ve hareket yalnız tokendan gelir. JS içinde sabit süre ya da easing yok. Satır içi stil yok.
+- Metinde noktalı virgül ve uzun çizgi yok. Tarih “7 Aralık 2026 Pazartesi” biçimindedir.
