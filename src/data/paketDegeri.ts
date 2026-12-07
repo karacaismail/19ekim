@@ -220,6 +220,26 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
+        id: 'kampanya',
+        ad: 'Kampanya ve Al X Öde Y',
+        tur: 'is-akisi',
+        hazirlik: 'planlanan',
+        neden:
+          'Alıcı kampanya döneminde daha çok ve daha hızlı alır. Al X Öde Y teklifi sepeti büyütür ve stoğu eritir. Pazaryeri kampanyasına katılan satıcı tek başına ulaşamayacağı trafiği alır.',
+        dayanak: {
+          yazar: 'Dan Ariely',
+          eser: 'Predictably Irrational',
+          ilke: 'Bedavanın gücü: “bir tane bedava” teklifi aynı tutardaki indirimden çok daha çekici gelir.',
+        },
+        sozler: [25],
+        pano: 'Kampanya: satıcı kampanyası ve pazaryeri kampanyasına katılım, Al X Öde Y (BOGO) motoru',
+        hucre: {
+          standart: h(1, 'Pazaryeri kampanyalarına katılım'),
+          pro: h(2, 'Kendi Al X Öde Y kampanyanızı kurma'),
+          kurumsal: h(3, 'Kampanya takvimi ve markaya özel kampanya'),
+        },
+      },
+      {
         id: 'ziyaretci',
         ad: 'Profilinizi ziyaret eden şirketler',
         tur: 'yazilim',
@@ -265,7 +285,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
             vurgu: `Tek dükkânlı toptancının vitrinindeki ürün sayısı çoğunlukla bu sınırın altındadır. ${BASIC} paket dükkânın tamamını dijitale taşır.`,
           }),
           pro: h(3, `${c('quota.max_products', 'pro')} kayıtlı ürün`),
-          kurumsal: h(3, `${c('quota.max_products', 'kurumsal')} kayıtlı ürün`),
+          kurumsal: h(3, `${c('quota.max_products', 'kurumsal')} kayıtlı ürün`, {
+            vurgu: 'Katalog büyüdükçe sınır sorunu yaşamazsınız. Birden çok marka ve binlerce ürün tek mağazada durur.',
+          }),
         },
       },
       {
@@ -353,21 +375,81 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'yz-katalog',
-        ad: 'Yapay zekâ destekli katalog hazırlığı',
+        ad: 'Akıllı katalog hazırlığı',
         tur: 'yazilim',
-        hazirlik: 'yakinda',
+        hazirlik: 'hazir',
         neden:
-          'Satıcının elindeki ürün listesi çoğunlukla dağınıktır. Yapay zekâ alanları eşleştirir, eksik bilgiyi bulur ve ürün metnini önerir. Satıcı saatlerce form doldurmadan düzgün bir katalogla açılır.',
+          'Satıcının elindeki ürün listesi çoğunlukla dağınıktır. Sistem dosyadaki sütunları alanlarla eşleştirir ve emin olmadığını sorar. Satıcı saatlerce form doldurmadan düzgün bir katalogla açılır.',
         dayanak: {
           yazar: 'Theodore Levitt',
           eser: 'Marketing Myopia',
           ilke: 'Müşteri matkap değil, delik ister. Satıcı katalog yazılımı değil, satışa hazır bir vitrin ister.',
         },
-        pano: 'CRM yapay zekâ ile kayıt, alan eşleştirme, ürün denetimi ve yapay zekâ',
+        canli: ['feature.pim.bulk_import'],
+        pano: 'Yapay zekâ ile ürün yükleme, sohbetle yükleme, güven skoru ve ürün denetimi',
         hucre: {
-          standart: h(1, 'Ürün metni önerisi'),
-          pro: h(2, 'Alan eşleştirme, eksik bilgi uyarısı ve ürün metni önerisi'),
-          kurumsal: h(3, 'Kurumsal kataloğun yapay zekâ ile toplu eşleştirilmesi'),
+          standart: h(2, 'Dosyadaki sütunların alanlarla eşleşmesi ve güven puanı'),
+          pro: h(2, 'Yapay zekâ ile dosya ve PDF’ten ürün çıkarma, eksik alan sorusu', { hazirlik: 'planlanan' }),
+          kurumsal: h(3, 'Sohbet ederek ürün yükleme ve yapay zekâ ile ürün denetimi', { hazirlik: 'planlanan' }),
+        },
+      },
+      {
+        id: 'marka',
+        ad: 'Marka sayfası ve marka vitrini',
+        tur: 'yazilim',
+        hazirlik: 'ayar',
+        neden:
+          'Alıcı tanıdığı markaya daha kolay güvenir ve daha çok öder. Marka sayfası hikâyeyi, ürünleri ve resmi marka işaretini bir arada gösterir. Satıcı fiyatla değil markayla rekabet eder.',
+        dayanak: {
+          yazar: 'Kevin Lane Keller',
+          eser: 'Strategic Brand Management',
+          ilke: 'Marka değeri, alıcının markayı tanıması ve ona anlam yüklemesiyle oluşur. Görünür marka, fiyat baskısını azaltır.',
+        },
+        pano: 'Marka modülü: marka dizini, detay sayfası, marka vitrini, resmi marka başvurusu, marka rozeti',
+        hucre: {
+          standart: h(1, 'Marka sayfası'),
+          pro: h(2, 'Marka sayfası, marka vitrini ek hak olarak alınır'),
+          kurumsal: h(3, 'Marka sayfası, marka vitrini ve resmi marka işareti teklife dahil edilebilir'),
+        },
+      },
+      {
+        id: 'puan',
+        ad: 'Puan ve yorum',
+        tur: 'guvence',
+        hazirlik: 'hazir',
+        neden:
+          'Alıcı başka alıcıların deneyimine satıcının sözünden daha çok güvenir. Fotoğraflı yorum ve mağaza puanı yeni alıcının ilk siparişini kolaylaştırır. İyi hizmet puana, puan yeni satışa dönüşür.',
+        dayanak: {
+          yazar: 'Jonah Berger',
+          eser: 'Contagious',
+          ilke: 'İnsanlar başkalarının anlattığı deneyimi paylaşır ve ona göre karar verir. Yorum dijital ağızdan ağızadır.',
+        },
+        pano: 'Puanlama: mağaza ortalaması, ürün yorumu, mağaza yorumu, yorum medyası',
+        hucre: {
+          standart: h(2, 'Ürün yorumu, fotoğraflı yorum ve mağaza puanı', {
+            vurgu: `Güven kazanmanın en kısa yolu ${BASIC} pakette de açıktır. Memnun alıcının yorumu yeni alıcıyı ikna eder.`,
+          }),
+          pro: h(2, 'Ürün yorumu, fotoğraflı yorum ve mağaza puanı'),
+          kurumsal: h(2, 'Ürün yorumu, fotoğraflı yorum ve mağaza puanı'),
+        },
+      },
+      {
+        id: 'siralama',
+        ad: 'Aynı ürünü satanlar arasında sıralama',
+        tur: 'yazilim',
+        hazirlik: 'hazir',
+        neden:
+          'Aynı ürünü birkaç satıcı sattığında alıcı önce birini görür. Sıralama fiyat, teslim süresi ve satıcı başarısıyla yapılırsa iyi hizmet veren öne geçer. Satıcı reklama değil hizmete yatırım yapar.',
+        dayanak: {
+          yazar: 'Alvin Roth',
+          eser: 'Who Gets What and Why',
+          ilke: 'İyi pazar tasarımı açık ve adil kurallarla eşleştirir. Adil kurala güvenen katılımcı pazarda kalır.',
+        },
+        pano: 'Kazanan teklif: fiyat, stok, teslim süresi, satıcı puanı, resmi marka sahibi önceliği',
+        hucre: {
+          standart: h(2, 'Fiyat, teslim süresi ve satıcı başarısına göre adil sıralama'),
+          pro: h(2, 'Fiyat, teslim süresi ve satıcı başarısına göre adil sıralama'),
+          kurumsal: h(3, 'Adil sıralama ve onaylı marka için marka sahibi önceliği', { hazirlik: 'planlanan' }),
         },
       },
       {
@@ -481,22 +563,24 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'fiyat-kurali',
-        ad: 'Fiyat listesi ve teklif hazırlama',
+        ad: 'Kademeli ve koşullu fiyat',
         tur: 'is-akisi',
-        hazirlik: 'yakinda',
+        hazirlik: 'hazir',
         neden:
-          'Toptancı her müşteriye aynı fiyatı vermez. Müşteri grubuna, adede ve kura göre değişen fiyat elle yönetilince hata çıkar. Fiyat kuralı doğru fiyatı her alıcıya kendiliğinden gösterir.',
+          'Toptancı her müşteriye aynı fiyatı vermez. Adede, müşteri grubuna ve vadeye göre değişen fiyat elle yönetilince hata çıkar. Fiyat kuralı doğru fiyatı her alıcıya kendiliğinden gösterir.',
         dayanak: {
           yazar: 'Hermann Simon',
           eser: 'Confessions of the Pricing Man',
           ilke: 'Tek fiyat, her alıcının ödemeye razı olduğu değeri kaçırır. Fiyat farklılaştırma kârı en hızlı artıran kaldıraçtır.',
         },
         sozler: [18, 22, 26],
-        pano: 'Fiyat kural motoru: toplu fiyatlandırma, koşullu fiyatlandırma',
+        pano: 'Koşullu fiyat motoru: müşteri grubu, miktar kademesi, vade farkı, fiyat açıklama kartı, simülatör, toplu fiyat',
         hucre: {
-          standart: h(1, 'Kur değişince toplu fiyat güncelleme'),
-          pro: h(2, 'Müşteri grubuna özel fiyat, adede göre fiyat ve teklif PDF’i'),
-          kurumsal: h(3, 'Koşullu fiyat kuralları ve alıcıya özel fiyat listesi'),
+          standart: h(2, 'Adede göre kademeli fiyat', {
+            vurgu: `Çok alan alıcı birim fiyatın düştüğünü sepette görür. ${BASIC} pakette de büyük sipariş kendiliğinden teşvik edilir.`,
+          }),
+          pro: h(2, 'Kademeli fiyat ve müşteri grubuna özel fiyat', { hazirlik: 'planlanan' }),
+          kurumsal: h(3, 'Vade farkı, koşullu fiyat kuralı ve fiyat açıklama kartı', { hazirlik: 'planlanan' }),
         },
       },
       {
@@ -739,6 +823,25 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
+        id: 'iade',
+        ad: 'İptal ve iade yönetimi',
+        tur: 'is-akisi',
+        hazirlik: 'hazir',
+        neden:
+          'Toptan siparişte iade ve iptal kaçınılmazdır. Nedeni kayıtlı, kargosu düzenli bir iade alıcıyı küstürmez. Kolay iade gören alıcı ilk siparişi daha rahat verir.',
+        dayanak: {
+          yazar: 'Tony Hsieh',
+          eser: 'Delivering Happiness',
+          ilke: 'Zahmetsiz iade, satın alma kararındaki riski alır. Riski alınan müşteri daha çok ve daha sık alır.',
+        },
+        pano: 'İade: talep türleri, kargo ücreti kuralları, iade faturası ve irsaliye, şikayetten destek talebine',
+        hucre: {
+          standart: h(2, 'İptal, iade nedeni ve iade gönderisi'),
+          pro: h(2, 'İptal, iade nedeni ve iade gönderisi'),
+          kurumsal: h(2, 'İptal, iade nedeni ve iade gönderisi'),
+        },
+      },
+      {
         id: 'denetim',
         ad: 'Yerinde denetim rozeti',
         tur: 'guvence',
@@ -755,6 +858,26 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(1, 'Ek modülle alınır'),
           pro: h(1, 'Ek modülle alınır'),
           kurumsal: h(2, 'Teklife dahil edilebilir'),
+        },
+      },
+      {
+        id: 'sonuc-guvencesi',
+        ad: 'Sonuç güvencesi',
+        tur: 'guvence',
+        hazirlik: 'planlanan',
+        neden:
+          'Satıcının en büyük çekincesi para verip sonuç alamamaktır. Ölçülebilir sonuç sözü bu riski platforma taşır. Riski alınan satıcı kararı daha kolay verir.',
+        dayanak: {
+          yazar: 'Jay Abraham',
+          eser: 'Getting Everything You Can Out of All You’ve Got',
+          ilke: 'Riski tersine çevirmek: riski satıcı değil hizmeti veren üstlenirse karar kolaylaşır.',
+        },
+        sozler: [9],
+        pano: '%100 satış garantisi',
+        hucre: {
+          standart: h(0, 'Yok'),
+          pro: h(2, 'Belirlenen sürede ölçülebilir sonuç yoksa ücret iadesi'),
+          kurumsal: h(3, 'Sözleşmeye bağlı satış hedefi güvencesi'),
         },
       },
     ],
@@ -781,7 +904,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         canli: ['quota.max_sub_users', 'quota.max_co_owners', 'feature.role.custom_creation'],
         hucre: {
           standart: h(1, `${c('quota.max_sub_users', 'standart')} alt kullanıcı`),
-          pro: h(2, `${c('quota.max_sub_users', 'pro')} alt kullanıcı ve ${c('quota.max_co_owners', 'pro')} ortak sahip`),
+          pro: h(2, `${c('quota.max_sub_users', 'pro')} alt kullanıcı ve ${c('quota.max_co_owners', 'pro')} ortak sahip`, {
+            vurgu: 'Sipariş, ürün ve müşteri işini çalışanlarınız kendi hesabıyla yürütür. Siz satışa ve büyümeye zaman ayırırsınız.',
+          }),
           kurumsal: h(3, `${c('quota.max_sub_users', 'kurumsal')} alt kullanıcı, rol profilleri ve günlük onay sınırı`, {
             vurgu: 'Satış, depo ve muhasebe çalışanınız kendi rolüyle çalışır. Büyük tutarlı işlem onay sınırına takılır ve yöneticiye gider.',
           }),
@@ -823,7 +948,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         canli: ['feature.api.access', 'quota.api_rate_limit', 'feature.api.webhook'],
         hucre: {
           standart: h(0, 'Yok'),
-          pro: h(2, `${c('feature.api.access', 'pro')} bağlantı, dakikada ${c('quota.api_rate_limit', 'pro')} istek ve olay bildirimi`),
+          pro: h(2, `${c('feature.api.access', 'pro')} bağlantı, dakikada ${c('quota.api_rate_limit', 'pro')} istek ve olay bildirimi`, {
+            vurgu: `Stok ve fiyatınız kendi yazılımınızla eşitlenir. Bu bağlantı ${BASIC} pakette yoktur.`,
+          }),
           kurumsal: h(3, `${c('feature.api.access', 'kurumsal')} bağlantı, dakikada ${c('quota.api_rate_limit', 'kurumsal')} istek ve olay bildirimi`, {
             vurgu: 'Kendi yazılımınız stok, fiyat ve siparişi platformla kendiliğinden eşitler. Bağlantı yoğun saatte de yavaşlamaz.',
           }),
@@ -848,6 +975,44 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           }),
           pro: h(2, 'İlan istatistikleri, müşteri göstergeleri ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
           kurumsal: h(3, 'Gelişmiş raporlar ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
+        },
+      },
+      {
+        id: 'bildirim',
+        ad: 'Müşteriye otomatik bildirim',
+        tur: 'is-akisi',
+        hazirlik: 'hazir',
+        neden:
+          'Siparişi hakkında haber alamayan alıcı arar, sorar ve güvenini kaybeder. Kendiliğinden giden bildirim bu soruları ortadan kaldırır. Hatırlatma da yarım kalan alışverişi geri getirir.',
+        dayanak: {
+          yazar: 'Seth Godin',
+          eser: 'Permission Marketing',
+          ilke: 'İzin veren müşteriye giden beklenen, kişisel ve ilgili mesaj en etkili pazarlamadır.',
+        },
+        pano: 'Bildirim sistemi ve e-posta senaryoları: teklif, sipariş, kargo, sepeti terk, fiyat ve stok',
+        hucre: {
+          standart: h(2, 'Sipariş, kargo ve teklif e-postası, tarayıcı bildirimi'),
+          pro: h(2, 'Sepeti terk eden ve fiyatı düşen ürün hatırlatması', { hazirlik: 'planlanan' }),
+          kurumsal: h(3, 'Kendi şablonunuz ve toplu gönderim', { hazirlik: 'planlanan' }),
+        },
+      },
+      {
+        id: 'ortaklik',
+        ad: 'Kendi satış ortaklarınız',
+        tur: 'topluluk',
+        hazirlik: 'planlanan',
+        neden:
+          'Memnun müşteri ve iş ortağı en inandırıcı satış elemanıdır. Takip bağlantısıyla gelen siparişi ortağa yazmak bu gücü düzenli bir kanala çevirir. Satıcı yalnız sonuç için öder.',
+        dayanak: {
+          yazar: 'Philip Kotler',
+          eser: 'Marketing 4.0',
+          ilke: 'Müşteri yolculuğunun son adımı savunuculuktur. Markayı savunan müşteri yeni müşteri getirir.',
+        },
+        pano: 'Satış ortaklığı: başvuru, takip bağlantısı, atıf süresi, komisyon kuralı, hakediş onayı, ortak paneli',
+        hucre: {
+          standart: h(0, 'Yok'),
+          pro: h(2, 'Takip bağlantısı ve ortak komisyonu'),
+          kurumsal: h(3, 'Ortak paneli, hakediş onayı ve ödeme talebi'),
         },
       },
       {
@@ -924,7 +1089,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     seviyeAdi: 'Düzenli satış',
     baslik: 'Dükkânınız her gün ve her saat açık. Talep size gelir, siz yanıtlarsınız.',
     is: 'Tek dükkânlı satıcının vitrinini dijitale taşır ve düzenli talep akışı kurar.',
-    oneCikanlar: ['teklif-yaniti', 'komisyon', 'urun-sayisi', 'toplu-aktarim', 'bulunurluk', 'sozlesme', 'rapor', 'egitim'],
+    oneCikanlar: ['teklif-yaniti', 'komisyon', 'urun-sayisi', 'fiyat-kurali', 'toplu-aktarim', 'puan', 'bulunurluk', 'sozlesme'],
     ekip: ['Uygun talebi size iletir.', 'Kurulumda görüntülü yardım eder.', 'Her ay açık eğitim verir.'],
     gecis: `Beden ve renk seçeneği, müşteri kayıtları ya da ekip hesabı gerekince ${PLATINIUM} paket gerekir.`,
   },
@@ -933,7 +1098,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     seviyeAdi: 'Büyüme',
     baslik: 'Ekibiniz, vitrininiz, müşterileriniz ve muhasebeniz tek yerde.',
     is: 'Büyüyen işletmenin satışını, müşteri takibini ve faturasını tek akışta toplar.',
-    oneCikanlar: ['teklif-yaniti', 'varyant', 'crm', 'buyume-gorusmesi', 'kurulum', 'toplu-aktarim', 'baglanti', 'fiyat-kurali'],
+    oneCikanlar: ['teklif-yaniti', 'varyant', 'crm', 'buyume-gorusmesi', 'kurulum', 'kullanici', 'toplu-aktarim', 'baglanti'],
     ekip: [
       'Hesap yöneticiniz her ay satış verinizi sizinle okur.',
       'Dükkânınızda fotoğraf çeker ve ürünlerinizi yükler.',
