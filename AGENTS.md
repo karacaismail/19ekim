@@ -1069,9 +1069,9 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
   - İki yeni karar sorusu `KARARLAR` listesine girdi. `kurulum`: kurulum hizmeti (fotoğraf çekimi ve ürün yükleme)
     Platinium paketin içinde olsun mu? `ekip-hizmetleri`: ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?
     Söz 20 sorusu kurulum kararına bağlandı.
-  - Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Sıra: önerilen paketler, paket değer
-    tablosu, öneri özeti (eski giriş kutusu, artık bir bölüm), bugünkü planlar, sorunlar, kapsam, deneme, ek modüller,
-    karar soruları ve kaynaklar. Sayfa iskeleti (K8) sayfa önü kutusunu bölümlerden önce istediği için giriş kutusu
+  - Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Fiyat bloğu: önerilen paketler, paket
+    değer tablosu, paket kapsamı (sayılarla sınırlar, Platinium sütunu vurgulu) ve ek modüller. Sonra öneri özeti (eski
+    giriş kutusu, artık bir bölüm), bugünkü planlar, sorunlar, deneme, karar soruları ve kaynaklar. Sayfa iskeleti (K8) sayfa önü kutusunu bölümlerden önce istediği için giriş kutusu
     bölüme dönüştü ve bu sayfada bölüm dizini kaldırıldı. Test: `paket değeri: bölüm sırası`.
   - Masaüstündeki board klasörünün 180 fotoğrafı okundu (7 Aralık 2026 Pazartesi, 6 paralel ajan) ve tradehub_core kodunda
     doğrulandı. Eklenen satırlar: kampanya ve Al X Öde Y, marka sayfası ve vitrini, puan ve yorum, aynı ürünü satanlar

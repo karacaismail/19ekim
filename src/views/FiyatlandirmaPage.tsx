@@ -62,16 +62,17 @@ import '../styles/pazar.css';
  * Veri `src/data/fiyatlandirma.ts`, stil `src/styles/pazar.css`.
  */
 
-// Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Bugünkü durum, sorunlar ve sorular aşağıdadır.
+// Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Fiyat bloğu: paketler, değer tablosu, kapsam
+// (sayılarla sınırlar) ve ek modüller. Bugünkü durum, sorunlar, deneme ve sorular aşağıdadır.
 const BOLUMLER = [
   { id: 'paketler', baslik: 'Önerilen paketler' },
   { id: 'deger', baslik: 'Paket değer tablosu' },
+  { id: 'kapsam', baslik: 'Paket kapsamı' },
+  { id: 'ek-moduller', baslik: 'Paket dışı ek modüller' },
   { id: 'oz', baslik: 'Öneri özeti' },
   { id: 'bugun', baslik: 'Bugünkü fiyat planları' },
   { id: 'elestiri', baslik: 'Bugünkü planların sorunları' },
-  { id: 'kapsam', baslik: 'Paket kapsamı' },
   { id: 'deneme', baslik: 'Deneme ve ödeme duvarı' },
-  { id: 'ek-moduller', baslik: 'Paket dışı ek modüller' },
   { id: 'kararlar', baslik: 'Karar bekleyen sorular' },
   { id: 'kaynaklar', baslik: 'Kaynaklar' },
 ];
@@ -489,105 +490,7 @@ function Icerik() {
           <DegerTablosu />
         </Section>
 
-        <Section id="oz" index={3} title={BOLUMLER[2].baslik} desc="Önerinin özü ve bugünkü durumla farkı. Ayrıntılar aşağıdaki bölümlerdedir.">
-        <div className="pz-giris" data-edge="top">
-          <div className="pz-giris-blok">
-            <p className="pz-etiket">{ONERI.etiket}</p>
-            <p className="pz-iddia">{ONERI.baslik}</p>
-            <p className="pz-acilis">{ONERI.metin}</p>
-          </div>
-          <div className="pz-giris-blok">
-            <p className="pz-etiket">Bugün ve öneri</p>
-            <ul className="pz-degisimler" aria-label="Bugünkü durum ve öneri">
-              {DEGISIMLER.map((d) => (
-                <li key={d.id} className="pz-degisim">
-                  <p className="pz-degisim-ad">{d.ad}</p>
-                  <dl className="pz-degisim-satir">
-                    <div>
-                      <dt>Bugün</dt>
-                      <dd className="pz-degisim-bugun">{d.bugun}</dd>
-                    </div>
-                    <div>
-                      <dt>Öneri</dt>
-                      <dd className="pz-degisim-oneri">{d.oneri}</dd>
-                    </div>
-                  </dl>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="pz-kaynak-satiri">{SAYFA_NOTU}</p>
-        </div>
-        </Section>
-
-
-        <Section id="bugun" index={4} title={BOLUMLER[3].baslik} desc={`Bu tablo istoc.com satıcı paketlerinden ${OKUNDU} günü okundu.`}>
-          <DataTable
-            id="bugunku-tablo"
-            title="istoc.com fiyat planları bugün"
-            columns={[
-              { key: 'ad', header: 'Paket', rowHeader: true, minWidth: '8rem', render: (r) => r.ad, text: (r) => r.ad },
-              { key: 'aylik', header: 'Aylık ücret', summary: true, minWidth: '8rem', render: (r) => r.aylik, text: (r) => r.aylik },
-              { key: 'yillik', header: 'Yıllık peşin', minWidth: '8rem', render: (r) => r.yillik },
-              { key: 'tl', header: 'Aylık ücretin ₺ karşılığı', minWidth: '10rem', render: (r) => r.tl },
-              { key: 'urun', header: 'Aynı anda yayında ürün', minWidth: '9rem', render: (r) => r.urun },
-              { key: 'yanit', header: 'Teklif isteğine yanıt', minWidth: '10rem', render: (r) => r.yanit },
-            ] satisfies Column<BugunkuSatir>[]}
-            rows={BUGUNKU_SATIRLAR}
-            rowKey={(r) => r.id}
-            altNot={TL_NOTU}
-          />
-          <p className="pz-not">
-            Bütün özellikler{' '}
-            <a className="text-link" href={href('/services/#karsilastirma')}>
-              Hizmetler sayfasındaki paket karşılaştırmasında
-            </a>{' '}
-            yer alır.
-          </p>
-        </Section>
-
-        <Section
-          id="elestiri"
-          index={5}
-          title={BOLUMLER[4].baslik}
-          desc={`Bugünkü fiyat planlarında ${ELESTIRILER.length} sorun var. Sorunlar önem sırasıyla yazıldı. Her sorunun altında bugünkü durum, sorunun neden önemli olduğu ve öneri yer alır.`}
-        >
-          <ol className="pz-elestiriler">
-            {ELESTIRILER.map((e) => (
-              <li key={e.id} className="pz-elestiri" id={`elestiri-${e.id}`}>
-                <h3 className="pz-elestiri-ad">{e.baslik}</h3>
-                <dl className="pz-elestiri-alanlar">
-                  <div className="pz-alan">
-                    <dt>Bugün</dt>
-                    <dd>
-                      <p>
-                        {e.gozlem}
-                        <SatirIciKaynak kaynaklar={e.gozlemKaynaklari} />
-                      </p>
-                    </dd>
-                  </div>
-                  <div className="pz-alan">
-                    <dt>Neden önemli</dt>
-                    <dd>
-                      <p>
-                        {e.neden}
-                        <SatirIciKaynak kaynaklar={e.kaynaklar} />
-                      </p>
-                    </dd>
-                  </div>
-                  <div className="pz-alan" data-ton="oneri" data-edge="start">
-                    <dt>Öneri</dt>
-                    <dd>
-                      <p>{e.oneri}</p>
-                    </dd>
-                  </div>
-                </dl>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="kapsam" index={6} title={BOLUMLER[5].baslik} desc={KAPSAM_NOTU}>
+        <Section id="kapsam" index={3} title={BOLUMLER[2].baslik} desc={KAPSAM_NOTU}>
           <Notlar notlar={[KOTA_NOTU]} />
           <ul className="pz-lejant" aria-label="Hücre etiketleri">
             {(['degisti', 'yeni', 'planlanan', 'vizyon'] as const).map((d) => (
@@ -625,7 +528,149 @@ function Icerik() {
           </div>
         </Section>
 
-        <Section id="deneme" index={7} title={BOLUMLER[6].baslik} desc={DENEME_ONERI.giris}>
+        <Section id="ek-moduller" index={4} title={BOLUMLER[3].baslik} desc={MODUL_KURALI}>
+          <ul className="pz-moduller">
+            {EK_MODULLER.map((m) => (
+              <li key={m.id} className="pz-modul" id={`modul-${m.id}`}>
+                <div className="pz-modul-ust">
+                  <h3 className="pz-modul-ad">{m.ad}</h3>
+                  <span className="chip pz-cip">{HAZIRLIK_ADI[m.model.hazirlik]}</span>
+                </div>
+                <p className="pz-modul-verir">{m.verir}</p>
+                <dl className="pz-modul-bilgi">
+                  <div>
+                    <dt>Fiyat birimi</dt>
+                    <dd>{m.birim}</dd>
+                  </div>
+                  <div>
+                    <dt>Eklenebildiği paketler</dt>
+                    <dd>{m.paketler}</dd>
+                  </div>
+                  <div>
+                    <dt>Örnek hesap</dt>
+                    <dd>{m.model.ornek}</dd>
+                  </div>
+                </dl>
+                {m.ornekler.length ? (
+                  <ul className="pz-ornekler" aria-label={`${m.ad} için küresel örnekler`}>
+                    {m.ornekler.map((o) => (
+                      <li key={o.platform + o.metin} className="pz-ornek">
+                        <p className="pz-ornek-platform">{o.platform}</p>
+                        <p className="pz-ornek-metin">
+                          {o.metin}
+                          <SatirIciKaynak kaynaklar={o.kaynaklar} />
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <a className="text-link pz-modul-bag" href={href(`/gelir-modelleri/#model-${m.model.id}`)}>
+                  {m.model.ad} için gelir modeli kartı
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="oz" index={5} title={BOLUMLER[4].baslik} desc="Önerinin özü ve bugünkü durumla farkı. Ayrıntılar aşağıdaki bölümlerdedir.">
+        <div className="pz-giris" data-edge="top">
+          <div className="pz-giris-blok">
+            <p className="pz-etiket">{ONERI.etiket}</p>
+            <p className="pz-iddia">{ONERI.baslik}</p>
+            <p className="pz-acilis">{ONERI.metin}</p>
+          </div>
+          <div className="pz-giris-blok">
+            <p className="pz-etiket">Bugün ve öneri</p>
+            <ul className="pz-degisimler" aria-label="Bugünkü durum ve öneri">
+              {DEGISIMLER.map((d) => (
+                <li key={d.id} className="pz-degisim">
+                  <p className="pz-degisim-ad">{d.ad}</p>
+                  <dl className="pz-degisim-satir">
+                    <div>
+                      <dt>Bugün</dt>
+                      <dd className="pz-degisim-bugun">{d.bugun}</dd>
+                    </div>
+                    <div>
+                      <dt>Öneri</dt>
+                      <dd className="pz-degisim-oneri">{d.oneri}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="pz-kaynak-satiri">{SAYFA_NOTU}</p>
+        </div>
+        </Section>
+
+
+        <Section id="bugun" index={6} title={BOLUMLER[5].baslik} desc={`Bu tablo istoc.com satıcı paketlerinden ${OKUNDU} günü okundu.`}>
+          <DataTable
+            id="bugunku-tablo"
+            title="istoc.com fiyat planları bugün"
+            columns={[
+              { key: 'ad', header: 'Paket', rowHeader: true, minWidth: '8rem', render: (r) => r.ad, text: (r) => r.ad },
+              { key: 'aylik', header: 'Aylık ücret', summary: true, minWidth: '8rem', render: (r) => r.aylik, text: (r) => r.aylik },
+              { key: 'yillik', header: 'Yıllık peşin', minWidth: '8rem', render: (r) => r.yillik },
+              { key: 'tl', header: 'Aylık ücretin ₺ karşılığı', minWidth: '10rem', render: (r) => r.tl },
+              { key: 'urun', header: 'Aynı anda yayında ürün', minWidth: '9rem', render: (r) => r.urun },
+              { key: 'yanit', header: 'Teklif isteğine yanıt', minWidth: '10rem', render: (r) => r.yanit },
+            ] satisfies Column<BugunkuSatir>[]}
+            rows={BUGUNKU_SATIRLAR}
+            rowKey={(r) => r.id}
+            altNot={TL_NOTU}
+          />
+          <p className="pz-not">
+            Bütün özellikler{' '}
+            <a className="text-link" href={href('/services/#karsilastirma')}>
+              Hizmetler sayfasındaki paket karşılaştırmasında
+            </a>{' '}
+            yer alır.
+          </p>
+        </Section>
+
+        <Section
+          id="elestiri"
+          index={7}
+          title={BOLUMLER[6].baslik}
+          desc={`Bugünkü fiyat planlarında ${ELESTIRILER.length} sorun var. Sorunlar önem sırasıyla yazıldı. Her sorunun altında bugünkü durum, sorunun neden önemli olduğu ve öneri yer alır.`}
+        >
+          <ol className="pz-elestiriler">
+            {ELESTIRILER.map((e) => (
+              <li key={e.id} className="pz-elestiri" id={`elestiri-${e.id}`}>
+                <h3 className="pz-elestiri-ad">{e.baslik}</h3>
+                <dl className="pz-elestiri-alanlar">
+                  <div className="pz-alan">
+                    <dt>Bugün</dt>
+                    <dd>
+                      <p>
+                        {e.gozlem}
+                        <SatirIciKaynak kaynaklar={e.gozlemKaynaklari} />
+                      </p>
+                    </dd>
+                  </div>
+                  <div className="pz-alan">
+                    <dt>Neden önemli</dt>
+                    <dd>
+                      <p>
+                        {e.neden}
+                        <SatirIciKaynak kaynaklar={e.kaynaklar} />
+                      </p>
+                    </dd>
+                  </div>
+                  <div className="pz-alan" data-ton="oneri" data-edge="start">
+                    <dt>Öneri</dt>
+                    <dd>
+                      <p>{e.oneri}</p>
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="deneme" index={8} title={BOLUMLER[7].baslik} desc={DENEME_ONERI.giris}>
           <div className="pz-yollar">
             <div className="pz-yol">
               <h3 className="pz-yol-ad">Bugün</h3>
@@ -678,50 +723,6 @@ function Icerik() {
                   {k.metin}
                   <SatirIciKaynak kaynaklar={k.kaynaklar} />
                 </p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="ek-moduller" index={8} title={BOLUMLER[7].baslik} desc={MODUL_KURALI}>
-          <ul className="pz-moduller">
-            {EK_MODULLER.map((m) => (
-              <li key={m.id} className="pz-modul" id={`modul-${m.id}`}>
-                <div className="pz-modul-ust">
-                  <h3 className="pz-modul-ad">{m.ad}</h3>
-                  <span className="chip pz-cip">{HAZIRLIK_ADI[m.model.hazirlik]}</span>
-                </div>
-                <p className="pz-modul-verir">{m.verir}</p>
-                <dl className="pz-modul-bilgi">
-                  <div>
-                    <dt>Fiyat birimi</dt>
-                    <dd>{m.birim}</dd>
-                  </div>
-                  <div>
-                    <dt>Eklenebildiği paketler</dt>
-                    <dd>{m.paketler}</dd>
-                  </div>
-                  <div>
-                    <dt>Örnek hesap</dt>
-                    <dd>{m.model.ornek}</dd>
-                  </div>
-                </dl>
-                {m.ornekler.length ? (
-                  <ul className="pz-ornekler" aria-label={`${m.ad} için küresel örnekler`}>
-                    {m.ornekler.map((o) => (
-                      <li key={o.platform + o.metin} className="pz-ornek">
-                        <p className="pz-ornek-platform">{o.platform}</p>
-                        <p className="pz-ornek-metin">
-                          {o.metin}
-                          <SatirIciKaynak kaynaklar={o.kaynaklar} />
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <a className="text-link pz-modul-bag" href={href(`/gelir-modelleri/#model-${m.model.id}`)}>
-                  {m.model.ad} için gelir modeli kartı
-                </a>
               </li>
             ))}
           </ul>

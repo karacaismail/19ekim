@@ -1820,6 +1820,15 @@
   background-color: var(--surface-raised);
 }
 
+/* Kapsam tabloları fiyat bloğunun parçasıdır: Platinium sütunu (Özellik, Ücretsiz, Basic, Platinium) aynı vurguyu taşır. */
+.pz-kapsam table :is(th, td):nth-child(4) {
+  background-color: var(--surface-accent);
+}
+
+.pz-kapsam table :is(th, td):nth-child(4) .chip.pz-cip {
+  background-color: var(--surface-raised);
+}
+
 .pz-deger-hucre {
   display: grid;
   justify-items: start;
