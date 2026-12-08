@@ -137,10 +137,13 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
   await expect(page.locator('#oneri-ucretsiz .pz-paket-tutar')).toHaveText('0 €');
   await expect(page.locator('#oneri-ucretsiz')).toContainText(BASLANGIC.metin);
   await expect(page.locator('#oneri-kurumsal .pz-paket-tutar')).toHaveText('Teklif');
-  // Yıllık peşin fiyat da fiyat tablosundan gelir ve kaç aylık ücrete eşit olduğu yazılır.
+  // Yıllık peşin fiyat da fiyat tablosundan gelir, kaç aylık ücrete eşit olduğu ve peşin ödemenin kazancı yazılır
+  // (kullanıcı kararı 8 Aralık 2026 Salı: kazanç bir değerdir ve yıllık seçimin nedenidir).
   for (const id of ['standart', 'pro'] as const) {
     const p = tablo.find((x) => x.id === id)!;
-    await expect(page.locator(`#oneri-${id} .pz-paket-yillik`)).toHaveText(`Yıllık peşin ${p.yillikEur!.toLocaleString('tr-TR')} €. Bu tutar ${DEFAULT_PARAMS.annualMonths} aylık ücrete eşittir.`);
+    await expect(page.locator(`#oneri-${id} .pz-paket-yillik`)).toHaveText(
+      `Yıllık peşin ${p.yillikEur!.toLocaleString('tr-TR')} €. Bu tutar ${DEFAULT_PARAMS.annualMonths} aylık ücrete eşittir. Peşin ödeyen ${12 - DEFAULT_PARAMS.annualMonths} aylık ücret kadar kazanır.`,
+    );
   }
   // İndirim yasağı: paketler bölümündeki her euro tutarı fiyat tablosunda vardır ya da 0 €’dur.
   const izinli = new Set(['0', ...tablo.flatMap((p) => [p.aylikEur, p.yillikEur]).filter((n): n is number => n !== null).map((n) => n.toLocaleString('tr-TR'))]);
