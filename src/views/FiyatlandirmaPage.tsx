@@ -1,4 +1,5 @@
 import { IconCheck, IconInfoCircle, IconStarFilled, IconUserCheck } from '@tabler/icons-react';
+import type { ReactNode } from 'react';
 import { AppFrame } from '../components/AppFrame';
 import { Ipucu } from '../components/Ipucu';
 import { PageHeader } from '../components/PageHeader';
@@ -27,6 +28,7 @@ import {
   type UcretliPaketId,
 } from '../data/paketDegeri';
 import { href } from '../lib/paths';
+import { kumeNitelikleri, motorKur, ozellikNitelikleri, paketOzellikSayisi, satirNitelikleri, type MotorSatiri } from '../lib/satirMotoru';
 import '../styles/pazar.css';
 
 /**
@@ -52,6 +54,33 @@ const BOLUMLER = [
 /** Öne çıkan paket: ortadaki Platinium (merkez sahne etkisi, `SUNUM_ILKELERI`). */
 const ONE_CIKAN: UcretliPaketId = 'pro';
 const SATIRLAR = new Map(DEGER_SATIRLARI.map((s) => [s.id, s]));
+/** Satır motoru: kümeleri sayar, satırları numaralandırır (`src/lib/satirMotoru.ts`). Ek modüller de bir kümedir. */
+const EK_KUME = 'ek-moduller';
+const MOTOR = motorKur([...DEGER_GRUPLARI, { id: EK_KUME, satirlar: EK_MODULLER }]);
+const OZELLIK: Record<UcretliPaketId, number> = {
+  standart: paketOzellikSayisi(DEGER_SATIRLARI, 'standart'),
+  pro: paketOzellikSayisi(DEGER_SATIRLARI, 'pro'),
+  kurumsal: paketOzellikSayisi(DEGER_SATIRLARI, 'kurumsal'),
+};
+
+/** Satır başlığının başı: motorun verdiği sıra numarası ve izleme işaretleri. */
+function SatirBasi({ m, children }: { m: MotorSatiri; children: ReactNode }) {
+  return (
+    <span className="pz-satir-bas" {...satirNitelikleri(m)}>
+      <span className="pz-satir-sira">{m.sira}.</span>
+      {children}
+    </span>
+  );
+}
+
+/** Paketin toplam özellik sayısı (kartın üst köşesi ve sütun başlığı). */
+function OzellikSayisi({ p }: { p: UcretliPaketId }) {
+  return (
+    <span className="pz-ozellik-sayisi" {...ozellikNitelikleri(p, OZELLIK[p])}>
+      <span className="pz-ozellik-sayisi-deger">{OZELLIK[p]}</span> özellik
+    </span>
+  );
+}
 const oneriPaketi = (id: OneriPaketId) => ONERI_PAKETLERI.find((p) => p.id === id)!;
 const HAZIRLIKLAR = Object.keys(DEGER_HAZIRLIK_ADI) as DegerHazirlik[];
 const SEVIYELER: Seviye[] = [0, 1, 2, 3];
@@ -118,12 +147,15 @@ function PaketKartiOgesi({ id }: { id: UcretliPaketId }) {
         <p className="pz-paket-seviye">
           Seviye {k.seviye}: {k.seviyeAdi}
         </p>
-        {one ? (
-          <span className="chip pz-cip pz-one-cip">
-            <IconStarFilled size={16} aria-hidden="true" />
-            Önerimiz
-          </span>
-        ) : null}
+        <span className="pz-paket-ust-sag">
+          {one ? (
+            <span className="chip pz-cip pz-one-cip">
+              <IconStarFilled size={16} aria-hidden="true" />
+              Önerimiz
+            </span>
+          ) : null}
+          <OzellikSayisi p={id} />
+        </span>
       </div>
       <h3 className="pz-paket-ad">{p.ad}</h3>
       <p className="pz-paket-baslik">{k.baslik}</p>
@@ -223,7 +255,7 @@ function DegerHucresiGorunumu({ s, p }: { s: DegerSatiri; p: UcretliPaketId }) {
 }
 
 /** Değer tablosunun ad ve paket sütunları. Özet sütunu (Durum) tablonun yanında, son sütundur. */
-const DEGER_SUTUNLARI: Column<DegerSatiri>[] = [
+const degerSutunlari = (grupId: string): Column<DegerSatiri>[] => [
   {
     key: 'ad',
     header: 'Değer',
@@ -231,8 +263,9 @@ const DEGER_SUTUNLARI: Column<DegerSatiri>[] = [
     sticky: true,
     editor: true,
     minWidth: '12rem',
-    text: (s) => s.ad,
+    text: (s) => `${MOTOR.satir(grupId, s.id).sira}. ${s.ad}`,
     render: (s) => (
+      <SatirBasi m={MOTOR.satir(grupId, s.id)}>
       <Ipucu
         tur="neden"
         ad={`${s.ad}: neden önemli`}
@@ -254,6 +287,7 @@ const DEGER_SUTUNLARI: Column<DegerSatiri>[] = [
         <span className="pz-satir-ad">{s.ad}</span>
         <IconInfoCircle className="pz-ipucu-simge" size={18} stroke={1.75} aria-hidden="true" />
       </Ipucu>
+      </SatirBasi>
     ),
   },
   ...UCRETLI_PAKETLER.map(
@@ -265,6 +299,7 @@ const DEGER_SUTUNLARI: Column<DegerSatiri>[] = [
           <span className="pz-sutun-seviye">
             Seviye {PAKET_KARTLARI[p].seviye}: {PAKET_KARTLARI[p].seviyeAdi}
           </span>
+          <OzellikSayisi p={p} />
         </span>
       ),
       label: paketAdi(p),
@@ -305,12 +340,12 @@ function DegerTablosu() {
       </div>
       <div className="pz-deger-gruplar">
         {DEGER_GRUPLARI.map((g) => (
-          <div key={g.id} className="pz-deger-grup" id={`deger-grup-${g.id}`}>
+          <div key={g.id} className="pz-deger-grup" id={`deger-grup-${g.id}`} {...kumeNitelikleri(MOTOR.kume(g.id))}>
             {/* Başlık satırı: grup adı (tablonun başlığı, görünür kopya), söz ve Kotler düzeyi ipucu. Tablonun kendi başlığı
                 ekran okuyucu içindir ve görünmez (pazar.css). */}
             <div className="pz-deger-grup-ust">
               <p className="pz-deger-grup-ad" aria-hidden="true">
-                {g.ad}
+                <span className="pz-grup-sayi">{MOTOR.kume(g.id).sayi}</span> {g.ad}
               </p>
               <p className="pz-deger-soz">{g.soz}</p>
               <Ipucu
@@ -329,9 +364,9 @@ function DegerTablosu() {
             </div>
             <DataTable
               id={`deger-${g.id}`}
-              title={g.ad}
+              title={`${g.ad}, ${MOTOR.kume(g.id).sayi} özellik`}
               columns={[
-                ...DEGER_SUTUNLARI,
+                ...degerSutunlari(g.id),
                 // Kapalı kaydın özeti satırın hazırlığıdır. Paket hücreleri ipucu düğmesi taşıdığı için yalnız paneldedir.
                 { key: 'durum', header: 'Durum', summary: true, minWidth: '8rem', render: (s) => <HazirlikCipi h={s.hazirlik} />, text: (s) => DEGER_HAZIRLIK_ADI[s.hazirlik] },
               ] satisfies Column<DegerSatiri>[]}
@@ -366,10 +401,10 @@ const ilkFiyat = (id: string) => ILK_FIYAT[id] ?? 'Belirlenmedi';
 /** Ek modüller fiyat tablosunun parçasıdır: hangi pakete eklenebildiği ve hazırlığı. Ayrıntı gerekçe sayfasındadır. */
 function EkModulTablosu() {
   return (
-    <div className="pz-ek-moduller" id="deger-ek-moduller">
+    <div className="pz-ek-moduller" id="deger-ek-moduller" {...kumeNitelikleri(MOTOR.kume(EK_KUME))}>
       <DataTable
         id="deger-ek-moduller-tablo"
-        title="Paket dışı ek modüller"
+        title={`Paket dışı ek modüller (${MOTOR.kume(EK_KUME).sayi})`}
         note={MODUL_KURALI}
         columns={[
           {
@@ -379,8 +414,9 @@ function EkModulTablosu() {
             sticky: true,
             editor: true,
             minWidth: '12rem',
-            text: (m) => m.ad,
+            text: (m) => `${MOTOR.satir(EK_KUME, m.id).sira}. ${m.ad}`,
             render: (m) => (
+              <SatirBasi m={MOTOR.satir(EK_KUME, m.id)}>
               <Ipucu
                 tur="modul"
                 ad={`${m.ad}: ne verir`}
@@ -397,6 +433,7 @@ function EkModulTablosu() {
                 <span className="pz-satir-ad">{m.ad}</span>
                 <IconInfoCircle className="pz-ipucu-simge" size={18} stroke={1.75} aria-hidden="true" />
               </Ipucu>
+              </SatirBasi>
             ),
           },
           ...UCRETLI_PAKETLER.map(
@@ -468,7 +505,7 @@ function Icerik() {
           id="deger"
           index={3}
           title={BOLUMLER[2].baslik}
-          desc={`Bu tablo üç ücretli paketin satıcıya verdiği değeri ${DEGER_GRUPLARI.length} başlıkta karşılaştırır. Değer yalnız yazılımdan gelmez. Ekibimizin hizmeti, iş akışı, güvence ve topluluk da pakete girer. Satır adının ya da ipuçlu hücrenin üzerine gelince veya basınca nedeni açılır.`}
+          desc={`Bu tablo üç ücretli paketin satıcıya verdiği değeri ${DEGER_GRUPLARI.length} başlıkta ve ${DEGER_SATIRLARI.length} satırda karşılaştırır. Değer yalnız yazılımdan gelmez. Ekibimizin hizmeti, iş akışı, güvence ve topluluk da pakete girer. Satır adının ya da ipuçlu hücrenin üzerine gelince veya basınca nedeni açılır.`}
         >
           <DegerTablosu />
         </Section>
