@@ -1823,6 +1823,9 @@ ayar değişince sayfalar farklı gelir gösteriyordu. Kullanıcı 14 Kasım 202
   Plan sitede `public/meta-reklam/` klasöründedir. Kaynağı `brosur/meta-reklam/` klasörüdür.
   Kaynak değişince `node brosur/meta-reklam/siteye-kopyala.mjs` komutunu çalıştırın. Public klasörü elle düzeltmeyin.
   Plan sayfası site kabuğunu taşımaz. Bu yüzden `tests/sayfa-gezgini.ts` onu `BAGIMSIZ_SAYFALAR` listesiyle gezmez.
+  Plan herkese açıktır (kullanıcı kararı 8 Aralık 2026 Salı). Giriş kapısı testi onu `BROSURLER` listesiyle istisna sayar:
+  giriş formu ve “giriş yapın” açıklaması aranmaz, ama bordro, kişi adı ve plan tutarı yine aranır ve bulunmamalıdır.
+  Planın testi (`tests/meta-reklam-crm.spec.ts`) öteki sayfa testleri gibi ortak test kaydını kullanır.
   `tests/politika-reklam-plani.spec.ts` bağlantıları ve hedef setleri denetler.
 - Segika seti 24 Kasım 2026 Salı günü 2. revizyonla yenilendi. Üç dosyada da 12 sayfa vardır.
   İlk sayfa fotoğraflı kapaktır. Fotoğrafın kaynağı ve lisansı `brosur/segika/README.md` dosyasındadır.

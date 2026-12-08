@@ -9,6 +9,8 @@ import { GIRIS_ANAHTARI, kullaniciAdiNormal } from '../src/lib/giris';
  */
 const PAROLA = process.env.GIRIS_PAROLA;
 const YOLLAR = ['', 'giderler/', 'istihdam/', 'hedefler/', 'notlar/', 'roller/segika/'];
+/** Herkese açık, site kabuğu taşımayan broşür sayfaları (kullanıcı kararı 8 Aralık 2026 Salı). */
+const BROSURLER = ['meta-reklam/'];
 /** Derlenen tüm sayfalar (dist): statik HTML denetimi hepsinde. */
 const DIST = join(import.meta.dirname, '..', 'dist');
 const TUM_SAYFALAR = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
@@ -31,9 +33,14 @@ test.describe('giriş kapısı', () => {
       const html = await (await request.get(yol)).text();
       // Kullanıcı kararı 17 Kasım 2026 Salı: Çalışma rehberleri herkese açıktır. İçerik yalnız tarayıcıda çizilir.
       // Bu yüzden rehberin statik HTML'inde ne giriş formu ne de içerik vardır.
-      if (yol.startsWith('politikalar/')) expect(html, yol).not.toContain('giris-form');
+      // Kullanıcı kararı 8 Aralık 2026 Salı: Meta reklam planı (`public/meta-reklam/`) herkese açık bir broşürdür. Site
+      // kabuğunu taşımaz ve giriş formu yoktur. Bu sayfada da bordro, kişi adı ve plan tutarı görünmez (aşağıdaki liste).
+      const herkeseAcik = yol.startsWith('politikalar/') || BROSURLER.includes(yol);
+      if (herkeseAcik) expect(html, yol).not.toContain('giris-form');
       else expect(html, yol).toContain('giris-form');
       for (const yok of ['mainnav-list', 'class="crumbs', 'app-footer', 'pager-link', '₺', 'Bordro', 'İsmail Karaca', '3.000.000']) expect(html, `${yol}: ${yok}`).not.toContain(yok);
+      // Broşür kendi açıklamasını taşır. Sitenin genel “giriş yapın” açıklaması ve dizinleme yasağı yalnız site sayfalarındadır.
+      if (BROSURLER.includes(yol)) continue;
       // Sayfa açıklaması da veri taşımaz (tüm sayfalarda genel); arama motorları dizinlemez.
       expect(html, yol).toContain('content="Bu site Türksab’ın pazarlama ve finansal planlamasını gösterir. Görmek için giriş yapın."');
       expect(html, yol).toContain('noindex, nofollow');
