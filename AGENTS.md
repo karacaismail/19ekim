@@ -1094,6 +1094,11 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     kendi müşterini getirme, hızlı cevap rozeti, alıcı gizliliği). Ek modüllere ilk fiyat sütunu ve ticari alacak sigortası,
     Ücretsiz şeride bütün sınırlar eklendi. Kararla çelişen maddeler üç karar sorusu oldu (yıllık ödeme dili, tavsiye
     ödülü, Basic kurulum). Yazılım adayları tradehub_core’da bulunamadığı için Planlanan ya da Yakında yazar.
+  - Satır motoru (kullanıcı isteği 8 Aralık 2026 Salı, `src/lib/satirMotoru.ts`): kümeleri sayar, satırları kümede 1’den
+    numaralandırır ve her paketin özellik sayısını (seviyesi 0’dan büyük satırlar) verir. Sayılar veriden gelir, eklenen
+    satır kendiliğinden sayılır. Sayfadaki işaretler: küme kutusunda `data-grup-kodu` ve `data-satir-sayisi`, satır
+    başlığında `data-satir-kodu` (`<küme>.<satır>`), `data-satir-sira` ve `data-grup-kodu`, paket kartında ve sütun
+    başlığında `data-paket` ve `data-ozellik-sayisi`. Ek modüller de motorda bir kümedir (`ek-moduller`).
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
 

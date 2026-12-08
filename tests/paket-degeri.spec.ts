@@ -437,7 +437,8 @@ test('paket değeri 390×844: tablolar kayıt listesi, kayıttaki ipucu çalış
         return [e.querySelector('.kayit-ad')?.textContent?.trim(), cip?.dataset.hazirlik, cip?.textContent?.trim()];
       }),
     );
-    expect(ozet, g.id).toEqual(g.satirlar.map((s) => [s.ad, s.hazirlik, DEGER_HAZIRLIK_ADI[s.hazirlik]]));
+    // Kayıt başlığı satır motorunun sıra numarasıyla başlar (8 Aralık 2026 Salı).
+    expect(ozet, g.id).toEqual(g.satirlar.map((s, i) => [`${i + 1}. ${s.ad}`, s.hazirlik, DEGER_HAZIRLIK_ADI[s.hazirlik]]));
   }
 
   const g = DEGER_GRUPLARI[0];
