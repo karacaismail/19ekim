@@ -5,11 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      testler:
-        description: 'Tarayıcı testlerini de çalıştır (kullanıcı kararı 8 Aralık 2026 Salı: testler yalnız istenince çalışır, yayın onları beklemez)'
-        type: boolean
-        default: false
+
+# Kullanıcı kararı 8 Aralık 2026 Salı: GitHub hiçbir testi çalıştırmaz. Akış yalnız tip denetimi, UI kapısı, derleme ve
+# yayın yapar. Testler yalnız yerelde, kullanıcı isteyince çalışır.
 
 permissions:
   contents: read
@@ -32,8 +30,6 @@ jobs:
       - run: npm ci
       - name: Tip, Astro ve UI kapısı
         run: npm run check
-      - name: Persona eşitleme sunucusu
-        run: node --test apps-script/test-persona-sync.mjs
       - name: Üretim derlemesi
         run: npm run build
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -42,33 +38,6 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-
-  # Tarayıcı testleri yalnız elle başlatılan çalışmada ve “testler” seçilince çalışır. Yayını beklemez, durdurmaz.
-  test:
-    name: Tarayıcı testleri (Chromium, WebKit)
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.testler }}
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - name: Üretim derlemesi
-        run: npm run build
-      - name: Playwright tarayıcıları
-        run: npx playwright install --with-deps chromium webkit
-      - name: Tarayıcı testleri (Chromium, WebKit)
-        run: npx playwright test
-      - name: Test raporu
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: playwright-report
-          path: playwright-report
-          retention-days: 7
 
   deploy:
     name: GitHub Pages
