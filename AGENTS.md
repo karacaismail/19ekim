@@ -1100,9 +1100,9 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     başlığında `data-satir-kodu` (`<küme>.<satır>`), `data-satir-sira` ve `data-grup-kodu`, paket kartında ve sütun
     başlığında `data-paket` ve `data-ozellik-sayisi`. Ek modüller de motorda bir kümedir (`ek-moduller`).
   - Yayın akışı (kullanıcı kararı 8 Aralık 2026 Salı, `.github/workflows/pages.yml`): PR'da ve `main`'e birleşmede yalnız
-    tip denetimi, UI kapısı ve derleme çalışır. `main`'e birleşince site testleri beklemeden yayınlanır. Tarayıcı testleri
-    yalnız iş akışı elle başlatılıp “testler” seçilince çalışır ve yayını durdurmaz. Aynı daldaki yeni çalışma eskisini
-    iptal eder. Eski “testsiz” seçeneği kalktı.
+    tip denetimi, UI kapısı ve derleme çalışır. `main`'e birleşince site yayınlanır. GitHub hiçbir testi çalıştırmaz
+    (kullanıcı kararı 8 Aralık 2026 Salı, “asla test yapmasın GitHub”): tarayıcı testi işi ve persona sunucu testi
+    adımı akıştan çıktı. Testler yalnız yerelde, kullanıcı isteyince çalışır. Aynı daldaki yeni çalışma eskisini iptal eder.
   - Gemini denetimi (kullanıcı isteği 8 Aralık 2026 Salı, “önerilmeyenler dahil, tüm bulguları ekle”): Gemini
     (Antigravity) fiyat tablosunu tradehub_core sürüm 15 koduyla karşılaştırdı. Her iddia kodda yeniden doğrulandı.
     - Yeni satırlar: depolama (500 MB, 5 GB, sınırsız), aylık görsel trafiği ve yapay zekâ işlemi, eşleştirme hafızası,
