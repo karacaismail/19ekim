@@ -1119,8 +1119,8 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     - Tablonun kendi tutarsızlıkları gerekçe sayfasında `#denetim` bölümündedir (`src/data/denetimBulgulari.ts`). Açık
       kalanlar: alt kullanıcı sayısında canlı ayar ile başlangıç verisi farkı, aylık teklif yanıtı sayacı, deneme
       önerisi ile ücretsiz süre kuralı ve 14 gün vitrin güvencesi ile ek süre kuralı.
-  - Seviye ölçüsünün renkleri (kullanıcı kararı 8 Aralık 2026 Salı): Yok mercan, Temel turuncu, Güçlü misket limonu,
-    Tam parlak yeşil. Renkler `tokens.css` içinde `--seviye-yok`, `--seviye-temel`, `--seviye-guclu`, `--seviye-tam`
+  - Seviye ölçüsünün renkleri (kullanıcı kararı 8 Aralık 2026 Salı): Yok gri ve pasif (boş iz, gri ad), Temel turuncu, Güçlü misket limonu,
+    Tam parlak yeşil. Renkler `tokens.css` içinde `--seviye-temel`, `--seviye-guclu`, `--seviye-tam`
     tokenlarıdır, açık ve koyu temada ayrı tanımlıdır.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
