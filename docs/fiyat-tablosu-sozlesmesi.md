@@ -82,7 +82,7 @@ Fiyatlandırma’dan hemen sonra).
 
 - `.pz-sayfa` içinde yalnız üç bölüm vardır, sırasıyla `section#paketler`, `section#deger` ve `section#kararlar`
   (kullanıcı isteği 8 Aralık 2026 Salı). `#paketler` ve `#deger` bölüm başlığı, numarası ve açıklaması olmadan durur
-  (`aria-label` taşır). Karar bekleyen sorular (`.pz-kural` × KARARLAR) fiyat tablosunun bitiminde, en alttadır. Sayfada
+  (`aria-label` ve `data-basliksiz` taşır, iskelet testi bu bölümleri başlık ölçüsünden ayırır). Karar bekleyen sorular (`.pz-kural` × KARARLAR) fiyat tablosunun bitiminde, en alttadır. Sayfada
   `.pz-giris`, `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler`, `.pz-ilgili`
   ve bölüm dizini yoktur.
 - `#paketler` değişmez (başlangıç şeridi, üç kart, `FIYAT_TABLOSU_NOTU`).

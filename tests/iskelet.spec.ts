@@ -50,7 +50,8 @@ test.describe('sayfa iskeleti: bütün sayfalar aynı düzeni izler', () => {
       await page.goto(yol.slice(1));
       await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
       const olcu = await page.evaluate(() => {
-        const bolumler = [...document.querySelectorAll<HTMLElement>('main section.section')];
+        // Başlıksız bölüm (`data-basliksiz`, Fiyatlandırma, kullanıcı isteği 8 Aralık 2026 Salı) başlık ölçüsüne girmez.
+        const bolumler = [...document.querySelectorAll<HTMLElement>('main section.section:not([data-basliksiz])')];
         const h2 = [...document.querySelectorAll<HTMLElement>('main h2')];
         return {
           h1: document.querySelectorAll('h1').length,
@@ -285,7 +286,7 @@ function siraOlc(uygulama: boolean) {
     const wrap = document.querySelector('main > .wrap')!;
     const cs = getComputedStyle(wrap);
     const icGenislik = wrap.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    for (const s of sira.filter((e) => e.matches('section.section'))) {
+    for (const s of sira.filter((e) => e.matches('section.section:not([data-basliksiz])'))) {
       const bas = s.querySelector(':scope > .section-head')!.getBoundingClientRect().width;
       if (Math.abs(bas - icGenislik) > 1) hata.push(`K8: “${s.id}” bölüm başlığı ${Math.round(bas)}px, içerik alanı ${Math.round(icGenislik)}px`);
     }
