@@ -141,6 +141,7 @@ export const MARKETING_NAV: NavLink[] = [
   // fiyatlandırma önerisi → gelir modelleri → küresel örnekler.
   menu('services'),
   menu('pricing'),
+  menu('gerekce'),
   menu('gelir-modelleri'),
   menu('kuresel-pazaryerleri'),
   menu('oyunlastirma'),

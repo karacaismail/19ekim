@@ -1036,8 +1036,9 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
 - Küresel fiyatlar 12 Kasım 2026 günü okundu. TL karşılığı TCMB’nin o günkü döviz satış kuruyla hesaplanır (`KUR`). Bir
   fiyat değişirse kaynak yeniden okunur ve tarih güncellenir.
 - Ek modüllerin hazırlığı ve örnek hesabı `gelirModelleri.ts` dosyasından gelir. Hazır olmayan modül satılmaz ve esnafa söz
-  verilmez. Kapsam tabloları `.pz-kapsam` içinde aynı sütun hizasında durur.
-- Veri `src/data/fiyatlandirma.ts`, görünüm `src/views/FiyatlandirmaPage.tsx`, test `tests/fiyatlandirma.spec.ts`.
+  verilmez. Kapsam satırları 7 Aralık 2026’dan beri paket değer tablosunun içindedir.
+- Veri `src/data/fiyatlandirma.ts`, görünüm `src/views/FiyatlandirmaPage.tsx` ve `src/views/GerekcePage.tsx`, test
+  `tests/fiyatlandirma.spec.ts`.
 - Paket değer tablosu (kullanıcı isteği 7 Aralık 2026 Pazartesi):
   - Sayfaya `#deger` bölümü eklendi. Bölüm `#paketler` bölümünden sonra, `#kapsam` bölümünden önce gelir. Veri
     `src/data/paketDegeri.ts` dosyasındadır. Paketin değeri yalnız yazılım değildir. Ekip hizmeti, iş akışı, güvence ve
@@ -1069,9 +1070,10 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
   - İki yeni karar sorusu `KARARLAR` listesine girdi. `kurulum`: kurulum hizmeti (fotoğraf çekimi ve ürün yükleme)
     Platinium paketin içinde olsun mu? `ekip-hizmetleri`: ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?
     Söz 20 sorusu kurulum kararına bağlandı.
-  - Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Sıra: önerilen paketler, paket değer
-    tablosu, öneri özeti (eski giriş kutusu, artık bir bölüm), bugünkü planlar, sorunlar, kapsam, deneme, ek modüller,
-    karar soruları ve kaynaklar. Sayfa iskeleti (K8) sayfa önü kutusunu bölümlerden önce istediği için giriş kutusu
+  - Sayfa fiyat tablosuyla başlar (kullanıcı isteği 7 Aralık 2026 Pazartesi). Fiyat bloğu: önerilen paketler, paket
+    değer tablosu ve ek modüller. Eski kapsam tabloları ayrı durmaz, her satırı değer tablosundadır (`DegerSatiri.kapsam`,
+    test denetler). Yeni satırlar: aynı anda yayında ürün (Yakında) ve anahtar kelime reklamı (Hazır değil). Sonra öneri özeti (eski
+    giriş kutusu, artık bir bölüm), bugünkü planlar, sorunlar, deneme, karar soruları ve kaynaklar. Sayfa iskeleti (K8) sayfa önü kutusunu bölümlerden önce istediği için giriş kutusu
     bölüme dönüştü ve bu sayfada bölüm dizini kaldırıldı. Test: `paket değeri: bölüm sırası`.
   - Masaüstündeki board klasörünün 180 fotoğrafı okundu (7 Aralık 2026 Pazartesi, 6 paralel ajan) ve tradehub_core kodunda
     doğrulandı. Eklenen satırlar: kampanya ve Al X Öde Y, marka sayfası ve vitrini, puan ve yorum, aynı ürünü satanlar
@@ -1080,6 +1082,12 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     sıralama, iade, e-posta ve tarayıcı bildirimi, sütun eşleştirme güven puanı. Kodda olmayan: Al X Öde Y, müşteri grubu
     fiyatı, vade farkı, sepeti terk hatırlatması, satış ortaklığı, emanet ödeme, sonuç güvencesi. “Buybox” adı sitede
     kullanılmaz (13 Kasım 2026 kararı), satır “Aynı ürünü satanlar arasında sıralama” adını taşır.
+  - Sayfa bölündü (kullanıcı isteği 8 Aralık 2026 Salı). `/pricing/` sayfasında yalnız fiyat tablosu durur: karar bekleyen
+    sorular (en üstte), önerilen paketler ve paket değer tablosu. Ek modüller değer tablosunun son parçasıdır
+    (`#deger-ek-moduller`, paketler `ekModulPaketleri`, hazırlık gelir modellerinden). Fiyat tablosuna girmeyen bilgi
+    `/gerekce/` sayfasındadır (“Fiyatlandırma gerekçesi”, `src/views/GerekcePage.tsx`, menüde Fiyatlandırma’dan sonra):
+    öneri özeti ve bugünle farkı, bugünkü planlar ve kota notu, eleştiri, deneme, ek modüllerin ayrıntısı, sunum ilkeleri,
+    ilgili sayfalar ve kaynaklar. Ortak küçük parçalar `src/components/pazarKit.tsx` içindedir.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
 

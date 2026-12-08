@@ -34,7 +34,6 @@
 .pz-alan,
 .pz-yol,
 .pz-ilgili,
-.pz-kapsam,
 .pz-elestiri,
 .pz-modul {
   grid-template-columns: minmax(0, 1fr);
@@ -227,19 +226,6 @@
 
 .chip.pz-cip[data-ton='yok'],
 .chip.pz-cip[data-ton='planlandi'] {
-  background-color: var(--surface-break);
-  color: var(--text-secondary);
-}
-
-/* Fiyatlandırma kapsamı: bugüne göre değişen ve yeni hücre değişim yüzeyindedir. Planlanan ve vizyon nötrdür. */
-.chip.pz-cip[data-durum='degisti'],
-.chip.pz-cip[data-durum='yeni'] {
-  background-color: var(--surface-changed);
-  color: var(--text-primary);
-}
-
-.chip.pz-cip[data-durum='planlanan'],
-.chip.pz-cip[data-durum='vizyon'] {
   background-color: var(--surface-break);
   color: var(--text-secondary);
 }
@@ -1292,13 +1278,6 @@
   font-size: var(--text-sm);
 }
 
-.pz-hucre {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-}
-
 .pz-moduller {
   display: grid;
   gap: var(--space-4);
@@ -1354,12 +1333,6 @@
 
 .pz-modul-bilgi dd {
   margin: 0;
-}
-
-/* Altı kapsam tablosu aynı sütun hizasında durur: sütun genişliği içerikten değil tablodan gelir. */
-.pz-kapsam {
-  display: grid;
-  gap: var(--space-2);
 }
 
 
@@ -1469,15 +1442,6 @@
 
   .pz-degisimler {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* Geniş ekranda altı kapsam tablosu aynı sütun hizasında durur. Daha darda sütunlar içeriğe göre genişler. */
-  .pz-kapsam table {
-    table-layout: fixed;
-  }
-
-  .pz-kapsam th:first-child {
-    width: 30%;
   }
 }
 
@@ -1755,6 +1719,12 @@
   min-inline-size: 0;
 }
 
+/* Ek modüller fiyat tablosunun son parçasıdır (8 Aralık 2026 Salı). Değer gruplarından bir grup aralığı kadar ayrı durur. */
+.pz-ek-moduller {
+  min-inline-size: 0;
+  margin-top: var(--space-6);
+}
+
 .pz-deger-grup-ust {
   display: flex;
   flex-wrap: wrap;
@@ -1812,7 +1782,8 @@
 }
 
 /* Öne çıkan sütun (Platinium): tablo görünümünde vurgu yüzeyinde. */
-.pz-deger-grup table :is(th, td):nth-child(3) {
+.pz-deger-grup table :is(th, td):nth-child(3),
+.pz-ek-moduller table :is(th, td):nth-child(3) {
   background-color: var(--surface-accent);
 }
 
@@ -1865,7 +1836,7 @@
   gap: var(--space-1);
 }
 
-.pz-ipucu-dugme[data-tur='neden'] .pz-satir-ad,
+.pz-ipucu-dugme:is([data-tur='neden'], [data-tur='modul']) .pz-satir-ad,
 .pz-ipucu-dugme[data-tur='grup'] .pz-ipucu-icerik > span {
   text-decoration-line: underline;
   text-decoration-style: dotted;
@@ -1874,11 +1845,11 @@
 }
 
 /* Satır adı sarınca bilgi simgesi son sözcüğün yanında kalır. */
-.pz-ipucu-dugme[data-tur='neden'] .pz-ipucu-icerik {
+.pz-ipucu-dugme:is([data-tur='neden'], [data-tur='modul']) .pz-ipucu-icerik {
   display: inline;
 }
 
-.pz-ipucu-dugme[data-tur='neden'] .pz-ipucu-simge {
+.pz-ipucu-dugme:is([data-tur='neden'], [data-tur='modul']) .pz-ipucu-simge {
   margin-inline-start: var(--space-1);
   vertical-align: -0.2em;
 }
@@ -1920,6 +1891,8 @@
 
 .pz-ipucu-panel {
   max-inline-size: min(22rem, calc(100vw - 2rem));
+  /* Yer darsa panelin yüksekliği ekranla sınırlanır (konum ara katmanı). Metin panelden taşmaz, panelin içinde kayar. */
+  overflow-y: auto;
   padding: var(--inset-sm);
   border: var(--hairline) solid var(--rule);
   border-radius: 0;
@@ -1964,12 +1937,7 @@
   font-style: normal;
 }
 
-/* Sunum ilkeleri */
-.pz-ilkeler-baslik {
-  margin: var(--space-8) 0 var(--space-3);
-  font-size: var(--text-lg);
-}
-
+/* Sunum ilkeleri (gerekçe sayfası) */
 .pz-ilkeler {
   display: grid;
   gap: var(--space-3);

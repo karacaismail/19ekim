@@ -8,6 +8,7 @@ import {
   KAPSAM,
   KARARLAR,
   KOTA_NOTU,
+  ONERI_SAYILARI,
   ONERI_PAKETLERI,
   SAYFA_NOTU,
   aciklamaCeliskileriBul,
@@ -15,7 +16,7 @@ import {
 } from '../src/data/fiyatlandirma';
 import { BASIC, ENTERPRISE, HAZIRLIK_ADI, MODELLER, PLATINIUM, UCRETSIZ_URUN, paketler } from '../src/data/gelirModelleri';
 import { DEFAULT_PARAMS } from '../src/data/params';
-import { BASLANGIC, DEGER_GRUPLARI, UCRETLI_PAKETLER } from '../src/data/paketDegeri';
+import { BASLANGIC, DEGER_GRUPLARI, DEGER_HAZIRLIK_ADI, DEGER_TABLOSU_NOTU, SUNUM_ILKELERI, UCRETLI_PAKETLER, ekModulPaketleri } from '../src/data/paketDegeri';
 
 /**
  * Fiyatlandırma önerisi (kullanıcı isteği 2026-11-12, adres `/pricing/`): bugünkü fiyat tablosu canlı veriden gelir,
@@ -25,6 +26,9 @@ import { BASLANGIC, DEGER_GRUPLARI, UCRETLI_PAKETLER } from '../src/data/paketDe
  * Yeniden tasarım (7 Aralık 2026 Pazartesi, `docs/fiyat-tablosu-sozlesmesi.md`): Ücretsiz paket karşılaştırmaya girmez,
  * kartların önünde bir şerittir. Üç ücretli paket kartı ve paket değer tablosu (`#deger`) gelir. Değer tablosunun ayrıntılı
  * testleri `tests/paket-degeri.spec.ts` içindedir.
+ * Sayfa bölünmesi (8 Aralık 2026 Salı): fiyatlandırma sayfasında yalnız fiyat tablosu durur (karar soruları, paketler,
+ * değer tablosu ve ek modüller). Bugünkü planlar, eleştiri, deneme, ek modüllerin ayrıntısı, ilkeler ve kaynaklar
+ * `/gerekce/` sayfasındadır.
  */
 
 const GENISLIKLER: [number, number][] = [
@@ -40,17 +44,30 @@ const GENISLIKLER: [number, number][] = [
   [844, 390],
 ];
 
+/** İki sayfada ortak ölçüm: taşma yok, metin ≥ 14 px ve ağırlık ≥ 300, noktalı virgül ve uzun çizgi yok. */
+const OLC = () => ({
+  tasma: document.documentElement.scrollWidth - innerWidth,
+  kucuk: [...document.querySelectorAll<HTMLElement>('.pz-sayfa *')]
+    .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) && e.getClientRects().length)
+    .filter((e) => parseFloat(getComputedStyle(e).fontSize) < 14 || Number(getComputedStyle(e).fontWeight) < 300)
+    .map((e) => e.className || e.tagName),
+  // Tablo 48em’den geniş kapsayıcıda kendi kutusunda kayar (ui.tsx useKabuk). Kutunun içi sayılmaz.
+  disari: [...document.querySelectorAll<HTMLElement>('.pz-sayfa *')]
+    .filter((e) => !e.parentElement?.closest('.table-scroll') && e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1)
+    .map((e) => e.className || e.tagName),
+  metin: document.querySelector<HTMLElement>('.pz-sayfa')!.textContent ?? '',
+});
+
 for (const [genislik, yukseklik] of GENISLIKLER) {
-  test(`fiyatlandırma ${genislik}×${yukseklik}: eleştiri, paketler, değer tablosu, kapsam, modüller, taşma yok, metin ≥ 14 px`, async ({ page }) => {
+  test(`fiyatlandırma ${genislik}×${yukseklik}: yalnız fiyat tablosu (sorular, paketler, değer tablosu, ek modüller), taşma yok, metin ≥ 14 px`, async ({ page }) => {
     await page.setViewportSize({ width: genislik, height: yukseklik });
     await page.goto('pricing/');
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fiyatlandırma');
-
-    await expect(page.locator('.pz-degisim')).toHaveCount(DEGISIMLER.length);
-    await expect(page.locator('.pz-elestiri')).toHaveCount(ELESTIRILER.length);
-    // Her eleştiride üç alan var: bugün, neden önemli ve öneri.
-    await expect(page.locator('.pz-elestiri .pz-alan')).toHaveCount(ELESTIRILER.length * 3);
+    // Sayfada yalnız fiyat tablosu durur. Karar soruları fiyat tablosunun üstündedir (kullanıcı isteği 8 Aralık 2026 Salı).
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['kararlar', 'paketler', 'deger']);
+    await expect(page.locator('.pz-giris, .pz-degisim, .pz-elestiri, #bugun, #deneme, #kaynaklar, .pz-modul, .pz-ilkeler, .pz-ilgili, nav.bolum-dizini, #kapsam, .pz-kapsam')).toHaveCount(0);
+    await expect(page.locator('#kararlar .pz-kural')).toHaveCount(KARARLAR.length);
 
     // Üç ücretli paket kartı. Ücretsiz paket kartların önündeki şerittir ve karşılaştırmaya girmez.
     const paketlerListesi = page.locator('#paketler .pz-paket');
@@ -59,47 +76,41 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     const ucretsiz = page.locator('#paketler #oneri-ucretsiz.pz-baslangic');
     await expect(ucretsiz.locator('.pz-paket-ad')).toHaveText('Ücretsiz');
     await expect(ucretsiz.locator('.pz-paket-tutar')).toHaveText('0 €');
-    // Paket değer tablosu: her değer grubu bir tablodur.
+    // Paket değer tablosu: her değer grubu bir tablodur. Ek modüller tablonun son parçasıdır.
     await expect(page.locator('#deger .pz-deger-grup')).toHaveCount(DEGER_GRUPLARI.length);
+    await expect(page.locator('#deger .pz-notlar')).toContainText(DEGER_TABLOSU_NOTU);
+    await expect(page.locator('#deger-ek-moduller')).toHaveCount(1);
 
-    await expect(page.locator('.pz-kapsam .table-block')).toHaveCount(KAPSAM.length);
-    await expect(page.locator('.pz-modul')).toHaveCount(EK_MODULLER.length);
-    await expect(page.locator('#kararlar .pz-kural')).toHaveCount(KARARLAR.length);
-    await expect(page.locator('#kapsam .pz-notlar')).toContainText(KOTA_NOTU);
-    await expect(page.locator('.pz-giris')).toContainText(SAYFA_NOTU);
-    // Dar ekranda bugünkü planlar kayıt listesidir. Kayıt başlıkları paket adlarıdır.
-    if (genislik < 768) for (const p of CANLI_PAKETLER) await expect(page.locator('#bugun .table-block[data-kabuk="kayit"]')).toContainText(p.ad);
-
-    const olcum = await page.evaluate(() => ({
-      tasma: document.documentElement.scrollWidth - innerWidth,
-      kucuk: [...document.querySelectorAll<HTMLElement>('.pz-sayfa *')]
-        .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) && e.getClientRects().length)
-        .filter((e) => parseFloat(getComputedStyle(e).fontSize) < 14 || Number(getComputedStyle(e).fontWeight) < 300)
-        .map((e) => e.className || e.tagName),
-      // Tablo 48em’den geniş kapsayıcıda kendi kutusunda kayar (ui.tsx useKabuk). Kutunun içi sayılmaz.
-      disari: [...document.querySelectorAll<HTMLElement>('.pz-sayfa *')]
-        .filter((e) => !e.parentElement?.closest('.table-scroll') && e.getBoundingClientRect().right > innerWidth + 1)
-        .map((e) => e.className || e.tagName),
-      metin: document.querySelector<HTMLElement>('.pz-sayfa')!.textContent ?? '',
-      // Değer tablosu bölümü de taşmaz: tablo kendi kutusunda kayar ya da dar ekranda kayıt listesidir.
-      deger: (() => {
-        const d = document.querySelector<HTMLElement>('#deger')!;
-        const r = d.getBoundingClientRect();
-        return {
-          tasma: d.scrollWidth - d.clientWidth,
-          sag: r.right - innerWidth,
-          disari: [...d.querySelectorAll<HTMLElement>('*')]
-            .filter((e) => !e.parentElement?.closest('.table-scroll') && e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1)
-            .map((e) => e.className || e.tagName),
-        };
-      })(),
-    }));
+    const olcum = await page.evaluate(OLC);
     expect(olcum.tasma).toBeLessThanOrEqual(0);
     expect(olcum.disari).toEqual([]);
     expect(olcum.kucuk).toEqual([]);
-    expect(olcum.deger.tasma).toBeLessThanOrEqual(1);
-    expect(olcum.deger.sag).toBeLessThanOrEqual(1);
-    expect(olcum.deger.disari).toEqual([]);
+    expect(olcum.metin).not.toMatch(/[;—]/);
+    expect(olcum.metin).not.toMatch(/\d{1,2}\.\d{1,2}\.\d{4}/);
+  });
+
+  test(`gerekçe ${genislik}×${yukseklik}: öz, bugünkü planlar, eleştiri, deneme, ek modüller, ilkeler, kaynaklar, taşma yok, metin ≥ 14 px`, async ({ page }) => {
+    await page.setViewportSize({ width: genislik, height: yukseklik });
+    await page.goto('gerekce/');
+    await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fiyatlandırma gerekçesi');
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['bugun', 'elestiri', 'deneme', 'ek-moduller', 'ilkeler', 'kaynaklar']);
+    await expect(page.locator('.pz-giris')).toContainText(SAYFA_NOTU);
+    await expect(page.locator('.pz-degisim')).toHaveCount(DEGISIMLER.length);
+    await expect(page.locator('#bugun .pz-notlar')).toContainText(KOTA_NOTU);
+    await expect(page.locator('.pz-elestiri')).toHaveCount(ELESTIRILER.length);
+    // Her eleştiride üç alan var: bugün, neden önemli ve öneri.
+    await expect(page.locator('.pz-elestiri .pz-alan')).toHaveCount(ELESTIRILER.length * 3);
+    await expect(page.locator('.pz-modul')).toHaveCount(EK_MODULLER.length);
+    await expect(page.locator('ul.pz-ilkeler li.pz-ilke')).toHaveCount(SUNUM_ILKELERI.length);
+    await expect(page.locator('#kararlar, .pz-paket, .pz-deger-grup')).toHaveCount(0);
+    // Dar ekranda bugünkü planlar kayıt listesidir. Kayıt başlıkları paket adlarıdır.
+    if (genislik < 768) for (const p of CANLI_PAKETLER) await expect(page.locator('#bugun .table-block[data-kabuk="kayit"]')).toContainText(p.ad);
+
+    const olcum = await page.evaluate(OLC);
+    expect(olcum.tasma).toBeLessThanOrEqual(0);
+    expect(olcum.disari).toEqual([]);
+    expect(olcum.kucuk).toEqual([]);
     expect(olcum.metin).not.toMatch(/[;—]/);
     expect(olcum.metin).toContain('12 Kasım 2026');
     expect(olcum.metin).not.toMatch(/\d{1,2}\.\d{1,2}\.\d{4}/);
@@ -108,11 +119,13 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
 
 test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tablosundan gelir', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('pricing/');
+  await page.goto('gerekce/');
   await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
   const bugun = page.locator('#bugun table');
   await expect(bugun.locator('tbody tr')).toHaveCount(CANLI_PAKETLER.length);
   for (const p of CANLI_PAKETLER) await expect(bugun).toContainText(p.ad);
+  await page.goto('pricing/');
+  await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
   // Önerilen Basic ve Platinium fiyatı fiyat tablosundaki fiyattır (fiyat kuralı, 2026-11-10).
   const tablo = paketler(DEFAULT_PARAMS);
   const fiyat = (id: string) => `${tablo.find((p) => p.id === id)!.aylikEur!.toLocaleString('tr-TR')} €`;
@@ -132,9 +145,10 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
   expect(tutarlar.length).toBeGreaterThan(3);
   for (const t of tutarlar) expect(izinli.has(t), `${t} €`).toBe(true);
   await expect(page.locator('#paketler')).toContainText(FIYAT_TABLOSU_NOTU);
-  // Kapsam tablosunda bugünden farklı hücre etiketlidir: Basic ve Platinium’da teklif yanıtı yenidir.
-  const yanit = page.locator('#kapsam table tbody tr', { hasText: 'Teklif isteğine yanıt (aylık)' });
-  await expect(yanit.locator('.chip', { hasText: 'Yeni' })).toHaveCount(2);
+  // Teklif yanıt kotası fiyat tablosunun satırındadır: Basic ayda 20, Platinium ayda 40 yanıt verir.
+  const yanit = page.locator('#deger-grup-talep table tbody tr', { hasText: 'Teklif isteğine yanıt' });
+  await expect(yanit).toContainText(`ayda ${ONERI_SAYILARI.standartYanit}`);
+  await expect(yanit).toContainText(`ayda ${ONERI_SAYILARI.proYanit}`);
 });
 
 /**
@@ -144,10 +158,13 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
  */
 test('fiyatlandırma: 13 Kasım 2026 kararlarına uyar', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('pricing/');
-  await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
-  // Sayfa başı da denetlenir: amaç cümlesi yeni ad önermez.
-  const metin = (await page.locator('main').textContent()) ?? '';
+  let metin = '';
+  for (const yol of ['pricing/', 'gerekce/']) {
+    await page.goto(yol);
+    await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
+    // Sayfa başı da denetlenir: amaç cümlesi yeni ad önermez.
+    metin += (await page.locator('main').textContent()) ?? '';
+  }
   expect(metin).not.toMatch(/[Yy]eni paket adlar|Bugünkü adı/);
   // Başka platformların ürün adları (Maximiser Pro, Advertising Pro, Airtable’ın Pro paketi) bu kuralın dışındadır.
   expect(metin).not.toMatch(/\b(Standart|Kurumsal) paket|(?<!(Maximiser|Advertising|gün) )\bPro paket|Standart ve Pro|Standart, Pro|Ücretsiz, Standart/);
@@ -165,9 +182,33 @@ test('fiyatlandırma: 13 Kasım 2026 kararlarına uyar', async ({ page }) => {
   expect(DEGISIMLER.map((d) => d.id)).not.toContain('ad');
 });
 
-test('fiyatlandırma: ek modüllerin hazırlığı gelir modelleriyle aynı, kaynak bağlantıları dış adrese yeni sekmede', async ({ page }) => {
+test('fiyatlandırma: ek modüller fiyat tablosunda, paket ve hazırlık veriden gelir, ayrıntı gerekçe sayfasında', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('pricing/');
+  await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
+  const satirlar = page.locator('#deger-ek-moduller tbody tr');
+  await expect(satirlar).toHaveCount(EK_MODULLER.length);
+  for (const [i, m] of EK_MODULLER.entries()) {
+    const satir = satirlar.nth(i);
+    await expect(satir.getByRole('button', { name: `${m.ad}: ne verir`, exact: true })).toHaveCount(1);
+    const hucreler = await satir.locator('td').allInnerTexts();
+    // Sütunlar: Basic, Platinium, Enterprise ve Durum.
+    expect(hucreler.slice(0, 3).map((t) => t.trim()), m.id).toEqual(UCRETLI_PAKETLER.map((p) => (ekModulPaketleri(m).includes(p) ? 'Eklenebilir' : 'Yok')));
+    await expect(satir.locator('.chip.pz-cip[data-hazirlik]')).toHaveText(DEGER_HAZIRLIK_ADI[m.model.hazirlik]);
+  }
+  await expect(page.locator('#deger-ek-moduller a.pz-gerekce-bag')).toHaveAttribute('href', '/19ekim/gerekce/#ek-moduller');
+  await expect(page.locator('#deger a.pz-gerekce-bag[href="/19ekim/gerekce/"]')).toHaveCount(1);
+  // İpucu modülün ne verdiğini ve fiyat birimini yazar.
+  const m0 = EK_MODULLER[0];
+  await satirlar.first().getByRole('button', { name: `${m0.ad}: ne verir`, exact: true }).click();
+  const panel = page.locator('.pz-ipucu-panel:visible');
+  await expect(panel).toContainText(m0.verir);
+  await expect(panel).toContainText(m0.birim);
+});
+
+test('gerekçe: ek modüllerin hazırlığı gelir modelleriyle aynı, kaynak bağlantıları dış adrese yeni sekmede', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('gerekce/');
   await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
   for (const m of EK_MODULLER) {
     // Hazırlık gelir modellerindeki kayıttan gelir: sayfanın kendi verisiyle değil, kaynak kayıtla karşılaştırılır.
@@ -197,10 +238,21 @@ test('fiyatlandırma: menüde Pazarlama grubunda, hizmetlerden sonra ve yeni iş
   await expect(menu).toBeVisible();
   const ogeler = await menu.getByRole('menuitem').allInnerTexts();
   expect(ogeler.indexOf('Fiyatlandırma')).toBe(ogeler.indexOf('Hizmetler') + 1);
-  const oge = menu.getByRole('menuitem', { name: /Fiyatlandırma/ });
+  const oge = menu.getByRole('menuitem').and(menu.locator('a[href="/19ekim/pricing/"]'));
   await expect(oge).toHaveAttribute('aria-current', 'page');
   await expect(oge).toHaveAttribute('href', '/19ekim/pricing/');
   await expect(oge.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(1);
+  // Gerekçe sayfası Fiyatlandırma’dan hemen sonra gelir (8 Aralık 2026 Salı).
+  expect(ogeler.findIndex((t) => t.startsWith('Fiyatlandırma gerekçesi'))).toBe(ogeler.indexOf('Fiyatlandırma') + 1);
+  await expect(menu.getByRole('menuitem', { name: /Fiyatlandırma gerekçesi/ })).toHaveAttribute('href', '/19ekim/gerekce/');
+});
+
+test('fiyatlandırma veri: ek modülün eklenebildiği paketler metinden doğru çıkar', () => {
+  const bul = (metin: string) => EK_MODULLER.find((m) => m.paketler === metin)!;
+  expect(ekModulPaketleri(bul('Bütün paketler'))).toEqual(['standart', 'pro', 'kurumsal']);
+  expect(ekModulPaketleri(bul('Yalnız Enterprise'))).toEqual(['kurumsal']);
+  expect(ekModulPaketleri(bul('Basic ve Platinium'))).toEqual(['standart', 'pro']);
+  for (const m of EK_MODULLER) expect(ekModulPaketleri(m).length, m.id).toBeGreaterThan(0);
 });
 
 test('fiyatlandırma: sayıdan sonraki ek ve açıklama çelişkisi örnek veriyle doğru çalışır', () => {

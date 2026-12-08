@@ -69,9 +69,10 @@ test('yeni rehber öğesinin noktası yeşil yanıp söner ve ekran okuyucu “Y
   await page.goto('');
   const menu = await pazarlamaMenusu(page);
   // Menü öğelerinin metni değişmez. “Yeni” bilgisi noktanın erişilebilir adıdır.
-  await expect(menu.getByRole('menuitem')).toHaveText(['MLM (çok katmanlı pazarlama)', 'Satış ortaklığı', 'Değer önerisi', 'Hizmetler', 'Fiyatlandırma', 'Gelir modelleri', 'Küresel pazaryerleri', 'Oyunlaştırma', 'Yeni kayıtlar', 'Çalışma rehberleri']);
-  // Pazarlama menüsünde dört yeni öğe var: Hizmetler, Fiyatlandırma, Küresel pazaryerleri (2026-11-12) ve Çalışma rehberleri.
-  await expect(menu.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(4);
+  await expect(menu.getByRole('menuitem')).toHaveText(['MLM (çok katmanlı pazarlama)', 'Satış ortaklığı', 'Değer önerisi', 'Hizmetler', 'Fiyatlandırma', 'Fiyatlandırma gerekçesi', 'Gelir modelleri', 'Küresel pazaryerleri', 'Oyunlaştırma', 'Yeni kayıtlar', 'Çalışma rehberleri']);
+  // Pazarlama menüsünde beş yeni öğe var: Hizmetler, Fiyatlandırma, Küresel pazaryerleri (2026-11-12), Çalışma rehberleri
+  // ve Fiyatlandırma gerekçesi (8 Aralık 2026 Salı).
+  await expect(menu.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(5);
   const yeni = menu.getByRole('menuitem', { name: /Çalışma rehberleri/ });
   await expect(yeni.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(1);
   const nokta = yeni.locator('.navmenu-bullet');
@@ -117,7 +118,7 @@ test('dar ekran menüsünde de yeni nokta yanıp söner', async ({ page }) => {
   await page.getByRole('button', { name: 'Menü', exact: true }).click();
   const cekmece = page.getByRole('dialog', { name: 'Menü' });
   await expect(cekmece).toBeVisible();
-  await expect(cekmece.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(4);
+  await expect(cekmece.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(5);
   const yeni = cekmece.getByRole('link', { name: /Çalışma rehberleri/ });
   await expect(yeni.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(1);
   const nokta = yeni.locator('.navmenu-bullet');
