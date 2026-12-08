@@ -12,6 +12,7 @@ import {
   DENEME_ONERI,
   ELESTIRILER,
   EK_MODULLER,
+  KARARLAR,
   KAYNAK_GRUPLARI,
   KOTA_NOTU,
   MODUL_KURALI,
@@ -39,6 +40,7 @@ const BOLUMLER = [
   { id: 'deneme', baslik: 'Deneme ve ödeme duvarı' },
   { id: 'ek-moduller', baslik: 'Ek modüllerin ayrıntısı' },
   { id: 'ilkeler', baslik: 'Tablonun dayandığı sunum ilkeleri' },
+  { id: 'kararlar', baslik: 'Verilen kararlar' },
   { id: 'denetim', baslik: 'Denetim bulguları' },
   { id: 'kaynaklar', baslik: 'Kaynaklar' },
 ];
@@ -288,7 +290,20 @@ function Icerik() {
           </ul>
         </Section>
 
-        <Section id="denetim" index={6} title={BOLUMLER[5].baslik} desc={DENETIM_NOTU} dizin>
+        <Section id="kararlar" index={6} title={BOLUMLER[5].baslik} desc="Fiyatlandırma sayfasındaki karar soruları 8 Aralık 2026 Salı günü cevaplandı. Fiyat tablosu bu cevaplara göre güncellendi." dizin>
+          <ol className="pz-kurallar" aria-label="Verilen kararlar">
+            {KARARLAR.map((k) => (
+              <li key={k.id} className="pz-kural" id={`karar-${k.id}`}>
+                <div>
+                  <h3 className="pz-kural-ad">{k.soru}</h3>
+                  <p className="pz-kural-metin">{k.cevap}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="denetim" index={7} title={BOLUMLER[6].baslik} desc={DENETIM_NOTU} dizin>
           <ul className="pz-ilkeler pz-bulgular">
             {DENETIM_BULGULARI.map((b) => (
               <li key={b.id} className="pz-ilke" id={`bulgu-${b.id}`} data-durum={b.durum}>
@@ -302,8 +317,8 @@ function Icerik() {
 
         <Section
           id="kaynaklar"
-          index={7}
-          title={BOLUMLER[6].baslik}
+          index={8}
+          title={BOLUMLER[7].baslik}
           desc="Fiyatlandırma ve gerekçe sayfalarındaki fiyatlar 12 Kasım 2026 Perşembe günü aşağıdaki sayfalardan okundu. Fiyatlar okunduğu güne aittir ve değişebilir."
           dizin
         >

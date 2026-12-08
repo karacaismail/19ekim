@@ -65,9 +65,10 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fiyatlandırma');
     // Sayfada yalnız fiyat tablosu durur. Karar soruları fiyat tablosunun üstündedir (kullanıcı isteği 8 Aralık 2026 Salı).
-    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['paketler', 'deger', 'kararlar']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['paketler', 'deger']);
     await expect(page.locator('.pz-giris, .pz-degisim, .pz-elestiri, #bugun, #deneme, #kaynaklar, .pz-modul, .pz-ilkeler, .pz-ilgili, nav.bolum-dizini, #kapsam, .pz-kapsam')).toHaveCount(0);
-    await expect(page.locator('#kararlar .pz-kural')).toHaveCount(KARARLAR.length);
+    // Kullanıcı isteği 8 Aralık 2026 Salı: karar soruları cevaplandı ve sayfadan kalktı.
+    await expect(page.locator('#kararlar')).toHaveCount(0);
 
     // Üç ücretli paket kartı. Ücretsiz paket kartların önündeki şerittir ve karşılaştırmaya girmez.
     const paketlerListesi = page.locator('#paketler .pz-paket');
@@ -94,7 +95,7 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     await page.goto('gerekce/');
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fiyatlandırma gerekçesi');
-    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['bugun', 'elestiri', 'deneme', 'ek-moduller', 'ilkeler', 'denetim', 'kaynaklar']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['bugun', 'elestiri', 'deneme', 'ek-moduller', 'ilkeler', 'kararlar', 'denetim', 'kaynaklar']);
     await expect(page.locator('.pz-giris')).toContainText(SAYFA_NOTU);
     await expect(page.locator('.pz-degisim')).toHaveCount(DEGISIMLER.length);
     await expect(page.locator('#bugun .pz-notlar')).toContainText(KOTA_NOTU);
@@ -103,7 +104,9 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     await expect(page.locator('.pz-elestiri .pz-alan')).toHaveCount(ELESTIRILER.length * 3);
     await expect(page.locator('.pz-modul')).toHaveCount(EK_MODULLER.length);
     await expect(page.locator('ul.pz-ilkeler li.pz-ilke')).toHaveCount(SUNUM_ILKELERI.length);
-    await expect(page.locator('#kararlar, .pz-paket, .pz-deger-grup')).toHaveCount(0);
+    await expect(page.locator('#kararlar .pz-kural')).toHaveCount(KARARLAR.length);
+    for (const k of KARARLAR) await expect(page.locator(`#karar-${k.id}`)).toContainText(k.cevap);
+    await expect(page.locator('.pz-paket, .pz-deger-grup')).toHaveCount(0);
     // Dar ekranda bugünkü planlar kayıt listesidir. Kayıt başlıkları paket adlarıdır.
     if (genislik < 768) for (const p of CANLI_PAKETLER) await expect(page.locator('#bugun .table-block[data-kabuk="kayit"]')).toContainText(p.ad);
 

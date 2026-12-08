@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { AppFrame } from '../components/AppFrame';
 import { Ipucu } from '../components/Ipucu';
 import { PageHeader } from '../components/PageHeader';
-import { DataTable, Section, type Column } from '../components/ui';
-import { EK_MODULLER, FIYAT_TABLOSU_NOTU, KARARLAR, MODUL_KURALI, ONERI_PAKETLERI, type EkModul, type OneriPaketId } from '../data/fiyatlandirma';
+import { DataTable, type Column } from '../components/ui';
+import { EK_MODULLER, FIYAT_TABLOSU_NOTU, MODUL_KURALI, ONERI_PAKETLERI, type EkModul, type OneriPaketId } from '../data/fiyatlandirma';
 import { CRM_EKI_AYLIK_EUR, ILK_FIYAT_EUR, UCRETSIZ_SINIRLAR, eur } from '../data/gelirModelleri';
 import { OKUNDU } from '../data/hizmetler';
 import {
@@ -37,11 +37,10 @@ import '../styles/pazar.css';
  */
 
 // Sayfada yalnız fiyat tablosu durur (kullanıcı isteği 8 Aralık 2026 Salı): paketler ve değer tablosu (ek modüller dahil)
-// başlıksız ve açıklamasız durur. Karar soruları en alttadır. Gerekçe ayrı sayfadadır (`GerekcePage.tsx`, `/gerekce/`).
+// başlıksız ve açıklamasız durur. Karar soruları cevaplandı (8 Aralık 2026 Salı), cevaplar gerekçe sayfasındadır. Gerekçe ayrı sayfadadır (`GerekcePage.tsx`, `/gerekce/`).
 const BOLUMLER = [
   { id: 'paketler', baslik: 'Önerilen paketler' },
   { id: 'deger', baslik: 'Paket değer tablosu' },
-  { id: 'kararlar', baslik: 'Karar bekleyen sorular' },
 ];
 
 
@@ -473,20 +472,6 @@ function Icerik() {
         <section className="section" id="deger" data-basliksiz="" aria-label={BOLUMLER[1].baslik}>
           <DegerTablosu />
         </section>
-
-        {/* Kullanıcı isteği 8 Aralık 2026 Salı: karar bekleyen sorular fiyat tablosunun bitiminde, sayfanın en altında durur. */}
-        <Section id="kararlar" title={BOLUMLER[2].baslik} desc="Fiyat tablosu uygulanmadan önce bu soruların cevabı gerekir. Her sorunun yanında önerimiz yazar.">
-          <ol className="pz-kurallar" aria-label="Karar bekleyen sorular">
-            {KARARLAR.map((k) => (
-              <li key={k.id} className="pz-kural" id={`karar-${k.id}`}>
-                <div>
-                  <h3 className="pz-kural-ad">{k.soru}</h3>
-                  <p className="pz-kural-metin">{k.oneri}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Section>
 
       </div>
     </>

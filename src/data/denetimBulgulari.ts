@@ -36,13 +36,13 @@ export const DENETIM_BULGULARI: DenetimBulgusu[] = [
     ad: 'Ekip hizmeti ile kadro takvimi',
     durum: 'duzeltildi',
     metin:
-      'Talep toplayan ekip, hesap yöneticisi, büyüme görüşmesi ve kurulum artık “Planlanan” yazar. Rolün kadroya giriş ayı satırın nedeninde durur. Paket kartlarındaki ekip sözleri kadrodaki rollere indirildi.',
+      'Önce bu hizmetler “Planlanan” yazıldı. 8 Aralık 2026 Salı kararıyla roller kadroya girdi. Hizmetler yeniden “Ekip hizmeti” yazar ve söz olarak verilir.',
   },
   {
     id: 'kurulum',
     ad: 'Kurulum kartta kesin söz gibiydi',
     durum: 'duzeltildi',
-    metin: 'Kurulum satırı “karar bekliyor” ve “Planlanan” yazar. Platinium kartının öne çıkanlarından çıkarıldı.',
+    metin: 'Karar verildi: kurulum Platinium paketin içindedir. Basic pakette ilk 20 ürün ücretsiz yüklenir, tam kurulum ek hizmettir.',
   },
   {
     id: 'alt-kullanici',
@@ -56,7 +56,7 @@ export const DENETIM_BULGULARI: DenetimBulgusu[] = [
     ad: 'Aylık teklif yanıtı sınırı',
     durum: 'acik',
     metin:
-      'Yanıt hakkı yazılımda çalışır. Aylık 20 ve 40 yanıt sınırı ise henüz sayılmaz. Satıcı söz verilenden az almaz. Sayaç yazılımcının işidir.',
+      'Yanıt hakkı yazılımda çalışır. Aylık 10 ve 40 yanıt sınırı ise henüz sayılmaz. Satıcı söz verilenden az almaz. Sayaç yazılımcının işidir.',
   },
   {
     id: 'depolama',
@@ -75,7 +75,7 @@ export const DENETIM_BULGULARI: DenetimBulgusu[] = [
     ad: 'Deneme önerisi ile ücretsiz süre kuralı',
     durum: 'acik',
     metin:
-      'Karar sorusu 14 günlük deneme önerir. Onboarding kuralı ise ücretsiz süreyi kapatır. Karar sorusuna bu çelişkinin notu eklendi. Deneme bitince beden ve renkli ürünün durumu da karar ister.',
+      'Karar verildi: deneme kalır, faydaları sınırlıdır. Deneme bitince satıcı Ücretsiz pakete iner. Deneme bitince beden ve renkli ürünün durumu hâlâ karar ister.',
   },
   {
     id: 'crm',

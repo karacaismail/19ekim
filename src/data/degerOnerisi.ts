@@ -190,7 +190,7 @@ export const KATEGORILER: Kategori[] = [
       },
       {
         no: 7,
-        soz: `Paketi ${CANLI_DENEME_GUN} gün ücretsiz deneyin. Sonra ${BASIC_PAKET.ad} paket için ayda ${BASIC_AYLIK} ödersiniz. Satışlarınızdan komisyon almayız.`,
+        soz: `Paketi ${CANLI_DENEME_GUN} gün sınırlı olarak ücretsiz deneyin. Deneme bitince Ücretsiz pakette kalırsınız. Teklif vermek için ${BASIC_PAKET.ad} paket ayda ${BASIC_AYLIK} tutar. Satışlarınızdan komisyon almayız.`,
         persona: ['P5', 'P1'],
         sikinti: 'Sabit gider korkusu',
         platform: 'Deneme süresini ve aylık ücreti açıkça yazmalı. Ücretsiz paket açılınca satıcı ücretsiz başlayabilir.',
@@ -336,7 +336,7 @@ export const KATEGORILER: Kategori[] = [
       },
       {
         no: 20,
-        soz: `Ürünlerinizin fotoğrafını ekibimiz dükkânınızda çeksin, mağazanızı bir günde açalım. Bu hizmet bir kez ${KURULUM} tutar.`,
+        soz: `Ürünlerinizin fotoğrafını ekibimiz dükkânınızda çeksin, mağazanızı bir günde açalım. Platinium pakette bu hizmet pakete dahildir. ${BASIC_PAKET.ad} pakette ilk 20 ürün ücretsizdir, tam kurulum bir kez ${KURULUM} tutar.`,
         persona: ['P1', 'P5'],
         sikinti: 'Zaman ve dijital beceri eksikliği',
         platform: 'Dükkânda mağaza kuran bir saha ekibi kurmalı. İçeriği dolu mağaza alıcıyı çeker.',

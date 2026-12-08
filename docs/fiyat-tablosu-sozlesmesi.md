@@ -80,9 +80,9 @@ Fiyatlandırma’dan hemen sonra).
 
 ### `/pricing/`
 
-- `.pz-sayfa` içinde yalnız üç bölüm vardır, sırasıyla `section#paketler`, `section#deger` ve `section#kararlar`
-  (kullanıcı isteği 8 Aralık 2026 Salı). `#paketler` ve `#deger` bölüm başlığı, numarası ve açıklaması olmadan durur
-  (`aria-label` ve `data-basliksiz` taşır, iskelet testi bu bölümleri başlık ölçüsünden ayırır). Karar bekleyen sorular (`.pz-kural` × KARARLAR) fiyat tablosunun bitiminde, en alttadır. Sayfada
+- `.pz-sayfa` içinde yalnız iki bölüm vardır, sırasıyla `section#paketler` ve `section#deger` (kullanıcı isteği
+  8 Aralık 2026 Salı). Karar soruları cevaplandı ve sayfadan kalktı, cevaplar gerekçe sayfasında `#kararlar` bölümündedir. `#paketler` ve `#deger` bölüm başlığı, numarası ve açıklaması olmadan durur
+  (`aria-label` ve `data-basliksiz` taşır, iskelet testi bu bölümleri başlık ölçüsünden ayırır). Sayfada
   `.pz-giris`, `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler`, `.pz-ilgili`
   ve bölüm dizini yoktur.
 - `#paketler` değişmez (başlangıç şeridi, üç kart, `FIYAT_TABLOSU_NOTU`).
@@ -107,8 +107,7 @@ Fiyatlandırma’dan hemen sonra).
 - Bölümler sırasıyla: `bugun` (bugünkü planlar tablosu, `#bugun .pz-notlar` içinde `KOTA_NOTU`), `elestiri`
   (`.pz-elestiri` × ELESTIRILER, her birinde 3 `.pz-alan`), `deneme`, `ek-moduller` (`.pz-modul#modul-{id}` kartları:
   `.pz-modul-ust .chip` = `HAZIRLIK_ADI`, `.pz-modul-bag` gelir modeli bağlantısı, küresel örnekler ve kaynakları),
-  `ilkeler` (`ul.pz-ilkeler li.pz-ilke#ilke-{id}` × SUNUM_ILKELERI), `denetim` (`ul.pz-ilkeler.pz-bulgular
+  `ilkeler` (`ul.pz-ilkeler li.pz-ilke#ilke-{id}` × SUNUM_ILKELERI), `kararlar` (`ol.pz-kurallar li.pz-kural#karar-{id}` × KARARLAR: soru ve `cevap`), `denetim` (`ul.pz-ilkeler.pz-bulgular
   li.pz-ilke#bulgu-{id}[data-durum]` × DENETIM_BULGULARI, `src/data/denetimBulgulari.ts`) ve `kaynaklar`. İlgili sayfalar listesi
-  (`ul.pz-ilgili`) kaynaklardan önce, ilkeler bölümünün sonundadır. Karar soruları bu sayfada değil, fiyatlandırma
-  sayfasının başındadır.
+  (`ul.pz-ilgili`) kaynaklardan önce, ilkeler bölümünün sonundadır. Karar soruları ve cevapları bu sayfadadır.
 - Sayfa metninde “12 Kasım 2026” geçer. Dış bağlantılar yeni sekmede açılır (`target="_blank"`, `rel` içinde `noopener`).
