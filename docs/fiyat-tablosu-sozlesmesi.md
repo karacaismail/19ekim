@@ -79,9 +79,10 @@ Fiyatlandırma’dan hemen sonra).
 
 ### `/pricing/`
 
-- `.pz-sayfa` içinde yalnız iki bölüm vardır: `section#paketler` (1) ve `section#deger` (2). Sayfada `.pz-giris`,
-  `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kararlar`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler` ve bölüm
-  dizini yoktur.
+- `.pz-sayfa` içinde yalnız üç bölüm vardır: `section#kararlar` (1, karar bekleyen sorular fiyat tablosunun üstünde,
+  kullanıcı isteği 8 Aralık 2026 Salı, `.pz-kural` × KARARLAR), `section#paketler` (2) ve `section#deger` (3). Sayfada
+  `.pz-giris`, `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler`, `.pz-ilgili`
+  ve bölüm dizini yoktur.
 - `#paketler` değişmez (başlangıç şeridi, üç kart, `FIYAT_TABLOSU_NOTU`).
 - `#deger` içinde notlar (`DEGER_TABLOSU_NOTU`), lejantlar ve altı `.pz-deger-grup` durur. Grupların ardından
   `div.pz-ek-moduller#deger-ek-moduller` gelir. Bu blokta başlık “Paket dışı ek modüller” ve bir `DataTable`
@@ -102,6 +103,7 @@ Fiyatlandırma’dan hemen sonra).
 - Bölümler sırasıyla: `bugun` (bugünkü planlar tablosu, `#bugun .pz-notlar` içinde `KOTA_NOTU`), `elestiri`
   (`.pz-elestiri` × ELESTIRILER, her birinde 3 `.pz-alan`), `deneme`, `ek-moduller` (`.pz-modul#modul-{id}` kartları:
   `.pz-modul-ust .chip` = `HAZIRLIK_ADI`, `.pz-modul-bag` gelir modeli bağlantısı, küresel örnekler ve kaynakları),
-  `ilkeler` (`ul.pz-ilkeler li.pz-ilke#ilke-{id}` × SUNUM_ILKELERI), `kararlar` (`.pz-kural` × KARARLAR) ve
-  `kaynaklar`.
+  `ilkeler` (`ul.pz-ilkeler li.pz-ilke#ilke-{id}` × SUNUM_ILKELERI) ve `kaynaklar`. İlgili sayfalar listesi
+  (`ul.pz-ilgili`) kaynaklardan önce, ilkeler bölümünün sonundadır. Karar soruları bu sayfada değil, fiyatlandırma
+  sayfasının başındadır.
 - Sayfa metninde “12 Kasım 2026” geçer. Dış bağlantılar yeni sekmede açılır (`target="_blank"`, `rel` içinde `noopener`).
