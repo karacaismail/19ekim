@@ -1103,6 +1103,22 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     tip denetimi, UI kapısı ve derleme çalışır. `main`'e birleşince site testleri beklemeden yayınlanır. Tarayıcı testleri
     yalnız iş akışı elle başlatılıp “testler” seçilince çalışır ve yayını durdurmaz. Aynı daldaki yeni çalışma eskisini
     iptal eder. Eski “testsiz” seçeneği kalktı.
+  - Gemini denetimi (kullanıcı isteği 8 Aralık 2026 Salı, “önerilmeyenler dahil, tüm bulguları ekle”): Gemini
+    (Antigravity) fiyat tablosunu tradehub_core sürüm 15 koduyla karşılaştırdı. Her iddia kodda yeniden doğrulandı.
+    - Yeni satırlar: depolama (500 MB, 5 GB, sınırsız), aylık görsel trafiği ve yapay zekâ işlemi, eşleştirme hafızası,
+      görsel işleme ve 90 gün adres koruma, ilan denemesi, canlı mesaj ve randevu, soru ve cevap, toptan sipariş
+      kuralları, koli ve palet sevkiyatı, toptan satış sözleşmesi, kalite belgesi, 14 gün vitrin güvencesi, satıcı
+      paneli, oda ve dernek iş birlikleri. Planlananlar: numune, vadeli satış, kurumsal alıcı uyumu, ilk sipariş
+      teşviki, sektör açılışı, hızlı başlangıç, teklif analizi, çarşı rotası, ortak sepet, toplu tedarik, uyuşmazlık,
+      hesap yöneticisi.
+    - Kararla çelişen 11 madde yeni `karar-disi` grubundadır (“Bilerek vermediğimiz sözler”, hazırlık “Kararla kapalı”).
+      Hücreleri seviye 0 “Verilmez”dir, söz değil sınır yazar.
+    - Rolü kadroya girmemiş ekip hizmeti “Planlanan” yazılır (talep toplayan ekip Ocak 2027, hesap yöneticisi Mart
+      2027, kurulum Şubat 2027). Destek satırı yazılımın ölçtüğü yanıt süresini yazar (8 ve 48 saat, 2 ve 8 saat,
+      30 dakika ve 4 saat, mesai içi). Haftanın her günü ve her saati sözü kaldırıldı.
+    - Tablonun kendi tutarsızlıkları gerekçe sayfasında `#denetim` bölümündedir (`src/data/denetimBulgulari.ts`). Açık
+      kalanlar: alt kullanıcı sayısında canlı ayar ile başlangıç verisi farkı, aylık teklif yanıtı sayacı, deneme
+      önerisi ile ücretsiz süre kuralı ve 14 gün vitrin güvencesi ile ek süre kuralı.
   - Seviye ölçüsünün renkleri (kullanıcı kararı 8 Aralık 2026 Salı): Yok mercan, Temel turuncu, Güçlü misket limonu,
     Tam parlak yeşil. Renkler `tokens.css` içinde `--seviye-yok`, `--seviye-temel`, `--seviye-guclu`, `--seviye-tam`
     tokenlarıdır, açık ve koyu temada ayrı tanımlıdır.

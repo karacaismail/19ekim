@@ -20,6 +20,7 @@ import {
   TL_NOTU,
   type BugunkuSatir,
 } from '../data/fiyatlandirma';
+import { BULGU_DURUMU_ADI, DENETIM_BULGULARI, DENETIM_NOTU } from '../data/denetimBulgulari';
 import { OKUNDU } from '../data/hizmetler';
 import { SUNUM_ILKELERI } from '../data/paketDegeri';
 import { href } from '../lib/paths';
@@ -29,7 +30,7 @@ import '../styles/pazar.css';
  * Fiyatlandırma gerekçesi (kullanıcı isteği 8 Aralık 2026 Salı, adres `/gerekce/`). Fiyatlandırma sayfasında yalnız fiyat
  * tablosu durur. Fiyat tablosuna girmeyen bilgi buradadır: önerinin özü ve bugünle farkı, bugünkü istoc.com fiyat
  * planları, eleştiri, deneme ve ödeme duvarı, ek modüllerin ayrıntısı (örnek hesap, küresel örnekler), tablonun dayandığı
- * sunum ilkeleri ve kaynaklar. Sözleşme `docs/fiyat-tablosu-sozlesmesi.md`, stil `src/styles/pazar.css`.
+ * sunum ilkeleri, denetim bulguları ve kaynaklar. Sözleşme `docs/fiyat-tablosu-sozlesmesi.md`, stil `src/styles/pazar.css`.
  */
 
 const BOLUMLER = [
@@ -38,6 +39,7 @@ const BOLUMLER = [
   { id: 'deneme', baslik: 'Deneme ve ödeme duvarı' },
   { id: 'ek-moduller', baslik: 'Ek modüllerin ayrıntısı' },
   { id: 'ilkeler', baslik: 'Tablonun dayandığı sunum ilkeleri' },
+  { id: 'denetim', baslik: 'Denetim bulguları' },
   { id: 'kaynaklar', baslik: 'Kaynaklar' },
 ];
 
@@ -286,10 +288,22 @@ function Icerik() {
           </ul>
         </Section>
 
+        <Section id="denetim" index={6} title={BOLUMLER[5].baslik} desc={DENETIM_NOTU} dizin>
+          <ul className="pz-ilkeler pz-bulgular">
+            {DENETIM_BULGULARI.map((b) => (
+              <li key={b.id} className="pz-ilke" id={`bulgu-${b.id}`} data-durum={b.durum}>
+                <p className="pz-ilke-ad">{b.ad}</p>
+                <p className="pz-ilke-yazar">{BULGU_DURUMU_ADI[b.durum]}</p>
+                <p className="pz-ilke-metin">{b.metin}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section
           id="kaynaklar"
-          index={6}
-          title={BOLUMLER[5].baslik}
+          index={7}
+          title={BOLUMLER[6].baslik}
           desc="Fiyatlandırma ve gerekçe sayfalarındaki fiyatlar 12 Kasım 2026 Perşembe günü aşağıdaki sayfalardan okundu. Fiyatlar okunduğu güne aittir ve değişebilir."
           dizin
         >

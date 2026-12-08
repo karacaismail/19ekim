@@ -94,7 +94,7 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     await page.goto('gerekce/');
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fiyatlandırma gerekçesi');
-    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['bugun', 'elestiri', 'deneme', 'ek-moduller', 'ilkeler', 'kaynaklar']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['bugun', 'elestiri', 'deneme', 'ek-moduller', 'ilkeler', 'denetim', 'kaynaklar']);
     await expect(page.locator('.pz-giris')).toContainText(SAYFA_NOTU);
     await expect(page.locator('.pz-degisim')).toHaveCount(DEGISIMLER.length);
     await expect(page.locator('#bugun .pz-notlar')).toContainText(KOTA_NOTU);

@@ -26,7 +26,8 @@ tablosunun notundadır. Ücretsiz paketin sınırları başlangıç şeridindedi
 ## `#paketler`
 
 - Ücretsiz paket karşılaştırmaya girmez. `div.pz-baslangic#oneri-ucretsiz` şerididir. Şeritte `.pz-paket-ad` (“Ücretsiz”),
-  `.pz-paket-tutar` (“0 €”), `BASLANGIC.metin`, Ücretsiz paketin maddeleri ve geçiş cümlesi vardır.
+  `.pz-paket-tutar` (“0 €”), `BASLANGIC.metin`, Ücretsiz paketin maddeleri ve geçiş cümlesi vardır. Başlığın yanında
+  `BASLANGIC.hazirlik` hapı (“Hazır değil”) durur: Ücretsiz paket bugün istoc.com’da açılamaz.
 - Üç ücretli paket: `ul.pz-paketler[data-sayi="3"]` > `li.pz-paket#oneri-{standart|pro|kurumsal}[data-seviye="1|2|3"]`.
   - Platinium (`pro`) ortadadır: `data-one` ve `data-edge="top"` taşır. Kartta `span.chip.pz-cip.pz-one-cip` “Önerimiz” yazar.
   - Kart sırası: `.pz-paket-seviye` (“Seviye 2: Büyüme”), `h3.pz-paket-ad`, `.pz-paket-baslik` (kartın `baslik`),
@@ -41,7 +42,7 @@ tablosunun notundadır. Ücretsiz paketin sınırları başlangıç şeridindedi
 ## `#deger`
 
 - Bölüm açıklaması tablonun ne olduğunu söyler. Hemen altında `.pz-notlar` içinde `DEGER_TABLOSU_NOTU` vardır.
-- Lejant: `ul.pz-lejant.pz-hazirlik-lejanti` altı hazırlık hapı (`span.chip.pz-cip[data-hazirlik]`) ve tanımı.
+- Lejant: `ul.pz-lejant.pz-hazirlik-lejanti` yedi hazırlık hapı (altısı ve “Kararla kapalı”, `karar-disi`) (`span.chip.pz-cip[data-hazirlik]`) ve tanımı.
   Seviye lejantı `ul.pz-lejant.pz-seviye-lejanti` 0–3 seviyeyi ölçüyle gösterir.
 - Her grup için `div.pz-deger-grup#deger-grup-{id}`: başlık satırı (`.pz-deger-grup-ust`: grup adı tablo başlığıdır,
   yanında `.pz-deger-soz` grubun sözü ve Kotler düzeyi ipucu düğmesi) ve bir `DataTable` (`id="deger-{grup.id}"`,
@@ -84,7 +85,9 @@ Fiyatlandırma’dan hemen sonra).
   `.pz-giris`, `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler`, `.pz-ilgili`
   ve bölüm dizini yoktur.
 - `#paketler` değişmez (başlangıç şeridi, üç kart, `FIYAT_TABLOSU_NOTU`).
-- `#deger` içinde notlar (`DEGER_TABLOSU_NOTU`), lejantlar ve altı `.pz-deger-grup` durur. Grupların ardından
+- `#deger` içinde notlar (`DEGER_TABLOSU_NOTU`), lejantlar ve yedi `.pz-deger-grup` durur. Yedinci grup
+  `karar-disi` (“Bilerek vermediğimiz sözler”) bağlayıcı kararla verilmeyen maddeleri yazar: her hücre seviye 0
+  “Verilmez”, hazırlık “Kararla kapalı”. Bu grup paketin özellik sayısına girmez. Grupların ardından
   `div.pz-ek-moduller#deger-ek-moduller` gelir. Bu blokta başlık “Paket dışı ek modüller” ve bir `DataTable`
   (`id="deger-ek-moduller-tablo"`) vardır. Satırlar `EK_MODULLER` sırasıyla, `rowKey` = modül kimliği.
   - Sütun `ad`: satır başlığı, `editor: true`, `text` = modül adı. İçerik `button.pz-ipucu-dugme[data-tur="modul"]`,
@@ -103,7 +106,8 @@ Fiyatlandırma’dan hemen sonra).
 - Bölümler sırasıyla: `bugun` (bugünkü planlar tablosu, `#bugun .pz-notlar` içinde `KOTA_NOTU`), `elestiri`
   (`.pz-elestiri` × ELESTIRILER, her birinde 3 `.pz-alan`), `deneme`, `ek-moduller` (`.pz-modul#modul-{id}` kartları:
   `.pz-modul-ust .chip` = `HAZIRLIK_ADI`, `.pz-modul-bag` gelir modeli bağlantısı, küresel örnekler ve kaynakları),
-  `ilkeler` (`ul.pz-ilkeler li.pz-ilke#ilke-{id}` × SUNUM_ILKELERI) ve `kaynaklar`. İlgili sayfalar listesi
+  `ilkeler` (`ul.pz-ilkeler li.pz-ilke#ilke-{id}` × SUNUM_ILKELERI), `denetim` (`ul.pz-ilkeler.pz-bulgular
+  li.pz-ilke#bulgu-{id}[data-durum]` × DENETIM_BULGULARI, `src/data/denetimBulgulari.ts`) ve `kaynaklar`. İlgili sayfalar listesi
   (`ul.pz-ilgili`) kaynaklardan önce, ilkeler bölümünün sonundadır. Karar soruları bu sayfada değil, fiyatlandırma
   sayfasının başındadır.
 - Sayfa metninde “12 Kasım 2026” geçer. Dış bağlantılar yeni sekmede açılır (`target="_blank"`, `rel` içinde `noopener`).

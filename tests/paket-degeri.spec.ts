@@ -298,8 +298,8 @@ test('paket değeri: lejantlarda altı hazırlık ve dört seviye, sunum ilkeler
   await ac(page);
   const hazirlik = page.locator('#deger ul.pz-lejant.pz-hazirlik-lejanti');
   const adlar = Object.entries(DEGER_HAZIRLIK_ADI) as [DegerHazirlik, string][];
-  expect(adlar).toHaveLength(6);
-  await expect(hazirlik.locator('.chip[data-hazirlik]')).toHaveCount(6);
+  expect(adlar).toHaveLength(7);
+  await expect(hazirlik.locator('.chip[data-hazirlik]')).toHaveCount(adlar.length);
   for (const [k, ad] of adlar) {
     await expect(hazirlik).toContainText(ad);
     await expect(hazirlik.locator(`.chip[data-hazirlik="${k}"]`)).toHaveText(ad);
