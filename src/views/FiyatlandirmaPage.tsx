@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { AppFrame } from '../components/AppFrame';
 import { Ipucu } from '../components/Ipucu';
 import { PageHeader } from '../components/PageHeader';
-import { Notlar } from '../components/pazarKit';
 import { DataTable, Section, type Column } from '../components/ui';
 import { EK_MODULLER, FIYAT_TABLOSU_NOTU, KARARLAR, MODUL_KURALI, ONERI_PAKETLERI, type EkModul, type OneriPaketId } from '../data/fiyatlandirma';
 import { CRM_EKI_AYLIK_EUR, ILK_FIYAT_EUR, UCRETSIZ_SINIRLAR, eur } from '../data/gelirModelleri';
@@ -12,9 +11,7 @@ import {
   BASLANGIC,
   DEGER_GRUPLARI,
   DEGER_HAZIRLIK_ADI,
-  DEGER_HAZIRLIK_TANIMI,
   DEGER_SATIRLARI,
-  DEGER_TABLOSU_NOTU,
   DEGER_TURU_ADI,
   PAKET_KARTLARI,
   SEVIYE_ADI,
@@ -39,12 +36,12 @@ import '../styles/pazar.css';
  * sitenin fiyat tablosundan (`paketler(params)`) gelir. Sayfa öneridir. Sözleşme `docs/fiyat-tablosu-sozlesmesi.md`.
  */
 
-// Sayfada yalnız fiyat tablosu durur (kullanıcı isteği 8 Aralık 2026 Salı): karar soruları en üstte, sonra paketler ve değer
-// tablosu (ek modüller dahil). Gerekçe ayrı sayfadadır (`GerekcePage.tsx`, `/gerekce/`).
+// Sayfada yalnız fiyat tablosu durur (kullanıcı isteği 8 Aralık 2026 Salı): paketler ve değer tablosu (ek modüller dahil)
+// başlıksız ve açıklamasız durur. Karar soruları en alttadır. Gerekçe ayrı sayfadadır (`GerekcePage.tsx`, `/gerekce/`).
 const BOLUMLER = [
-  { id: 'kararlar', baslik: 'Karar bekleyen sorular' },
   { id: 'paketler', baslik: 'Önerilen paketler' },
   { id: 'deger', baslik: 'Paket değer tablosu' },
+  { id: 'kararlar', baslik: 'Karar bekleyen sorular' },
 ];
 
 
@@ -82,7 +79,6 @@ function OzellikSayisi({ p }: { p: UcretliPaketId }) {
   );
 }
 const oneriPaketi = (id: OneriPaketId) => ONERI_PAKETLERI.find((p) => p.id === id)!;
-const HAZIRLIKLAR = Object.keys(DEGER_HAZIRLIK_ADI) as DegerHazirlik[];
 const SEVIYELER: Seviye[] = [0, 1, 2, 3];
 
 function HazirlikCipi({ h }: { h: DegerHazirlik }) {
@@ -315,19 +311,7 @@ const degerSutunlari = (grupId: string): Column<DegerSatiri>[] => [
 function DegerTablosu() {
   return (
     <>
-      <Notlar notlar={[DEGER_TABLOSU_NOTU]} />
       <div className="pz-lejantlar">
-        <div className="pz-lejant-blok">
-          <p className="pz-lejant-baslik">Hazırlık</p>
-          <ul className="pz-lejant pz-hazirlik-lejanti" aria-label="Hazırlık etiketleri">
-            {HAZIRLIKLAR.map((h) => (
-              <li key={h}>
-                <HazirlikCipi h={h} />
-                <span>{DEGER_HAZIRLIK_TANIMI[h]}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
         <div className="pz-lejant-blok">
           <p className="pz-lejant-baslik">Seviye</p>
           <ul className="pz-lejant pz-seviye-lejanti" aria-label="Seviye ölçüsü">
@@ -475,7 +459,23 @@ function Icerik() {
         ]}
       />
       <div className="pz-sayfa">
-        <Section id="kararlar" index={1} title={BOLUMLER[0].baslik} desc="Fiyat tablosu uygulanmadan önce bu soruların cevabı gerekir. Her sorunun yanında önerimiz yazar.">
+        {/* Kullanıcı isteği 8 Aralık 2026 Salı: paketler ve değer tablosu bölüm başlığı ve açıklaması olmadan durur. */}
+        <section className="section" id="paketler" aria-label={BOLUMLER[0].baslik}>
+          <Baslangic />
+          <ul className="pz-paketler" data-sayi={UCRETLI_PAKETLER.length}>
+            {UCRETLI_PAKETLER.map((id) => (
+              <PaketKartiOgesi key={id} id={id} />
+            ))}
+          </ul>
+          <p className="pz-not">{FIYAT_TABLOSU_NOTU}</p>
+        </section>
+
+        <section className="section" id="deger" aria-label={BOLUMLER[1].baslik}>
+          <DegerTablosu />
+        </section>
+
+        {/* Kullanıcı isteği 8 Aralık 2026 Salı: karar bekleyen sorular fiyat tablosunun bitiminde, sayfanın en altında durur. */}
+        <Section id="kararlar" title={BOLUMLER[2].baslik} desc="Fiyat tablosu uygulanmadan önce bu soruların cevabı gerekir. Her sorunun yanında önerimiz yazar.">
           <ol className="pz-kurallar" aria-label="Karar bekleyen sorular">
             {KARARLAR.map((k) => (
               <li key={k.id} className="pz-kural" id={`karar-${k.id}`}>
@@ -486,30 +486,6 @@ function Icerik() {
               </li>
             ))}
           </ol>
-        </Section>
-
-        <Section
-          id="paketler"
-          index={2}
-          title={BOLUMLER[1].baslik}
-          desc={`Öneri üç ücretli paket kurar. ${paketAdi('standart')} ve ${paketAdi('pro')} paketlerinin fiyatı sitenin fiyat tablosuyla aynıdır. Ücretsiz paket karşılaştırmaya girmez, giriş kapısıdır. Bu paket 13 Kasım 2026 Cuma günü kararlaştırıldı.`}
-        >
-          <Baslangic />
-          <ul className="pz-paketler" data-sayi={UCRETLI_PAKETLER.length}>
-            {UCRETLI_PAKETLER.map((id) => (
-              <PaketKartiOgesi key={id} id={id} />
-            ))}
-          </ul>
-          <p className="pz-not">{FIYAT_TABLOSU_NOTU}</p>
-        </Section>
-
-        <Section
-          id="deger"
-          index={3}
-          title={BOLUMLER[2].baslik}
-          desc={`Bu tablo üç ücretli paketin satıcıya verdiği değeri ${DEGER_GRUPLARI.length} başlıkta ve ${DEGER_SATIRLARI.length} satırda karşılaştırır. Değer yalnız yazılımdan gelmez. Ekibimizin hizmeti, iş akışı, güvence ve topluluk da pakete girer. Satır adının ya da ipuçlu hücrenin üzerine gelince veya basınca nedeni açılır.`}
-        >
-          <DegerTablosu />
         </Section>
 
       </div>

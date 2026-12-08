@@ -219,14 +219,15 @@ test('paket değeri veri: kapsam tablosunun her satırı fiyat tablosunun içind
 });
 
 /**
- * Kullanıcı istekleri 7 ve 8 Aralık 2026: sayfada yalnız fiyat tablosu durur. Karar soruları fiyat tablosunun üstünde,
- * sonra paket kartları ve değer tablosu (ek modüller dahil) gelir. Gerekçe `/gerekce/` sayfasındadır.
+ * Kullanıcı istekleri 7 ve 8 Aralık 2026: sayfada yalnız fiyat tablosu durur. Paket kartları ve değer tablosu (ek modüller
+ * dahil) başlıksız gelir, karar soruları fiyat tablosunun bitiminde, en alttadır. Gerekçe `/gerekce/` sayfasındadır.
  */
-test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa karar sorularıyla başlar', async ({ page }) => {
+test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa paketlerle başlar, karar soruları en altta', async ({ page }) => {
   await ac(page);
-  expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('kararlar');
+  expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('paketler');
+  await expect(page.locator('#paketler .section-head, #deger .section-head')).toHaveCount(0);
   await expect(page.locator('.pz-giris')).toHaveCount(0);
-  const sira = ['kararlar', 'paketler', 'deger', 'deger-ek-moduller'];
+  const sira = ['paketler', 'deger', 'deger-ek-moduller', 'kararlar'];
   const dogru = await page.evaluate((ids) => {
     const els = ids.map((id) => document.getElementById(id));
     if (els.some((e) => !e)) return ids.filter((_, i) => !els[i]);
@@ -241,7 +242,7 @@ test('paket değeri 1280×900: gruplar, satır ipuçları, hücre ipuçları, se
   await ac(page);
   const deger = page.locator('#deger');
   await expect(deger.locator('.pz-deger-grup')).toHaveCount(DEGER_GRUPLARI.length);
-  await expect(deger.locator('.pz-notlar')).toContainText(DEGER_TABLOSU_NOTU);
+  await expect(deger.locator('.pz-notlar')).toHaveCount(0);
   await expect(deger.locator('.pz-ipucu-dugme[data-tur="neden"]')).toHaveCount(DEGER_SATIRLARI.length);
   const vurgulu = DEGER_SATIRLARI.flatMap((s) => UCRETLI_PAKETLER.filter((p) => s.hucre[p].vurgu));
   await expect(deger.locator('.pz-ipucu-dugme[data-tur="vurgu"]')).toHaveCount(vurgulu.length);
@@ -294,16 +295,10 @@ test('paket değeri 1280×900: Platinium sütunu ayırt edici zeminle çizilir',
   expect(await zemin('tbody tr :is(th, td):nth-child(3)')).not.toBe(await zemin('tbody tr :is(th, td):nth-child(2)'));
 });
 
-test('paket değeri: lejantlarda altı hazırlık ve dört seviye, sunum ilkeleri gerekçe sayfasında', async ({ page }) => {
+test('paket değeri: hazırlık lejantı yok, seviye lejantı dört seviye, sunum ilkeleri gerekçe sayfasında', async ({ page }) => {
   await ac(page);
-  const hazirlik = page.locator('#deger ul.pz-lejant.pz-hazirlik-lejanti');
-  const adlar = Object.entries(DEGER_HAZIRLIK_ADI) as [DegerHazirlik, string][];
-  expect(adlar).toHaveLength(7);
-  await expect(hazirlik.locator('.chip[data-hazirlik]')).toHaveCount(adlar.length);
-  for (const [k, ad] of adlar) {
-    await expect(hazirlik).toContainText(ad);
-    await expect(hazirlik.locator(`.chip[data-hazirlik="${k}"]`)).toHaveText(ad);
-  }
+  // Kullanıcı isteği 8 Aralık 2026 Salı: hazırlık lejantı ve tablo notu sayfadan kalktı.
+  await expect(page.locator('#deger ul.pz-hazirlik-lejanti')).toHaveCount(0);
   const seviye = page.locator('#deger ul.pz-lejant.pz-seviye-lejanti');
   for (const ad of Object.values(SEVIYE_ADI)) await expect(seviye).toContainText(ad);
 
