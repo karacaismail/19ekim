@@ -714,7 +714,7 @@ export const KARARLAR: Karar[] = [
   {
     id: 'deneme',
     soru: 'Deneme bitince satıcı Ücretsiz pakete insin mi?',
-    oneri: `Bu sayfa evet önerir. Deneme ${CANLI_DENEME_GUN} gün ve ${DENEME_ONERI_ADI} paketinde kalır. Satıcı ödeme yapmazsa hesabı kapanmaz.`,
+    oneri: `Bu sayfa evet önerir. Deneme ${CANLI_DENEME_GUN} gün ve ${DENEME_ONERI_ADI} paketinde kalır. Satıcı ödeme yapmazsa hesabı kapanmaz. Onboarding kuralı ücretsiz süreyi kapatır, bu öneri o kuralla çelişir. Deneme bitince beden ve renkli ürünlerin ne olacağı da karara bağlanmalı.`,
   },
   {
     id: 'fiyat',

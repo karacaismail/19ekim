@@ -116,7 +116,9 @@ function Baslangic() {
         </p>
       </div>
       <div className="pz-baslangic-govde">
-        <p className="pz-baslangic-baslik">{BASLANGIC.baslik}</p>
+        <p className="pz-baslangic-baslik">
+          {BASLANGIC.baslik} <HazirlikCipi h={BASLANGIC.hazirlik} />
+        </p>
         <p className="pz-baslangic-metin">{BASLANGIC.metin}</p>
         <dl className="pz-baslangic-sinirlar" aria-label={`${p.ad} paketin sınırları`}>
           {UCRETSIZ_SINIRLAR.map((s) => (
