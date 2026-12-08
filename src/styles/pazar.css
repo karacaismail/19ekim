@@ -1496,21 +1496,27 @@
   font-weight: var(--weight-semibold);
 }
 
-.pz-baslangic-maddeler {
+/* Ücretsiz paketin bütün sınırları (UCRETSIZ_SINIRLAR): ad ve değer çiftleri sarılarak sıralanır. */
+.pz-baslangic-sinirlar {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
   margin: 0;
-  padding: 0;
-  list-style: none;
   color: var(--text-secondary);
   font-size: var(--text-sm);
 }
 
-.pz-baslangic-maddeler li {
+.pz-baslangic-sinirlar div {
   display: inline-flex;
-  align-items: center;
   gap: var(--space-1);
+}
+
+.pz-baslangic-sinirlar dt {
+  font-weight: var(--weight-medium);
+}
+
+.pz-baslangic-sinirlar dd {
+  margin: 0;
 }
 
 .pz-baslangic .pz-paket-gecis {

@@ -5,6 +5,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Notlar } from '../components/pazarKit';
 import { DataTable, Section, type Column } from '../components/ui';
 import { EK_MODULLER, FIYAT_TABLOSU_NOTU, KARARLAR, MODUL_KURALI, ONERI_PAKETLERI, type EkModul, type OneriPaketId } from '../data/fiyatlandirma';
+import { CRM_EKI_AYLIK_EUR, ILK_FIYAT_EUR, UCRETSIZ_SINIRLAR, eur } from '../data/gelirModelleri';
 import { OKUNDU } from '../data/hizmetler';
 import {
   BASLANGIC,
@@ -88,14 +89,14 @@ function Baslangic() {
       <div className="pz-baslangic-govde">
         <p className="pz-baslangic-baslik">{BASLANGIC.baslik}</p>
         <p className="pz-baslangic-metin">{BASLANGIC.metin}</p>
-        <ul className="pz-baslangic-maddeler" aria-label={`${p.ad} pakette olanlar`}>
-          {p.maddeler.map((m) => (
-            <li key={m}>
-              <IconCheck size={18} stroke={2} aria-hidden="true" />
-              <span>{m}</span>
-            </li>
+        <dl className="pz-baslangic-sinirlar" aria-label={`${p.ad} paketin sınırları`}>
+          {UCRETSIZ_SINIRLAR.map((s) => (
+            <div key={s.ad}>
+              <dt>{s.ad}</dt>
+              <dd>{s.deger}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
       <p className="pz-paket-gecis">{p.gecis}</p>
     </div>
@@ -351,6 +352,17 @@ function DegerTablosu() {
   );
 }
 
+/** Ek modülün onaylı ilk fiyatı (`ILK_FIYAT_EUR`, 13 Kasım 2026). Fiyatı olmayan modül “Belirlenmedi” yazar. */
+const ILK_FIYAT: Record<string, string> = {
+  'kurulum-egitim': `${eur(ILK_FIYAT_EUR.kurulum)} bir kez`,
+  'dogrulanmis-tedarikci': `${eur(ILK_FIYAT_EUR.denetim)} yılda`,
+  eklentiler: `${eur(ILK_FIYAT_EUR.ek)} ayda, ek başına`,
+  'kategori-vitrini': `${eur(ILK_FIYAT_EUR.vitrin)} ayda`,
+  'sponsorlu-urun': `${eur(ILK_FIYAT_EUR.oneCikarma)} ayda`,
+  rfq: `${eur(ILK_FIYAT_EUR.teklif)} yanıt başına`,
+};
+const ilkFiyat = (id: string) => ILK_FIYAT[id] ?? 'Belirlenmedi';
+
 /** Ek modüller fiyat tablosunun parçasıdır: hangi pakete eklenebildiği ve hazırlığı. Ayrıntı gerekçe sayfasındadır. */
 function EkModulTablosu() {
   return (
@@ -395,10 +407,12 @@ function EkModulTablosu() {
               render: (m) => (ekModulPaketleri(m).includes(p) ? 'Eklenebilir' : 'Yok'),
             }),
           ),
+          { key: 'fiyat', header: 'İlk fiyat', minWidth: '10rem', render: (m) => ilkFiyat(m.id) },
           { key: 'durum', header: 'Durum', summary: true, minWidth: '8rem', render: (m) => <HazirlikCipi h={m.model.hazirlik} />, text: (m) => DEGER_HAZIRLIK_ADI[m.model.hazirlik] },
         ] satisfies Column<EkModul>[]}
         rows={EK_MODULLER}
         rowKey={(m) => m.id}
+        altNot={`İlk fiyatlar 13 Kasım 2026 Cuma günü onaylandı. ${paketAdi('standart')} pakete CRM eki ayda ${eur(CRM_EKI_AYLIK_EUR)} ile eklenir. ${paketAdi('pro')} pakette CRM dahildir.`}
       />
       <p className="pz-not">
         <a className="text-link pz-gerekce-bag" href={href('/gerekce/#ek-moduller')}>

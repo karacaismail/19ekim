@@ -1088,6 +1088,12 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     `/gerekce/` sayfasındadır (“Fiyatlandırma gerekçesi”, `src/views/GerekcePage.tsx`, menüde Fiyatlandırma’dan sonra):
     öneri özeti ve bugünle farkı, bugünkü planlar ve kota notu, eleştiri, deneme, ek modüllerin ayrıntısı, sunum ilkeleri,
     ilgili sayfalar ve kaynaklar. Ortak küçük parçalar `src/components/pazarKit.tsx` içindedir.
+  - Rapordaki 38 aday tabloya işlendi (kullanıcı isteği 8 Aralık 2026 Salı, rapor: Claude Docs “Fiyat tablosuna eklenebilecekler
+    raporu”). 18 yeni satır (karşılama programı, klinik, sektör buluşması, video, rehberlik, hizmet ortakları, WhatsApp
+    bağlantısı, teklif PDF’i, fatura finansmanı, stok paneli, dövizle fiyat, satış bölgesi, QR levha, parti mal vitrini,
+    kendi müşterini getirme, hızlı cevap rozeti, alıcı gizliliği). Ek modüllere ilk fiyat sütunu ve ticari alacak sigortası,
+    Ücretsiz şeride bütün sınırlar eklendi. Kararla çelişen maddeler üç karar sorusu oldu (yıllık ödeme dili, tavsiye
+    ödülü, Basic kurulum). Yazılım adayları tradehub_core’da bulunamadığı için Planlanan ya da Yakında yazar.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
 
