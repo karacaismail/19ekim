@@ -68,6 +68,37 @@ test('ayrıntı kaynağı gelmezse etkin iş ve yanıtlar korunur', async ({ pag
   await expect(etkin).toContainText('İşletme ne dedi?');
 });
 
+// Bazı tarayıcılar başarısız modül yüklemesini önbellekte tutar. O zaman aynı adresi yeniden istemek hep başarısız olur.
+// Yerinde deneme de başarısız olursa sayfa açık bölümü hatırlayarak yeniden açılır. Test iki tarayıcı davranışında da aynı sonucu bekler.
+test('ayrıntı yeniden denemede de gelmezse sayfa açık bölümle yeniden açılır', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  let kapali = true;
+  await page.route(/PolitikaAkisAyrinti\.[\w-]+\.js$/, (route) => (kapali ? route.abort() : route.fallback()));
+  // Sayfa yeniden açılmadan önce sunucuya ulaşılabildiğini denetler. Ayrıntı parçası bu denetimden sonra gelir.
+  await page.route(/\/politikalar\/(\?.*)?$/, (route) => {
+    if (route.request().method() === 'HEAD') kapali = false;
+    return route.fallback();
+  });
+  await page.goto('politikalar/?proje=istoc&rol=cozum');
+  const etkin = page.locator('[data-akis-etkin]');
+  await etkin.getByRole('button', { name: 'Ortaklık sorumlusu işletmeyi benim adıma yazdı', exact: true }).click();
+  await page.getByRole('button', { name: 'Bütün çalışma koşullarını açın', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('İş adımlarınız korunuyor.');
+  const yenilendi = page.waitForEvent('load');
+  await page.getByRole('button', { name: 'Ayrıntıları yeniden yükle', exact: true }).click();
+  await yenilendi;
+  await expect(page.locator('.pol-belge')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bütün çalışma koşullarını açın', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  await expect(etkin).toContainText('İşletme ne dedi?');
+  await expect(page.locator('[data-akis-gecmis]')).toHaveCount(1);
+  // Açılacak bölüm kaydı bir kez kullanılır. Sonraki yenileme bölümü kapalı açar.
+  await page.reload();
+  await expect(etkin).toContainText('İşletme ne dedi?');
+  await expect(page.getByRole('button', { name: 'Bütün çalışma koşullarını açın', exact: true })).toHaveAttribute('aria-expanded', 'false');
+  expect(errors).toEqual([]);
+});
+
 test('adım ayrıntısı iki yönde pozitif süre ve hareket azaltma tercihi kullanır', async ({ page }) => {
   await page.goto('politikalar/?proje=istoc&rol=cozum');
   const button = page.getByRole('button', { name: 'Görevi ve çalışma koşullarını görün', exact: true });

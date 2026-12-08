@@ -1814,6 +1814,14 @@ ayar değişince sayfalar farklı gelir gösteriyordu. Kullanıcı 14 Kasım 202
   `PolitikaPage.tsx` istenince açılan kapsamlı belgeyi gösterir.
   Yalnız seçilen içerik yüklenir. Diğer içerikler seçim yapılınca yüklenir.
   Yükleme hatası ve bekleme durumu görünürdür. Eski proje içeriği yeni seçimde gösterilmez.
+- Ayrıntı parçası (`PolitikaAkisAyrinti`) ve belge verisi `src/lib/parcaYukleme.ts → useParca` ile yüklenir (7 Aralık 2026).
+  Bazı tarayıcılar başarısız modül yüklemesini sayfa açıkken önbellekte tutar. Chromium’da bu davranış
+  `ModuleMapDoNotCacheFailedFetch` özelliğine bağlıdır. Bu özellik kapalıysa aynı adresi yeniden `import()` etmek hep başarısız olur.
+  Bu yüzden “Ayrıntıları yeniden yükle” önce yerinde dener. O da başarısız olursa sunucuya `HEAD` isteği gider.
+  Sunucuya ulaşılırsa açık bölüm `sessionStorage` kaydına (`turksab-rehber-acik-bolum-v1`) yazılır ve sayfa yeniden açılır.
+  Yanıtlar zaten bu cihazda saklıdır. Sunucuya ulaşılamazsa sayfa olduğu gibi kalır ve hata görünür.
+  Test: `politika-akis.spec.ts → ayrıntı yeniden denemede de gelmezse…`. Elle doğrulama için Chromium
+  `--disable-features=ModuleMapDoNotCacheFailedFetch` ile başlatılır. Bu durumda iki ayrıntı testi de geçmelidir.
 - `politikalar.css`, `pol-` önekini ve ortak semantik tokenları kullanır.
   Rol sekmeleri kendi alanında yatay kayar. Metin küçültülmez.
   Mantine sekmeleri ve açılan bölümler merkezi klavye odağını korur.
