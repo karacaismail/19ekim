@@ -22,7 +22,7 @@ import { KAPSAM } from '../src/data/fiyatlandirma';
 /**
  * Paket değer tablosu (kullanıcı isteği 7 Aralık 2026 Pazartesi, `/pricing/#deger`). Testler ortak DOM sözleşmesine
  * dayanır (`docs/fiyat-tablosu-sozlesmesi.md`): üç ücretli paket kartı, Ücretsiz şeridi, grup başına bir değer tablosu,
- * satır başlığında nedensellik ipucu, öne çıkan hücrede paket ipucu ve tablonun altında sunum ilkeleri.
+ * satır başlığında nedensellik ipucu, öne çıkan hücrede paket ipucu. Sunum ilkeleri gerekçe sayfasındadır (8 Aralık 2026).
  * Veri testleri tarayıcı açmaz. Sayfa testleri 1280×900 ve dar ekranda 390×844 ölçüsünde çalışır.
  */
 
@@ -219,15 +219,14 @@ test('paket değeri veri: kapsam tablosunun her satırı fiyat tablosunun içind
 });
 
 /**
- * Kullanıcı isteği 7 Aralık 2026 Pazartesi: sayfa fiyat tablosuyla başlar. Paket kartları ve değer tablosu en üstte,
- * bugünkü planlar, sorunlar, karar soruları ve kaynaklar sayfanın altındadır.
+ * Kullanıcı istekleri 7 ve 8 Aralık 2026: sayfada yalnız fiyat tablosu durur. Karar soruları fiyat tablosunun üstünde,
+ * sonra paket kartları ve değer tablosu (ek modüller dahil) gelir. Gerekçe `/gerekce/` sayfasındadır.
  */
-test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa fiyat tablosuyla başlar', async ({ page }) => {
+test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa karar sorularıyla başlar', async ({ page }) => {
   await ac(page);
-  // Sayfa başlığından sonraki ilk blok paket kartlarıdır. Giriş özeti ve bölüm dizini değer tablosundan sonra gelir.
-  expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('paketler');
-  expect(await page.evaluate(() => !!(document.getElementById('deger')!.compareDocumentPosition(document.querySelector('.pz-giris')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  const sira = ['paketler', 'deger', 'ek-moduller', 'oz', 'bugun', 'elestiri', 'deneme', 'kararlar', 'kaynaklar'];
+  expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('kararlar');
+  await expect(page.locator('.pz-giris')).toHaveCount(0);
+  const sira = ['kararlar', 'paketler', 'deger', 'deger-ek-moduller'];
   const dogru = await page.evaluate((ids) => {
     const els = ids.map((id) => document.getElementById(id));
     if (els.some((e) => !e)) return ids.filter((_, i) => !els[i]);
@@ -295,7 +294,7 @@ test('paket değeri 1280×900: Platinium sütunu ayırt edici zeminle çizilir',
   expect(await zemin('tbody tr :is(th, td):nth-child(3)')).not.toBe(await zemin('tbody tr :is(th, td):nth-child(2)'));
 });
 
-test('paket değeri: lejantlarda altı hazırlık ve dört seviye, tablonun altında sunum ilkeleri', async ({ page }) => {
+test('paket değeri: lejantlarda altı hazırlık ve dört seviye, sunum ilkeleri gerekçe sayfasında', async ({ page }) => {
   await ac(page);
   const hazirlik = page.locator('#deger ul.pz-lejant.pz-hazirlik-lejanti');
   const adlar = Object.entries(DEGER_HAZIRLIK_ADI) as [DegerHazirlik, string][];
@@ -308,7 +307,10 @@ test('paket değeri: lejantlarda altı hazırlık ve dört seviye, tablonun alt�
   const seviye = page.locator('#deger ul.pz-lejant.pz-seviye-lejanti');
   for (const ad of Object.values(SEVIYE_ADI)) await expect(seviye).toContainText(ad);
 
-  const ilkeler = page.locator('#deger ul.pz-ilkeler li.pz-ilke');
+  await expect(page.locator('.pz-ilkeler')).toHaveCount(0);
+  await page.goto('gerekce/');
+  await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
+  const ilkeler = page.locator('#ilkeler ul.pz-ilkeler li.pz-ilke');
   await expect(ilkeler).toHaveCount(SUNUM_ILKELERI.length);
   for (const i of SUNUM_ILKELERI) {
     const ilke = page.locator(`#ilke-${i.id}.pz-ilke`);

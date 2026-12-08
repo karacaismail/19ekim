@@ -20,7 +20,7 @@
  * - Metin tam cümledir. Noktalı virgül ve uzun çizgi yoktur. Paket adları istoc.com’daki adlardır.
  */
 import type { PaketId } from './canliPaketler';
-import { ONERI_SAYILARI, type OneriPaketId } from './fiyatlandirma';
+import { ONERI_SAYILARI, type EkModul, type OneriPaketId } from './fiyatlandirma';
 import { BASIC, ENTERPRISE, PLATINIUM } from './gelirModelleri';
 import { deger, degerMetni } from './hizmetler';
 
@@ -1113,6 +1113,13 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
 ];
 
 export const DEGER_SATIRLARI: DegerSatiri[] = DEGER_GRUPLARI.flatMap((g) => g.satirlar);
+
+/**
+ * Ek modülün eklenebildiği ücretli paketler (8 Aralık 2026 Salı: ek modüller fiyat tablosunun parçasıdır). Kaynak
+ * `EK_MODULLER[].paketler` metnidir: “Bütün paketler” üç ücretli paketin hepsidir, aksi hâlde metinde geçen paket adları.
+ */
+export const ekModulPaketleri = (m: Pick<EkModul, 'paketler'>): UcretliPaketId[] =>
+  /^Bütün/.test(m.paketler) ? [...UCRETLI_PAKETLER] : UCRETLI_PAKETLER.filter((p) => m.paketler.includes(AD[p]));
 
 /** Hücrenin geçerli hazırlığı: hücrede ayrıca yazılmadıysa satırın hazırlığı. */
 export const hucreHazirligi = (s: DegerSatiri, p: UcretliPaketId): DegerHazirlik => s.hucre[p].hazirlik ?? s.hazirlik;

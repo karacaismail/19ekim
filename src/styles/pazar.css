@@ -1719,6 +1719,12 @@
   min-inline-size: 0;
 }
 
+/* Ek modüller fiyat tablosunun son parçasıdır (8 Aralık 2026 Salı). Değer gruplarından bir grup aralığı kadar ayrı durur. */
+.pz-ek-moduller {
+  min-inline-size: 0;
+  margin-top: var(--space-6);
+}
+
 .pz-deger-grup-ust {
   display: flex;
   flex-wrap: wrap;
@@ -1776,7 +1782,8 @@
 }
 
 /* Öne çıkan sütun (Platinium): tablo görünümünde vurgu yüzeyinde. */
-.pz-deger-grup table :is(th, td):nth-child(3) {
+.pz-deger-grup table :is(th, td):nth-child(3),
+.pz-ek-moduller table :is(th, td):nth-child(3) {
   background-color: var(--surface-accent);
 }
 
@@ -1829,7 +1836,7 @@
   gap: var(--space-1);
 }
 
-.pz-ipucu-dugme[data-tur='neden'] .pz-satir-ad,
+.pz-ipucu-dugme:is([data-tur='neden'], [data-tur='modul']) .pz-satir-ad,
 .pz-ipucu-dugme[data-tur='grup'] .pz-ipucu-icerik > span {
   text-decoration-line: underline;
   text-decoration-style: dotted;
@@ -1838,11 +1845,11 @@
 }
 
 /* Satır adı sarınca bilgi simgesi son sözcüğün yanında kalır. */
-.pz-ipucu-dugme[data-tur='neden'] .pz-ipucu-icerik {
+.pz-ipucu-dugme:is([data-tur='neden'], [data-tur='modul']) .pz-ipucu-icerik {
   display: inline;
 }
 
-.pz-ipucu-dugme[data-tur='neden'] .pz-ipucu-simge {
+.pz-ipucu-dugme:is([data-tur='neden'], [data-tur='modul']) .pz-ipucu-simge {
   margin-inline-start: var(--space-1);
   vertical-align: -0.2em;
 }
@@ -1930,12 +1937,7 @@
   font-style: normal;
 }
 
-/* Sunum ilkeleri */
-.pz-ilkeler-baslik {
-  margin: var(--space-8) 0 var(--space-3);
-  font-size: var(--text-lg);
-}
-
+/* Sunum ilkeleri (gerekçe sayfası) */
 .pz-ilkeler {
   display: grid;
   gap: var(--space-3);

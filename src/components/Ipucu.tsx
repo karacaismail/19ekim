@@ -18,7 +18,7 @@ export function Ipucu({
   children,
 }: {
   /** Düğmenin türü: `neden` satır başlığı, `vurgu` paket hücresi, `grup` grubun Kotler düzeyi. */
-  tur: 'neden' | 'vurgu' | 'grup';
+  tur: 'neden' | 'vurgu' | 'grup' | 'modul';
   /** Düğmenin erişilebilir adı. */
   ad: string;
   /** Panelin içeriği. */

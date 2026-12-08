@@ -1037,7 +1037,8 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
   fiyat değişirse kaynak yeniden okunur ve tarih güncellenir.
 - Ek modüllerin hazırlığı ve örnek hesabı `gelirModelleri.ts` dosyasından gelir. Hazır olmayan modül satılmaz ve esnafa söz
   verilmez. Kapsam satırları 7 Aralık 2026’dan beri paket değer tablosunun içindedir.
-- Veri `src/data/fiyatlandirma.ts`, görünüm `src/views/FiyatlandirmaPage.tsx`, test `tests/fiyatlandirma.spec.ts`.
+- Veri `src/data/fiyatlandirma.ts`, görünüm `src/views/FiyatlandirmaPage.tsx` ve `src/views/GerekcePage.tsx`, test
+  `tests/fiyatlandirma.spec.ts`.
 - Paket değer tablosu (kullanıcı isteği 7 Aralık 2026 Pazartesi):
   - Sayfaya `#deger` bölümü eklendi. Bölüm `#paketler` bölümünden sonra, `#kapsam` bölümünden önce gelir. Veri
     `src/data/paketDegeri.ts` dosyasındadır. Paketin değeri yalnız yazılım değildir. Ekip hizmeti, iş akışı, güvence ve
@@ -1081,6 +1082,12 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     sıralama, iade, e-posta ve tarayıcı bildirimi, sütun eşleştirme güven puanı. Kodda olmayan: Al X Öde Y, müşteri grubu
     fiyatı, vade farkı, sepeti terk hatırlatması, satış ortaklığı, emanet ödeme, sonuç güvencesi. “Buybox” adı sitede
     kullanılmaz (13 Kasım 2026 kararı), satır “Aynı ürünü satanlar arasında sıralama” adını taşır.
+  - Sayfa bölündü (kullanıcı isteği 8 Aralık 2026 Salı). `/pricing/` sayfasında yalnız fiyat tablosu durur: karar bekleyen
+    sorular (en üstte), önerilen paketler ve paket değer tablosu. Ek modüller değer tablosunun son parçasıdır
+    (`#deger-ek-moduller`, paketler `ekModulPaketleri`, hazırlık gelir modellerinden). Fiyat tablosuna girmeyen bilgi
+    `/gerekce/` sayfasındadır (“Fiyatlandırma gerekçesi”, `src/views/GerekcePage.tsx`, menüde Fiyatlandırma’dan sonra):
+    öneri özeti ve bugünle farkı, bugünkü planlar ve kota notu, eleştiri, deneme, ek modüllerin ayrıntısı, sunum ilkeleri,
+    ilgili sayfalar ve kaynaklar. Ortak küçük parçalar `src/components/pazarKit.tsx` içindedir.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
 
