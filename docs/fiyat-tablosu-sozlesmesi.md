@@ -41,8 +41,8 @@ tablosunun notundadır. Ücretsiz paketin sınırları başlangıç şeridindedi
 
 ## `#deger`
 
-- Bölüm açıklaması tablonun ne olduğunu söyler. Hemen altında `.pz-notlar` içinde `DEGER_TABLOSU_NOTU` vardır.
-- Lejant: `ul.pz-lejant.pz-hazirlik-lejanti` yedi hazırlık hapı (altısı ve “Kararla kapalı”, `karar-disi`) (`span.chip.pz-cip[data-hazirlik]`) ve tanımı.
+- Bölüm başlığı, açıklaması ve `.pz-notlar` notu yoktur (kullanıcı isteği 8 Aralık 2026 Salı).
+- Hazırlık lejantı yoktur (kullanıcı isteği 8 Aralık 2026 Salı). Hazırlık hapları yalnız tabloda durur.
   Seviye lejantı `ul.pz-lejant.pz-seviye-lejanti` 0–3 seviyeyi ölçüyle gösterir.
 - Her grup için `div.pz-deger-grup#deger-grup-{id}`: başlık satırı (`.pz-deger-grup-ust`: grup adı tablo başlığıdır,
   yanında `.pz-deger-soz` grubun sözü ve Kotler düzeyi ipucu düğmesi) ve bir `DataTable` (`id="deger-{grup.id}"`,
@@ -80,12 +80,13 @@ Fiyatlandırma’dan hemen sonra).
 
 ### `/pricing/`
 
-- `.pz-sayfa` içinde yalnız üç bölüm vardır: `section#kararlar` (1, karar bekleyen sorular fiyat tablosunun üstünde,
-  kullanıcı isteği 8 Aralık 2026 Salı, `.pz-kural` × KARARLAR), `section#paketler` (2) ve `section#deger` (3). Sayfada
+- `.pz-sayfa` içinde yalnız üç bölüm vardır, sırasıyla `section#paketler`, `section#deger` ve `section#kararlar`
+  (kullanıcı isteği 8 Aralık 2026 Salı). `#paketler` ve `#deger` bölüm başlığı, numarası ve açıklaması olmadan durur
+  (`aria-label` taşır). Karar bekleyen sorular (`.pz-kural` × KARARLAR) fiyat tablosunun bitiminde, en alttadır. Sayfada
   `.pz-giris`, `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler`, `.pz-ilgili`
   ve bölüm dizini yoktur.
 - `#paketler` değişmez (başlangıç şeridi, üç kart, `FIYAT_TABLOSU_NOTU`).
-- `#deger` içinde notlar (`DEGER_TABLOSU_NOTU`), lejantlar ve yedi `.pz-deger-grup` durur. Yedinci grup
+- `#deger` içinde seviye lejantı ve yedi `.pz-deger-grup` durur. Yedinci grup
   `karar-disi` (“Bilerek vermediğimiz sözler”) bağlayıcı kararla verilmeyen maddeleri yazar: her hücre seviye 0
   “Verilmez”, hazırlık “Kararla kapalı”. Bu grup paketin özellik sayısına girmez. Grupların ardından
   `div.pz-ek-moduller#deger-ek-moduller` gelir. Bu blokta başlık “Paket dışı ek modüller” ve bir `DataTable`

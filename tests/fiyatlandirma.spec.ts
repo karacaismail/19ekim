@@ -16,7 +16,7 @@ import {
 } from '../src/data/fiyatlandirma';
 import { BASIC, ENTERPRISE, HAZIRLIK_ADI, MODELLER, PLATINIUM, UCRETSIZ_URUN, paketler } from '../src/data/gelirModelleri';
 import { DEFAULT_PARAMS } from '../src/data/params';
-import { BASLANGIC, DEGER_GRUPLARI, DEGER_HAZIRLIK_ADI, DEGER_TABLOSU_NOTU, SUNUM_ILKELERI, UCRETLI_PAKETLER, ekModulPaketleri } from '../src/data/paketDegeri';
+import { BASLANGIC, DEGER_GRUPLARI, DEGER_HAZIRLIK_ADI, SUNUM_ILKELERI, UCRETLI_PAKETLER, ekModulPaketleri } from '../src/data/paketDegeri';
 
 /**
  * Fiyatlandırma önerisi (kullanıcı isteği 2026-11-12, adres `/pricing/`): bugünkü fiyat tablosu canlı veriden gelir,
@@ -65,7 +65,7 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fiyatlandırma');
     // Sayfada yalnız fiyat tablosu durur. Karar soruları fiyat tablosunun üstündedir (kullanıcı isteği 8 Aralık 2026 Salı).
-    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['kararlar', 'paketler', 'deger']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['paketler', 'deger', 'kararlar']);
     await expect(page.locator('.pz-giris, .pz-degisim, .pz-elestiri, #bugun, #deneme, #kaynaklar, .pz-modul, .pz-ilkeler, .pz-ilgili, nav.bolum-dizini, #kapsam, .pz-kapsam')).toHaveCount(0);
     await expect(page.locator('#kararlar .pz-kural')).toHaveCount(KARARLAR.length);
 
@@ -78,7 +78,7 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     await expect(ucretsiz.locator('.pz-paket-tutar')).toHaveText('0 €');
     // Paket değer tablosu: her değer grubu bir tablodur. Ek modüller tablonun son parçasıdır.
     await expect(page.locator('#deger .pz-deger-grup')).toHaveCount(DEGER_GRUPLARI.length);
-    await expect(page.locator('#deger .pz-notlar')).toContainText(DEGER_TABLOSU_NOTU);
+    await expect(page.locator('#deger .pz-notlar')).toHaveCount(0);
     await expect(page.locator('#deger-ek-moduller')).toHaveCount(1);
 
     const olcum = await page.evaluate(OLC);

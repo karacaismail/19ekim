@@ -1119,6 +1119,9 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     - Tablonun kendi tutarsızlıkları gerekçe sayfasında `#denetim` bölümündedir (`src/data/denetimBulgulari.ts`). Açık
       kalanlar: alt kullanıcı sayısında canlı ayar ile başlangıç verisi farkı, aylık teklif yanıtı sayacı, deneme
       önerisi ile ücretsiz süre kuralı ve 14 gün vitrin güvencesi ile ek süre kuralı.
+  - Fiyatlandırma sayfasının düzeni (kullanıcı isteği 8 Aralık 2026 Salı): sayfa paket kartlarıyla başlar. Paketler ve
+    değer tablosu bölüm başlığı, numarası ve açıklaması olmadan durur. Hazırlık lejantı ve tablo notu
+    (`DEGER_TABLOSU_NOTU`) sayfadan silindi. Karar bekleyen sorular fiyat tablosunun bitiminde, en alttadır.
   - Seviye ölçüsünün renkleri (kullanıcı kararı 8 Aralık 2026 Salı): Yok gri ve pasif (boş iz, gri ad), Temel turuncu, Güçlü misket limonu,
     Tam parlak yeşil. Renkler `tokens.css` içinde `--seviye-temel`, `--seviye-guclu`, `--seviye-tam`
     tokenlarıdır, açık ve koyu temada ayrı tanımlıdır.
