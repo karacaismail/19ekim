@@ -222,12 +222,13 @@ test('paket değeri veri: kapsam tablosunun her satırı fiyat tablosunun içind
  * Kullanıcı istekleri 7 ve 8 Aralık 2026: sayfada yalnız fiyat tablosu durur. Paket kartları ve değer tablosu (ek modüller
  * dahil) başlıksız gelir, karar soruları fiyat tablosunun bitiminde, en alttadır. Gerekçe `/gerekce/` sayfasındadır.
  */
-test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa paketlerle başlar, karar soruları en altta', async ({ page }) => {
+test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa paketlerle başlar, karar soruları sayfada yok', async ({ page }) => {
   await ac(page);
   expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('paketler');
   await expect(page.locator('#paketler .section-head, #deger .section-head')).toHaveCount(0);
   await expect(page.locator('.pz-giris')).toHaveCount(0);
-  const sira = ['paketler', 'deger', 'deger-ek-moduller', 'kararlar'];
+  await expect(page.locator('#kararlar')).toHaveCount(0);
+  const sira = ['paketler', 'deger', 'deger-ek-moduller'];
   const dogru = await page.evaluate((ids) => {
     const els = ids.map((id) => document.getElementById(id));
     if (els.some((e) => !e)) return ids.filter((_, i) => !els[i]);

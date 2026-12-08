@@ -99,8 +99,8 @@ export const ONERI_SAYILARI = {
   /** Ücretsiz paketin kayıtlı ürün sınırı kararlaştırıldı (13 Kasım 2026, `UCRETSIZ_SINIRLAR`). */
   ucretsizUrun: UCRETSIZ_URUN,
   ucretsizDil: 1,
-  /** Alibaba.com Starter paketi ayda 20 teklif yanıtı içerir. */
-  standartYanit: 20,
+  /** Kullanıcı kararı 8 Aralık 2026 Salı: Basic pakette ayda 10 teklif yanıtı. */
+  standartYanit: 10,
   /** Alibaba.com Growth paketi ayda 40 teklif yanıtı içerir. */
   proYanit: 40,
 };
@@ -196,7 +196,9 @@ const yanitMaddesi = (id: PaketId) => {
   return v === 'Sınırsız' ? 'Teklif isteğine sınırsız yanıt' : pakette(v) ? `Ayda ${v} teklif isteğine yanıt` : null;
 };
 const yillikMetni = (p: { yillikEur: number | null }) =>
-  p.yillikEur ? `Yıllık peşin ${eur(p.yillikEur)}. Bu tutar ${int(DEFAULT_PARAMS.annualMonths)} aylık ücrete eşittir.` : 'Fiyat ihtiyaca göre teklifle belirlenir.';
+  p.yillikEur
+    ? `Yıllık peşin ${eur(p.yillikEur)}. Bu tutar ${int(DEFAULT_PARAMS.annualMonths)} aylık ücrete eşittir. Peşin ödeyen ${int(12 - DEFAULT_PARAMS.annualMonths)} aylık ücret kadar kazanır.`
+    : 'Fiyat ihtiyaca göre teklifle belirlenir.';
 /** Bugün yalnız en üst pakette olan ihtiyaçlar: Pro’dan Kurumsal’a geçişin nedeni. */
 const yalnizSonda = maddeler([
   varsa(deger('quota.rfq_quotes_monthly', SON) === 'Sınırsız', 'sınırsız teklif yanıtı'),
@@ -380,7 +382,7 @@ export const KAPSAM: KapsamGrubu[] = [
     ],
   },
 ];
-export const KOTA_NOTU = `${STANDART.ad} ve ${PRO.ad} paketlerinin yanıt kotası Alibaba.com’un Starter ve Growth paketlerine göre seçildi. Bu iki Alibaba.com paketi ayda ${S.standartYanit} ve ${S.proYanit} teklif yanıtı içerir. Ücretsiz paketin ürün sınırı ve yanıt kuralı 13 Kasım 2026 Cuma günü kararlaştırıldı.`;
+export const KOTA_NOTU = `${STANDART.ad} paketin yanıt kotası 8 Aralık 2026 Salı günü ayda ${S.standartYanit} olarak kararlaştırıldı. ${PRO.ad} paketin kotası Alibaba.com’un Growth paketine göre seçildi ve ayda ${S.proYanit} yanıttır. Ücretsiz paketin ürün sınırı ve yanıt kuralı 13 Kasım 2026 Cuma günü kararlaştırıldı.`;
 export const KAPSAM_NOTU =
   'Tablo özellikleri satıcının aldığı sonuca göre altı başlıkta toplar. Ücretli paketlerdeki değerler bugünkü paketlerden gelir. Bugünkünden farklı olan hücre etiketlidir. Ücretsiz paketin bütün değerleri yenidir. Kota sayıları başlangıç değeridir ve talep hacmi ölçüldükçe ayarlanır. Ücretsiz paketin kayıtlı ürün, alt kullanıcı ve doğrulama rozeti değerleri kararlaştırıldı. Teklif isteğini görme ve yanıt değerleri de kararlaştırıldı. Kararın tarihi 13 Kasım 2026 Cuma günüdür. Ücretsiz paketin öteki değerleri bu sayfanın önerisidir. Kararın bütün sınırları gelir modelleri sayfasında yazar.';
 
@@ -560,10 +562,10 @@ export const DENEME_BUGUN: Adim[] = [
   { ad: 'Paket seçer', metin: 'Devam etmek için ücretli bir paket gerekir. Ücretsiz kalınacak bir paket yoktur.', ucret: 'ucretli' },
 ];
 export const DENEME_ONERI = {
-  giris: 'Bugün deneme takvimle bitiyor. Öneride deneme süresi ve paketi aynı kalır. Deneme bitince satıcı Ücretsiz pakete iner. Ödeme, satıcı değeri görünce başlar.',
+  giris: 'Bugün deneme takvimle bitiyor. Karar (8 Aralık 2026 Salı): deneme kalır ama faydaları sınırlıdır. Deneme bitince satıcı Ücretsiz pakete iner. Ödeme, satıcı değeri görünce başlar.',
   adimlar: [
     { ad: 'Başvurur', metin: 'Satıcı başvurusu ücretsizdir.', ucret: 'ucretsiz' },
-    { ad: `${CANLI_DENEME_GUN} gün ${DENEME_ONERI_ADI} paketini dener`, metin: 'Paketin bütün özellikleri açıktır.', ucret: 'ucretsiz' },
+    { ad: `${CANLI_DENEME_GUN} gün ${DENEME_ONERI_ADI} paketini dener`, metin: 'Faydalar sınırlıdır. Paketin özelliklerinin bir kısmı açıktır.', ucret: 'ucretsiz' },
     { ad: 'Ücretsiz pakete iner', metin: 'Satıcı ödeme yapmazsa hesap kapanmaz. Vitrin ve talepler açık kalır.', ucret: 'ucretsiz' },
     { ad: 'Değeri görünce öder', metin: `Teklif vermek isteyince ya da ürün sınırı dolunca satıcı ${STANDART.ad} pakete geçer.`, ucret: 'ucretli' },
   ] satisfies Adim[],
@@ -635,7 +637,7 @@ const modul = (id: string, ad: string, verir: string, birim: string, paketlerMet
 });
 
 export const EK_MODULLER: EkModul[] = [
-  modul('kurulum-egitim', 'Kurulum ve eğitim', 'Ekip ürünleri, fotoğrafları ve fiyatları platforma girer. Satıcıya kısa bir kullanım eğitimi verir.', 'Tek seferlik ücret', 'Bütün paketler', [
+  modul('kurulum-egitim', 'Kurulum ve eğitim', 'Ekip ürünleri, fotoğrafları ve fiyatları platforma girer. Satıcıya kısa bir kullanım eğitimi verir.', 'Tek seferlik ücret', `${STANDART.ad}`, [
     { platform: 'Ticimax', metin: 'Advance Plus paketinde tasarım hizmeti ve 500 ürüne kadar yapay zekâ ile kurulum vardır.', kaynaklar: [R.ticimax] },
     { platform: 'IndiaMART', metin: 'Maximiser Pro paketi kendi alan adını ve şablonları içerir. Fiyatı bir yıl için 85.000 rupidir.', kaynaklar: [R.indiamartPaket] },
   ]),
@@ -704,31 +706,37 @@ export interface Karar {
   id: string;
   soru: string;
   oneri: string;
+  /** Kullanıcının cevabı (8 Aralık 2026 Salı). Sorular fiyatlandırma sayfasından kalktı, cevaplar gerekçe sayfasındadır. */
+  cevap: string;
 }
 export const KARARLAR: Karar[] = [
   {
     id: 'yanit',
     soru: `Teklif isteğine yanıt ${STANDART.ad} paketine de açılsın mı?`,
     oneri: `Bu sayfa evet önerir. ${STANDART.ad} pakette ayda ${S.standartYanit} yanıt hakkı olur. ${PRO.ad} pakete yanıt 13 Kasım 2026 Cuma günü kararlaştırıldı. Bu sayfa ${PRO.ad} paket için ayda ${S.proYanit} yanıt önerir.`,
+    cevap: 'Evet. Basic pakette ayda 10 yanıt hakkı olur, 20 değil. Platinium pakette ayda 40 yanıt hakkı olur.',
   },
   {
     id: 'deneme',
     soru: 'Deneme bitince satıcı Ücretsiz pakete insin mi?',
     oneri: `Bu sayfa evet önerir. Deneme ${CANLI_DENEME_GUN} gün ve ${DENEME_ONERI_ADI} paketinde kalır. Satıcı ödeme yapmazsa hesabı kapanmaz. Onboarding kuralı ücretsiz süreyi kapatır, bu öneri o kuralla çelişir. Deneme bitince beden ve renkli ürünlerin ne olacağı da karara bağlanmalı.`,
+    cevap: 'Evet, deneme bitince satıcı Ücretsiz pakete iner. Deneme süresince faydalar sınırlıdır.',
   },
   {
     id: 'fiyat',
     soru: `${STANDART.ad} paketin ${fiyatMetni(STANDART.aylikEur)} fiyatı korunsun mu?`,
     oneri: 'Bu sayfa şimdilik korunmasını önerir. Önce ödemeyi değere bağlayan düzeni deneyin. Ücretsizden ücretliye geçiş oranı ölçülünce fiyatı yeniden değerlendirin.',
+    cevap: 'Basic paketin fiyatı korunur.',
   },
-  { id: 'deger-onerisi', soru: 'Değer önerisi 7 ve 20 nasıl düzelsin?', oneri: 'Söz 7’yi Ücretsiz paketle uyumlu hale getirin. Söz 20’yi kurulum sorusunun cevabına göre düzeltin.' },
+  { id: 'deger-onerisi', soru: 'Değer önerisi 7 ve 20 nasıl düzelsin?', oneri: 'Söz 7’yi Ücretsiz paketle uyumlu hale getirin. Söz 20’yi kurulum sorusunun cevabına göre düzeltin.', cevap: 'Öneri kabul edildi. Söz 7 Ücretsiz paketle, söz 20 kurulum kararıyla uyumlu yazıldı.' },
   {
     id: 'kurulum',
     soru: `Kurulum hizmeti ${PRO.ad} paketin içinde olsun mu?`,
     oneri: `Bu sayfa evet önerir. Kurulum hizmeti dükkânda fotoğraf çekimi ve ürün yüklemedir. ${STANDART.ad} pakette kurulum bir kez ödenen ek hizmet olarak kalır. Satıcının dijital satışa başlamasındaki en büyük engel kurulumdur. Bu engel ${PRO.ad} pakette kalkınca orta paket en mantıklı seçim olur. Hiçbir fiyat değişmez.`,
+    cevap: 'Evet. Kurulum hizmeti Platinium paketin içindedir. Basic pakette tam kurulum bir kez ödenen ek hizmettir.',
   },
   ...(/Trade Assurance|Ticaret Güvencesi/.test(GUVENCE_ADI)
-    ? [{ id: 'guvence', soru: '“Ticaret Güvencesi” adı değişsin mi?', oneri: 'Bu sayfa değişmesini önerir. Emanet ödeme hazır olana kadar ad, hizmetin yaptığı işi söylesin.' }]
+    ? [{ id: 'guvence', soru: '“Ticaret Güvencesi” adı değişsin mi?', oneri: 'Bu sayfa değişmesini önerir. Emanet ödeme hazır olana kadar ad, hizmetin yaptığı işi söylesin.', cevap: 'Hayır. “Ticaret Güvencesi” adı değişmez.' }]
     : []),
   {
     id: 'ilk-modul',
@@ -739,29 +747,34 @@ export const KARARLAR: Karar[] = [
         : hazirModeller.length === 1
           ? `Bu sayfa ${hazirModeller[0].ad.toLocaleLowerCase('tr')} modülünü önerir. Gelir modellerinde “${HAZIR}” olan tek modül budur.`
           : `Bu sayfa önce ${liste(hazirModeller.map((m) => m.ad.toLocaleLowerCase('tr')))} modüllerini önerir. Gelir modellerinde “${HAZIR}” olan modüller bunlardır.`,
+    cevap: 'Evet. İlk satılacak ek modül kurulum ve eğitim hizmetidir.',
   },
   {
     id: 'ekip-hizmetleri',
     soru: 'Ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?',
     oneri:
       'Bu sayfa hayır önerir. Aylık büyüme görüşmesi, hesap yöneticisi, talep toplama ve esnaf akademisi ekibimizin yaptığı işlerdir. Her hizmet, işi yapacak rol kadroya girince söz olarak verilsin. Rollerin başlama sırası İstihdam takvimi sayfasındaki 2027 kadro planındadır. O güne kadar satış görüşmesinde bu hizmetler anlatılmasın.',
+    cevap: 'Roller kadroya girdi. Ekip hizmetleri başlar ve satış görüşmesinde söz olarak verilir.',
   },
   {
     id: 'yillik-odeme',
     soru: 'Yıllık peşin ödeme nasıl anlatılsın?',
     oneri:
       'Bugün yıllık peşin ödeme 10 aylık ücrete eşittir ve bazı metinler bunu “2 ay bedava” diye anlatır. Bu sayfa “2 ay bedava” dilinin kaldırılmasını önerir. Yıllık ödeme indirim değil, peşin ödeme seçeneği olarak yazılsın.',
+    cevap: 'Yıllık ödeme indirim değil, peşin ödeme seçeneğidir. Peşin ödemenin kazancı bir değerdir ve yıllık seçimin nedenidir.',
   },
   {
     id: 'tavsiye-odulu',
     soru: 'Tavsiye ve davet ödülü ücretsiz ay olarak kalsın mı?',
     oneri:
       'Bugün tavsiye eden 2 ay, yeni satıcı 1 ay ücretsiz kullanır. Oyunlaştırma da her 5 aktif alıcıya 1 ay önerir. Bu, ücretsiz süre olmaması kararıyla çelişir. Bu sayfa ödülün ücretsiz ay yerine görünürlük ya da hizmet olmasını önerir.',
+    cevap: 'Ücretsiz ay ödülü kalır. Tavsiye eden 2 ay, yeni satıcı 1 ay, her 5 aktif alıcı 1 ay kazandırır.',
   },
   {
     id: 'basic-kurulum',
     soru: `${STANDART.ad} pakette ilk 20 ürünün yüklenmesi ücretsiz mi olsun?`,
     oneri: `Yeni kayıtlar ve oyunlaştırma her yeni satıcıya 20 ürünün fotoğrafını ve yüklenmesini önerir. Fiyat tablosunda kurulum ${STANDART.ad} pakette bir kez ödenen ek hizmettir. Bu sayfa ilk 20 ürünü karşılama programının parçası yapmayı, tam kurulumu ek hizmet bırakmayı önerir. İlk sektörde ücretsiz yerinde doğrulama da aynı kararla çözülsün.`,
+    cevap: 'Evet. Basic pakette ilk 20 ürünün yüklenmesi ücretsizdir. İlk sektörde yerinde doğrulama da ücretsizdir.',
   },
 ];
 

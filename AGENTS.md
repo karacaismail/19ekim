@@ -1119,9 +1119,22 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     - Tablonun kendi tutarsızlıkları gerekçe sayfasında `#denetim` bölümündedir (`src/data/denetimBulgulari.ts`). Açık
       kalanlar: alt kullanıcı sayısında canlı ayar ile başlangıç verisi farkı, aylık teklif yanıtı sayacı, deneme
       önerisi ile ücretsiz süre kuralı ve 14 gün vitrin güvencesi ile ek süre kuralı.
+  - Karar sorularının cevapları (kullanıcı kararı 8 Aralık 2026 Salı). Sorular fiyatlandırma sayfasından kalktı, cevaplar
+    gerekçe sayfasında `#kararlar` bölümündedir (`KARARLAR[].cevap`).
+    - Teklif yanıtı: Basic ayda 10 (20 değil), Platinium ayda 40 (`ONERI_SAYILARI.standartYanit`).
+    - Deneme kalır ama faydaları sınırlıdır. Deneme bitince satıcı Ücretsiz pakete iner.
+    - Basic fiyatı korunur. “Ticaret Güvencesi” adı değişmez. İlk ek modül kurulum ve eğitimdir.
+    - Kurulum Platinium paketin içindedir. Basic pakette ilk 20 ürünün yüklenmesi ücretsizdir, tam kurulum ek hizmettir.
+      İlk sektörde yerinde doğrulama ücretsizdir. Kurulum ve eğitim ek modülü yalnız Basic pakete eklenir.
+    - Roller kadroya girdi: talep toplayan ekip, hesap yöneticisi, büyüme görüşmesi ve kurulum “Ekip hizmeti”dir.
+    - Yıllık peşin ödeme indirim değil, peşin ödeme seçeneğidir. Kazancı (12 ay kullanım, 10 aylık ücret) değer olarak
+      yazılır ve tercih nedenidir (`yillik-odeme` satırı, kartlardaki yıllık metin).
+    - Tavsiye ödülü ücretsiz ay olarak kalır: tavsiye eden 2 ay, yeni satıcı 1 ay, her 5 aktif alıcı 1 ay. Paket
+      indirimi (%15 ya da %20) kararla kapalı kalır.
+    - Değer önerisi söz 7 sınırlı deneme ve Ücretsiz paketle, söz 20 kurulum kararıyla uyumlu yazıldı.
   - Fiyatlandırma sayfasının düzeni (kullanıcı isteği 8 Aralık 2026 Salı): sayfa paket kartlarıyla başlar. Paketler ve
     değer tablosu bölüm başlığı, numarası ve açıklaması olmadan durur. Hazırlık lejantı ve tablo notu
-    (`DEGER_TABLOSU_NOTU`) sayfadan silindi. Karar bekleyen sorular fiyat tablosunun bitiminde, en alttadır.
+    (`DEGER_TABLOSU_NOTU`) sayfadan silindi. Karar soruları cevaplanıp sayfadan kalktı.
   - Seviye ölçüsünün renkleri (kullanıcı kararı 8 Aralık 2026 Salı): Yok gri ve pasif (boş iz, gri ad), Temel turuncu, Güçlü misket limonu,
     Tam parlak yeşil. Renkler `tokens.css` içinde `--seviye-temel`, `--seviye-guclu`, `--seviye-tam`
     tokenlarıdır, açık ve koyu temada ayrı tanımlıdır.
