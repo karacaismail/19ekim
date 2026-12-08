@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/persona';
 
 /* İki CRM setinde ölçüm, deneme planı, yayın öncesi işler ve form kuralları görünür.
    Reklam metni işin yalnız veri girişi olmadığını söyler. */
