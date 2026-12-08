@@ -70,3 +70,38 @@ tablosunun notundadır. Ücretsiz paketin sınırları başlangıç şeridindedi
 - Kavisli vurgu kenarı yok, çevreleyen odak halkası yok, yüzey köşeleri 0. Hap yalnız `.chip`.
 - Renk ve hareket yalnız tokendan gelir. JS içinde sabit süre ya da easing yok. Satır içi stil yok.
 - Metinde noktalı virgül ve uzun çizgi yok. Tarih “7 Aralık 2026 Pazartesi” biçimindedir.
+
+## Sayfa bölünmesi (kullanıcı isteği 8 Aralık 2026 Salı)
+
+Fiyatlandırma sayfasında yalnız fiyat tablosu durur. Fiyat tablosuna girmeyen bilgi yeni “Fiyatlandırma gerekçesi”
+sayfasındadır (`/gerekce/`, görünüm `src/views/GerekcePage.tsx`, kayıt `icerik.ts` kimliği `gerekce`, menüde
+Fiyatlandırma’dan hemen sonra).
+
+### `/pricing/`
+
+- `.pz-sayfa` içinde yalnız iki bölüm vardır: `section#paketler` (1) ve `section#deger` (2). Sayfada `.pz-giris`,
+  `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kararlar`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler` ve bölüm
+  dizini yoktur.
+- `#paketler` değişmez (başlangıç şeridi, üç kart, `FIYAT_TABLOSU_NOTU`).
+- `#deger` içinde notlar (`DEGER_TABLOSU_NOTU`), lejantlar ve altı `.pz-deger-grup` durur. Grupların ardından
+  `div.pz-ek-moduller#deger-ek-moduller` gelir. Bu blokta başlık “Paket dışı ek modüller” ve bir `DataTable`
+  (`id="deger-ek-moduller-tablo"`) vardır. Satırlar `EK_MODULLER` sırasıyla, `rowKey` = modül kimliği.
+  - Sütun `ad`: satır başlığı, `editor: true`, `text` = modül adı. İçerik `button.pz-ipucu-dugme[data-tur="modul"]`,
+    erişilebilir adı “{modül adı}: ne verir”. Panelde `p.pz-ipucu-metin` = `verir`, ayrıca fiyat birimi (`birim`).
+  - Sütunlar `standart`, `pro`, `kurumsal`: düz metin “Eklenebilir” ya da “Yok”. Paketler `ekModulPaketleri(m)`
+    (`paketDegeri.ts`) ile `m.paketler` metninden çıkar: “Bütün paketler” → üçü, aksi hâlde metinde geçen paket adları.
+  - Sütun `durum`: `summary: true`, `span.chip.pz-cip[data-hazirlik]` = `DEGER_HAZIRLIK_ADI[m.model.hazirlik]`
+    (gelir modellerindeki hazırlık: hazir, yakinda, hazir-degil).
+  - Bloğun sonunda `a.pz-gerekce-bag[href="/19ekim/gerekce/#ek-moduller"]`.
+- `#deger` sonunda `a.pz-gerekce-bag[href="/19ekim/gerekce/"]` (“Fiyatlandırmanın gerekçesi”).
+
+### `/gerekce/`
+
+- h1 “Fiyatlandırma gerekçesi”. Sayfa önünde `.pz-giris[data-ust-kutu]` (ONERI, `.pz-degisim` × DEGISIMLER,
+  `SAYFA_NOTU`) ve bölüm dizini.
+- Bölümler sırasıyla: `bugun` (bugünkü planlar tablosu, `#bugun .pz-notlar` içinde `KOTA_NOTU`), `elestiri`
+  (`.pz-elestiri` × ELESTIRILER, her birinde 3 `.pz-alan`), `deneme`, `ek-moduller` (`.pz-modul#modul-{id}` kartları:
+  `.pz-modul-ust .chip` = `HAZIRLIK_ADI`, `.pz-modul-bag` gelir modeli bağlantısı, küresel örnekler ve kaynakları),
+  `ilkeler` (`ul.pz-ilkeler li.pz-ilke#ilke-{id}` × SUNUM_ILKELERI), `kararlar` (`.pz-kural` × KARARLAR) ve
+  `kaynaklar`.
+- Sayfa metninde “12 Kasım 2026” geçer. Dış bağlantılar yeni sekmede açılır (`target="_blank"`, `rel` içinde `noopener`).
