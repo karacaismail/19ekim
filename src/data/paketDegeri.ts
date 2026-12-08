@@ -1596,6 +1596,6 @@ export const SUNUM_ILKELERI: SunumIlkesi[] = [
   },
 ];
 
-export const DEGER_TABLOSU_NOTU = `Bu tablo bir öneridir. Bugünkü sınırlar aşağıdaki “Paket kapsamı” tablosundadır. Satış görüşmesinde yalnız ${SOZ_VERILIR.map((d) => `“${DEGER_HAZIRLIK_ADI[d]}”`).join(', ').replace(/, (?=[^,]*$)/, ' ve ')} işaretli satırlar söz olarak verilir.`;
+export const DEGER_TABLOSU_NOTU = `Bu tablo bir öneridir. istoc.com’daki bugünkü sınırlar Fiyatlandırma gerekçesi sayfasındaki bugünkü planlar tablosundadır. Satış görüşmesinde yalnız ${SOZ_VERILIR.map((d) => `“${DEGER_HAZIRLIK_ADI[d]}”`).join(', ').replace(/, (?=[^,]*$)/, ' ve ')} işaretli satırlar söz olarak verilir.`;
 
 export const paketAdi = (p: UcretliPaketId) => AD[p];

@@ -1103,6 +1103,9 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     tip denetimi, UI kapısı ve derleme çalışır. `main`'e birleşince site testleri beklemeden yayınlanır. Tarayıcı testleri
     yalnız iş akışı elle başlatılıp “testler” seçilince çalışır ve yayını durdurmaz. Aynı daldaki yeni çalışma eskisini
     iptal eder. Eski “testsiz” seçeneği kalktı.
+  - Seviye ölçüsünün renkleri (kullanıcı kararı 8 Aralık 2026 Salı): Yok mercan, Temel turuncu, Güçlü misket limonu,
+    Tam parlak yeşil. Renkler `tokens.css` içinde `--seviye-yok`, `--seviye-temel`, `--seviye-guclu`, `--seviye-tam`
+    tokenlarıdır, açık ve koyu temada ayrı tanımlıdır.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
 

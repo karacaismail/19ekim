@@ -245,6 +245,13 @@
 :root[data-mantine-color-scheme='light'] {
   color-scheme: light;
 
+  /* Fiyat tablosu seviye ölçüsü (kullanıcı kararı 8 Aralık 2026 Salı): Yok mercan, Temel turuncu, Güçlü misket limonu,
+     Tam parlak yeşil. Yok seviyesinde üç çubuk da soluk mercandır, hiçbiri dolu sayılmaz. */
+  --seviye-yok: #ff9a8b;
+  --seviye-temel: #ff8600;
+  --seviye-guclu: #9acd32;
+  --seviye-tam: #16a34a;
+
   --surface-page: #f7f6f2;
   --surface-raised: #ffffff;
   --surface-sunken: #efede7;
@@ -381,6 +388,11 @@
 /* Koyu tema */
 :root[data-mantine-color-scheme='dark'] {
   color-scheme: dark;
+
+  --seviye-yok: #c4574a;
+  --seviye-temel: #ff9a2e;
+  --seviye-guclu: #a3e635;
+  --seviye-tam: #22c55e;
 
   /* Koyu temada koyu kart sayfadan bir ton açıktır. */
   --surface-ink: #24282c;

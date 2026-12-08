@@ -1698,10 +1698,21 @@
   block-size: 1rem;
 }
 
-.pz-seviye[data-seviye='1'] > span:nth-child(-n + 1),
-.pz-seviye[data-seviye='2'] > span:nth-child(-n + 2),
+/* Seviye rengi (8 Aralık 2026 Salı): Yok mercan, Temel turuncu, Güçlü misket limonu, Tam parlak yeşil. Renk tokens.css’tedir. */
+.pz-seviye[data-seviye='0'] > span {
+  background-color: var(--seviye-yok);
+}
+
+.pz-seviye[data-seviye='1'] > span:nth-child(-n + 1) {
+  background-color: var(--seviye-temel);
+}
+
+.pz-seviye[data-seviye='2'] > span:nth-child(-n + 2) {
+  background-color: var(--seviye-guclu);
+}
+
 .pz-seviye[data-seviye='3'] > span:nth-child(-n + 3) {
-  background-color: var(--accent-strong);
+  background-color: var(--seviye-tam);
 }
 
 .pz-seviye-ad {
