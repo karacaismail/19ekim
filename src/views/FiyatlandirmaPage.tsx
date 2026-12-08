@@ -460,7 +460,7 @@ function Icerik() {
       />
       <div className="pz-sayfa">
         {/* Kullanıcı isteği 8 Aralık 2026 Salı: paketler ve değer tablosu bölüm başlığı ve açıklaması olmadan durur. */}
-        <section className="section" id="paketler" aria-label={BOLUMLER[0].baslik}>
+        <section className="section" id="paketler" data-basliksiz="" aria-label={BOLUMLER[0].baslik}>
           <Baslangic />
           <ul className="pz-paketler" data-sayi={UCRETLI_PAKETLER.length}>
             {UCRETLI_PAKETLER.map((id) => (
@@ -470,7 +470,7 @@ function Icerik() {
           <p className="pz-not">{FIYAT_TABLOSU_NOTU}</p>
         </section>
 
-        <section className="section" id="deger" aria-label={BOLUMLER[1].baslik}>
+        <section className="section" id="deger" data-basliksiz="" aria-label={BOLUMLER[1].baslik}>
           <DegerTablosu />
         </section>
 
