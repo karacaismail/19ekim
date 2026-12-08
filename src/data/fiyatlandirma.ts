@@ -438,7 +438,7 @@ const soz = (no: number) => {
 const GUVENCE_ADI = ozellik('feature.commerce.trade_assurance').canliAd;
 
 /** Paket dışı ek modüller: gelir modelleri kimliği. Hazır olanlar ilk satılacak modüldür. */
-const EK_MODUL_IDLERI = ['kurulum-egitim', 'rfq', 'sponsorlu-urun', 'kategori-vitrini', 'dogrulanmis-tedarikci', 'eklentiler', 'veri-raporlari', 'eslestirme-etkinlikleri', 'lojistik', 'beyaz-etiket'];
+const EK_MODUL_IDLERI = ['kurulum-egitim', 'rfq', 'sponsorlu-urun', 'kategori-vitrini', 'dogrulanmis-tedarikci', 'eklentiler', 'veri-raporlari', 'eslestirme-etkinlikleri', 'lojistik', 'alacak-sigortasi', 'beyaz-etiket'];
 const hazirModeller = MODELLER.filter((m) => EK_MODUL_IDLERI.includes(m.id) && m.hazirlik === 'hazir');
 const HAZIR = HAZIRLIK_ADI.hazir;
 
@@ -669,6 +669,7 @@ export const EK_MODULLER: EkModul[] = [
   modul('lojistik', 'Anlaşmalı kargo', 'Satıcı platformun toplu anlaşmasıyla daha ucuz gönderir.', 'Gönderi başına', 'Bütün paketler', [
     { platform: 'Alibaba.com', metin: 'Çin’deki satıcıya lojistik hizmetini yılda 3.500 Çin yuanına satar. Bilgi 2022 tarihlidir.', kaynaklar: [R.alibabaCin] },
   ]),
+  modul('alacak-sigortasi', 'Ticari alacak sigortası', 'Vadeli satışta alıcıdan alınacak para lisanslı bir sigorta ortağıyla güvenceye alınır.', 'Yıllık prim, sigorta şirketine ödenir', `${PRO.ad} ve ${KURUMSAL.ad}`, []),
   modul('beyaz-etiket', 'Beyaz etiketli mağaza', 'Satıcının kendi adıyla ve alan adıyla çalışan bir sipariş mağazası kurulur.', 'Kurulum ücreti ve aylık lisans', `Yalnız ${KURUMSAL.ad}`, [
     { platform: 'TradeIndia', metin: 'VIP Gold paketi alan adı, güvenli bağlantı sertifikası ve 10 dilde katalog içerir.', kaynaklar: [R.tradeindiaGold] },
   ]),
@@ -744,6 +745,23 @@ export const KARARLAR: Karar[] = [
     soru: 'Ekip hizmetleri, işi yapacak rol kadroya girmeden başlasın mı?',
     oneri:
       'Bu sayfa hayır önerir. Aylık büyüme görüşmesi, hesap yöneticisi, talep toplama ve esnaf akademisi ekibimizin yaptığı işlerdir. Her hizmet, işi yapacak rol kadroya girince söz olarak verilsin. Rollerin başlama sırası İstihdam takvimi sayfasındaki 2027 kadro planındadır. O güne kadar satış görüşmesinde bu hizmetler anlatılmasın.',
+  },
+  {
+    id: 'yillik-odeme',
+    soru: 'Yıllık peşin ödeme nasıl anlatılsın?',
+    oneri:
+      'Bugün yıllık peşin ödeme 10 aylık ücrete eşittir ve bazı metinler bunu “2 ay bedava” diye anlatır. Bu sayfa “2 ay bedava” dilinin kaldırılmasını önerir. Yıllık ödeme indirim değil, peşin ödeme seçeneği olarak yazılsın.',
+  },
+  {
+    id: 'tavsiye-odulu',
+    soru: 'Tavsiye ve davet ödülü ücretsiz ay olarak kalsın mı?',
+    oneri:
+      'Bugün tavsiye eden 2 ay, yeni satıcı 1 ay ücretsiz kullanır. Oyunlaştırma da her 5 aktif alıcıya 1 ay önerir. Bu, ücretsiz süre olmaması kararıyla çelişir. Bu sayfa ödülün ücretsiz ay yerine görünürlük ya da hizmet olmasını önerir.',
+  },
+  {
+    id: 'basic-kurulum',
+    soru: `${STANDART.ad} pakette ilk 20 ürünün yüklenmesi ücretsiz mi olsun?`,
+    oneri: `Yeni kayıtlar ve oyunlaştırma her yeni satıcıya 20 ürünün fotoğrafını ve yüklenmesini önerir. Fiyat tablosunda kurulum ${STANDART.ad} pakette bir kez ödenen ek hizmettir. Bu sayfa ilk 20 ürünü karşılama programının parçası yapmayı, tam kurulumu ek hizmet bırakmayı önerir. İlk sektörde ücretsiz yerinde doğrulama da aynı kararla çözülsün.`,
   },
 ];
 
