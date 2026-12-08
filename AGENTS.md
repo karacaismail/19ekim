@@ -1099,6 +1099,10 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     satır kendiliğinden sayılır. Sayfadaki işaretler: küme kutusunda `data-grup-kodu` ve `data-satir-sayisi`, satır
     başlığında `data-satir-kodu` (`<küme>.<satır>`), `data-satir-sira` ve `data-grup-kodu`, paket kartında ve sütun
     başlığında `data-paket` ve `data-ozellik-sayisi`. Ek modüller de motorda bir kümedir (`ek-moduller`).
+  - Yayın akışı (kullanıcı kararı 8 Aralık 2026 Salı, `.github/workflows/pages.yml`): PR'da ve `main`'e birleşmede yalnız
+    tip denetimi, UI kapısı ve derleme çalışır. `main`'e birleşince site testleri beklemeden yayınlanır. Tarayıcı testleri
+    yalnız iş akışı elle başlatılıp “testler” seçilince çalışır ve yayını durdurmaz. Aynı daldaki yeni çalışma eskisini
+    iptal eder. Eski “testsiz” seçeneği kalktı.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
 
