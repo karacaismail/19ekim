@@ -16,6 +16,7 @@ import {
   MARKA, CALISMA_DUZENI, ONBOARDING_ACIKLAMA, BAGLI, SEGIKA_ISTOC_ATFI,
   yukle, politika, p, rehberBolumleri, crmBelgesi,
 } from './kaynak.mjs';
+import { crmKisimlari, gorevKartiBolumu } from './crmEgitim.mjs';
 
 /** Sitedeki sekme kimliği, dosya adındaki kısa ad, belge adı ve kapakta "kime" satırı. */
 export const PERSONALAR = [
@@ -32,7 +33,7 @@ const yuzde = (n) => `%${sayi(Math.round(n * 1000) / 10)}`;
 const tl = (n) => `${sayi(n)} ₺`;
 const TANITIM_NOTU = 'Bu belge işinizi, kazancınızı ve şartlarınızı anlatır.';
 /** Bu dosyaların üretim tarihi. Onboarding setinin tarihi `kaynak.mjs` içindedir. */
-const TARIH = '3 Aralık 2026 Perşembe';
+const TARIH = '13 Aralık 2026 Pazar';
 
 /** İş ortaklarının ortak kazanç planı. Değerler `projeVarsayilani(proje)` sonucundan okunur. */
 function ortakKazanci(km, proje) {
@@ -142,7 +143,9 @@ async function politikaBelgeleri(proje, kisi) {
     baslik: `${kisi.ad} onboarding kılavuzu`, sunumBaslik: `${kisi.ad} onboarding eğitimi`, kime: kisi.kime, tarih: TARIH,
     giris: kadrolu ? [ONBOARDING_ACIKLAMA]
       : [ONBOARDING_ACIKLAMA, 'Siz şirketin kadrolu çalışanı değilsiniz. İş ortaklığı programıyla çalışırsınız.'],
-    kisimlar: [{ baslik: pol.ad, bolumler: rehberBolumleri(pol, { kadrolu, marka: proje, kazancBelgesi: tanitimAdi(proje, kisi) }) }],
+    // Görev kartı iş adımlarının hemen ardından gelir (oyunlaştırma, kullanıcı kararı 13 Aralık 2026 Pazar).
+    kisimlar: [{ baslik: pol.ad, bolumler: rehberBolumleri(pol, { kadrolu, marka: proje, kazancBelgesi: tanitimAdi(proje, kisi) })
+      .flatMap((b) => (b.baslik === 'İş adımları nelerdir?' ? [b, gorevKartiBolumu(pol)] : [b])) }],
   };
   return [tanitim, onboarding];
 }
@@ -180,8 +183,10 @@ async function crmBelgeleri(proje, kisi) {
     }],
   };
   const temel = await crmBelgesi(proje);
+  // CRM masasının onboarding metni sitedeki CRM masası rehberinden gelir (src/data/crmMasasi.ts, 13 Aralık 2026).
+  const kisimlar = await crmKisimlari(proje, temel.kisimlar[0], proje === 'istoc' ? temel.kisimlar[1] : null);
   const onboarding = {
-    ...temel, tur: 'onboarding', ...adlar(proje, kisi, 'onboarding'),
+    ...temel, kisimlar, tur: 'onboarding', ...adlar(proje, kisi, 'onboarding'),
     baslik: `${kisi.ad} onboarding kılavuzu`, sunumBaslik: `${kisi.ad} onboarding eğitimi`, kime: kisi.kime, tarih: TARIH,
   };
   return [tanitim, onboarding];

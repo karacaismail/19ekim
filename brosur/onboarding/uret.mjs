@@ -21,6 +21,7 @@ import { belgeler } from './kaynak.mjs';
 import { kitapcikHtml } from './kitapcik.mjs';
 import { sunumUret, sunumOnizlemeHtml } from './sunum.mjs';
 import { personaBelgeleri } from './persona.mjs';
+import { ikonHazirla } from './gorsel.mjs';
 
 const burasi = import.meta.dirname;
 const kok = resolve(burasi, '../..');
@@ -144,6 +145,7 @@ async function sunumDenetle(tarayici, b, slaytlar) {
 }
 
 const tarayici = await chromium.launch();
+await ikonHazirla(tarayici);
 try {
   for (const proje of ['segika', 'istoc']) {
     if (projeSuzgeci && projeSuzgeci !== proje) continue;
