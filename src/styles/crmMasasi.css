@@ -111,9 +111,22 @@
 .crm-senaryo { display: grid; gap: var(--space-3); padding: var(--inset-lg); background: var(--surface-accent); }
 .crm-senaryo h3 { margin: 0; }
 
+/* İki süreçli masa: süreç kartları, süreç sekmesi ve 14 günün yolu. */
+.crm-ic { display: grid; gap: var(--section-gap); padding-block-start: var(--space-6); }
+.crm-surec-paneli { min-inline-size: 0; }
+.crm-surecler { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.crm-surecler li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; padding: var(--inset-lg); background: var(--surface-raised); box-shadow: var(--shadow-soft); }
+.crm-surecler li > div { display: grid; gap: var(--space-1); }
+.crm-yol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.crm-yol li { display: grid; gap: var(--space-1); padding: var(--space-4); background: var(--surface-raised); box-shadow: var(--shadow-soft); }
+.crm-yol li:last-child { background: var(--surface-accent); }
+.crm-yol-ust { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+.crm-yol-gun { font-weight: var(--weight-bold); }
+.crm-bag { display: inline-flex; align-items: center; min-block-size: var(--hit-min); color: var(--text-link); font-weight: var(--weight-semibold); }
+
 @container (min-width: 40em) {
   .crm-hedefler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .crm-kartlar, .crm-baslangic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .crm-kartlar, .crm-baslangic, .crm-surecler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container (min-width: 56em) {
   .crm-hedefler { grid-template-columns: repeat(3, minmax(0, 1fr)); }

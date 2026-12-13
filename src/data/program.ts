@@ -346,7 +346,7 @@ export function makeProgram(p: Params) {
   const hiringOrder: HiringStep[] = [
     { no: 1, title: 'İsmail Karaca', role: 'yonetici', date: 'Şimdi', count: '—', note: 'Strateji ve operasyonu yönetir. Dijital pazarlama uzmanı gelene kadar Meta reklamlarını da yürütür', status: 'karar' },
     { no: 2, title: 'Asistan', role: 'asistan', date: longDate(start), count: String(p.asistanCount), note: `Onay bekliyor. Asistan alınmazsa dijital pazarlama ${longDate(p.dijitalAltDate)} günü başlar`, status: 'bekliyor' },
-    { no: 3, title: 'İstoç Pazarlama CRM uzmanı', role: 'pazarlamaci', date: longDate(start), count: String(p.masaCount), note: 'Günde 60 arama, 3 randevu', status: 'karar' },
+    { no: 3, title: 'İstoç Pazarlama CRM uzmanı', role: 'pazarlamaci', date: longDate(start), count: String(p.masaCount), note: 'Günde 100 arama, 2 randevu', status: 'karar' },
     { no: 4, title: 'Saha satış uzmanı', role: 'saha-uzmani', date: longDate(start), count: String(p.sahaCount), note: 'Kayıt, onboarding ve abonelik işlerini yürütür, sonra ağla büyür', status: 'karar' },
     { no: 5, title: 'Dijital pazarlama', role: 'dijital-pazarlama', date: `${longDate(start)} (asistan yoksa ${longDate(p.dijitalAltDate)})`, count: String(p.dijitalCount), note: t1('Ölçüm araçları Google Analytics 4 (GA4), Yandex Metrica ve Google Tag Manager (GTM) 13 Kasım Cuma günü kurulur. Ocak’ta günde 3 video, %80 otomatik paylaşım'), status: 'karar' },
     { no: 6, title: 'Organizatör', role: 'organizator', date: longDate(dec), count: String(p.organizatorCount), note: 'Haftada 5 eğitim, ≥ 50 katılımcı', status: 'karar' },

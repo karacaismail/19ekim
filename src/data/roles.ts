@@ -96,22 +96,23 @@ const pazarlamaci: Role = {
   seeks: ['Pazarlama dili', 'Canva', 'sosyal medya kullanımı'],
   mission: 'Telefon, WhatsApp ve e-postayla iStoc’la ilgilenen müşteri adaylarını bulursunuz. Saha ekibi için bu adaylarla randevu ayarlarsınız. CRM kayıtlarını her gün güncellersiniz.',
   tasks: [
-    { task: 'Tanımadığınız kişileri arama (soğuk arama)', measure: 'Günde 60 kişiyi arayın. Bunların 20’siyle nitelikli görüşme yapın.' },
-    { task: 'Saha ekibi için randevu', measure: 'Günde 3 randevu ayarlayın. Alınan randevuların en az %70’i yapılmalı.' },
+    { task: 'Satış öncesi pazarlama: tanımadığınız satıcıları arama (soğuk arama)', measure: 'Günde toplam 100 arama yapın. Kabul aralığı 90 ile 110 arasıdır. Aramaların yaklaşık 80’i yeni satıcı adayıdır. Bunların 8’iyle nitelikli görüşme yapın.' },
+    { task: 'Saha ekibi için kurulum randevusu', measure: 'Günde 2 randevu ayarlayın. Haftada 12 randevu hedeflenir. Alınan randevuların en az %70’i yapılmalı.' },
+    { task: 'Satış sonrası müşteri desteği', measure: 'Aramaların yaklaşık 20’si destek aramasıdır. Yeni kaydı aynı gün arayın. İlk 14 günün destek aramalarını takvimdeki günde yapın. Ücretli satıcıyı ayda bir arayın.' },
     { task: 'İzin veren kişilere WhatsApp ve e-posta', measure: 'Günde 20 kişiye özel mesaj gönderin. Bu kişiler mesaj almaya izin vermiş olmalı. Haftada 1 bülten gönderin.' },
     { task: 'Veri ve CRM', measure: 'Her gün CRM’e 40 yeni müşteri adayı ekleyin. Her görüşmeyi aynı gün CRM’e yazın.' },
   ],
   kpis: [
-    { metric: 'Arama', value: '60', unit: 'arama', when: 'Her gün, 16 Kasım Pazartesi gününden başlayarak' },
-    { metric: 'Randevu', value: '18', unit: 'randevu', when: 'Her hafta, Ocak 2027’de' },
+    { metric: 'Arama', value: '100', unit: 'arama', when: 'Her gün. Kabul aralığı 90 ile 110 arasıdır.' },
+    { metric: 'Randevu', value: '12', unit: 'randevu', when: 'Her hafta. Kabul aralığı 10 ile 14 arasıdır.' },
     { metric: 'Gerçekleşen randevu oranı', value: 'En az %70', unit: '', when: 'Aralık’tan başlayarak' },
     { metric: 'Uzaktan kazanılan aktif satıcı', value: '16', unit: 'satıcı', when: '30 Ocak Cumartesi gününe kadar toplam. İstoç Pazarlama CRM uzmanı ile dijital pazarlama uzmanının ortak hedefidir.' },
   ],
-  ramp: { metric: 'Haftalık randevu', values: [12, 15, 18] },
+  ramp: { metric: 'Haftalık randevu', values: [6, 12, 12] },
   plan: [
-    { from: '2026-11-02', to: '2026-11-28', action: 'Telefon konuşma metninin ilk iki sürümünü yazar. CRM’i kurar. 200 olası satıcıyı CRM’e kaydeder', target: 'Haftada 12 randevu' },
-    { from: '2026-11-30', to: '2026-12-26', action: 'Oda ve dernek listelerindeki firmalarla iletişime geçer. Tavsiye ister', target: 'Haftada 15 randevu alınır. Randevuların en az %70’i gerçekleşir' },
-    { from: '2026-12-28', to: '2027-01-30', action: 'Üye olan ama henüz aktif olmayan satıcıları arar. Arama rehberini yazar', target: 'Haftada 18 randevu', milestone: true },
+    { from: '2026-11-02', to: '2026-11-28', action: 'Telefon konuşma metninin ilk iki sürümünü yazar. CRM’i kurar. 200 olası satıcıyı CRM’e kaydeder', target: 'Haftada 6 randevu. Arama sayısı adım adım 100’e çıkar' },
+    { from: '2026-11-30', to: '2026-12-26', action: 'Oda ve dernek listelerindeki firmalarla iletişime geçer. Tavsiye ister', target: 'Günde 100 arama ve haftada 12 randevu. Randevuların en az %70’i gerçekleşir' },
+    { from: '2026-12-28', to: '2027-01-30', action: 'Üye olan ama henüz aktif olmayan satıcıları arar. Arama rehberini yazar', target: 'Haftada 12 randevu ve 9 gerçekleşen görüşme', milestone: true },
   ],
   hours: { weekday: WEEKDAY, saturday: SATURDAY, weeklyNet: WEEKLY, fromFeb: FROM_FEB },
   daily: day([
@@ -376,21 +377,21 @@ const segika: Role = {
   mission:
     'Segika markalı SGK teşvik yazılımını telefon, WhatsApp ve e-postayla tanıtırsınız. İlgilenen kişilerle ürün tanıtımı (demo) randevusu ayarlarsınız. CRM’deki Segika hattını her gün güncellersiniz. Bu rol, İstoç Pazarlama CRM uzmanı rolüyle aynı yöntemle çalışır.',
   tasks: [
-    { task: 'Tanımadığınız işverenleri, mali müşavirleri ve insan kaynakları sorumlularını arama (soğuk arama)', measure: 'Günde 60 kişiyi arayın. Bunların 20’siyle nitelikli görüşme yapın.' },
-    { task: 'Ürün tanıtımı (demo) randevusu', measure: 'Günde 3 randevu ayarlayın. Alınan randevuların en az %70’i yapılmalı.' },
+    { task: 'Tanımadığınız işverenleri, mali müşavirleri ve insan kaynakları sorumlularını arama (soğuk arama)', measure: 'Günde 100 kişiyi arayın. Kabul aralığı 90 ile 110 arasıdır. Bunların 10’uyla nitelikli görüşme yapın.' },
+    { task: 'Ürün tanıtımı (demo) randevusu', measure: 'Günde 2 randevu ayarlayın. Haftada 12 randevu hedeflenir. Alınan randevuların en az %70’i yapılmalı.' },
     { task: 'İzin veren kişilere WhatsApp ve e-posta', measure: 'Günde 20 kişiye özel mesaj gönderin. Bu kişiler mesaj almaya izin vermiş olmalı. Haftada 1 bülten gönderin.' },
     { task: 'Veri ve CRM (Segika hattı)', measure: 'Her gün CRM’e 40 yeni müşteri adayı ekleyin. Her görüşmeyi aynı gün CRM’e yazın.' },
   ],
   kpis: [
-    { metric: 'Arama', value: '60', unit: 'arama', when: 'Her gün, 16 Kasım Pazartesi gününden başlayarak' },
-    { metric: 'Randevu', value: '18', unit: 'randevu', when: 'Her hafta, Ocak 2027’de' },
+    { metric: 'Arama', value: '100', unit: 'arama', when: 'Her gün. Kabul aralığı 90 ile 110 arasıdır.' },
+    { metric: 'Randevu', value: '12', unit: 'randevu', when: 'Her hafta. Kabul aralığı 10 ile 14 arasıdır.' },
     { metric: 'Gerçekleşen randevu oranı', value: 'En az %70', unit: '', when: 'Aralık’tan başlayarak' },
     { metric: 'Yeni müşteri adayı (CRM)', value: '40', unit: 'aday', when: 'Her gün, 16 Kasım Pazartesi gününden başlayarak' },
   ],
   plan: [
-    { from: '2026-11-02', to: '2026-11-28', action: 'Segika için telefon konuşma metninin ilk iki sürümünü yazar. İşverenlerden ve mali müşavirlerden hedef liste çıkarır. CRM’de Segika hattını hazırlar', target: 'Haftada 12 randevu' },
-    { from: '2026-11-30', to: '2026-12-26', action: 'Mali müşavir ve insan kaynakları topluluklarıyla iletişime geçer. Tavsiye ister', target: 'Haftada 15 randevu alınır. Randevuların en az %70’i gerçekleşir' },
-    { from: '2026-12-28', to: '2027-01-30', action: 'Tanıtımdan (demo) sonra müşteriyi takip eder. Arama rehberini yazar', target: 'Haftada 18 randevu', milestone: true },
+    { from: '2026-11-02', to: '2026-11-28', action: 'Segika için telefon konuşma metninin ilk iki sürümünü yazar. İşverenlerden ve mali müşavirlerden hedef liste çıkarır. CRM’de Segika hattını hazırlar', target: 'Haftada 6 randevu. Arama sayısı adım adım 100’e çıkar' },
+    { from: '2026-11-30', to: '2026-12-26', action: 'Mali müşavir ve insan kaynakları topluluklarıyla iletişime geçer. Tavsiye ister', target: 'Günde 100 arama ve haftada 12 randevu. Randevuların en az %70’i gerçekleşir' },
+    { from: '2026-12-28', to: '2027-01-30', action: 'Tanıtımdan (demo) sonra müşteriyi takip eder. Arama rehberini yazar', target: 'Haftada 12 randevu ve 9 gerçekleşen görüşme', milestone: true },
   ],
 };
 
