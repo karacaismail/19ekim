@@ -6,6 +6,8 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { MARKA, TARIH } from './kaynak.mjs';
 import { TEMA, GORSEL } from './tema.mjs';
+import { PASTEL, ton, ikonSvg, ikonPng, bolumIkonu, BEYAZ } from './gorsel.mjs';
+import { gorselMi, gorselSlaytlar, pik, metinBoyu } from './sunumGorsel.mjs';
 
 const require = createRequire(import.meta.url);
 const PptxGenJS = require('pptxgenjs');
@@ -108,13 +110,46 @@ function sayfala(baslik, liste) {
 export function slaytlariKur(b) {
   const s = [{ tur: 'kapak' }];
   const tek = b.kisimlar.length === 1;
+  let sira = 0;
   if (b.giris) s.push({ tur: 'icerik', baslik: 'Bu eğitim hakkında', paragraflar: b.giris.map((m) => par('p', m)) });
   if (!tek) s.push({ tur: 'icerik', baslik: 'Bu eğitimde neler var?', paragraflar: b.kisimlar.map((k, i) => par('alt', `Bölüm ${i + 1}: ${k.baslik}`)) });
   b.kisimlar.forEach((k, i) => {
-    s.push({ tur: 'ayirac', ust: tek ? '' : `Bölüm ${i + 1}`, baslik: k.baslik });
+    s.push({ tur: 'ayirac', ust: tek ? '' : `Bölüm ${i + 1}`, baslik: k.baslik, ikonlar: k.bolumler.map((x) => bolumIkonu(x.baslik)) });
     for (const bolum of k.bolumler) {
-      const liste = bolum.bloklar.flatMap(ogeler);
-      for (const sl of sayfala(bolum.baslik, liste)) s.push({ ...sl, ust: k.baslik });
+      // Metin blokları birikir. Görsel blok gelince biriken metin slayta dökülür, görsel blok kendi slaytlarına çizilir.
+      const ikon = bolumIkonu(bolum.baslik);
+      const tonu = ton(sira++);
+      let liste = [];
+      let ilk = true;
+      const ekle = (sl) => { s.push({ ...sl, baslik: ilk ? bolum.baslik : `${bolum.baslik} (devam)`, ust: k.baslik, ikon, ton: tonu }); ilk = false; };
+      let sonGorsel = null;
+      const dok = () => {
+        // Görselden sonra gelen kısa not, yer varsa görsel slaytın altına yazılır.
+        const parlar = liste.flat();
+        if (sonGorsel && parlar.length && parlar.every((x) => x.tur === 'p')) {
+          const metin = parlar.map((x) => x.metin).join(' ');
+          const alt = Math.max(...sonGorsel.nesneler.map((o) => o.y + o.h));
+          const boy = metinBoyu(metin, 16, GOVDE_W) + 0.05;
+          if (alt + 0.2 + boy <= GOVDE_Y + GOVDE_H) {
+            sonGorsel.nesneler.push({ tip: 'metin', x: KENAR, y: alt + 0.2, w: GOVDE_W, h: boy, paragraflar: [{ metin, boyut: 16, renk: '#16181a', kalin: false }] });
+            liste = [];
+          }
+        }
+        sonGorsel = null;
+        if (liste.length) for (const sl of sayfala(bolum.baslik, liste)) ekle(sl);
+        liste = [];
+      };
+      for (const blok of bolum.bloklar) {
+        if (!gorselMi(blok)) { liste.push(...ogeler(blok)); continue; }
+        // Görselden önceki kısa açıklama ayrı slayt olmaz. Görsel slaytın başlığının altına yazılır.
+        const parlar = liste.flat();
+        const giris = parlar.map((x) => x.metin).join(' ');
+        const kisa = parlar.length && parlar.every((x) => x.tur === 'p') && metinBoyu(giris, 14, GOVDE_W - 1.25) <= 0.5;
+        if (kisa) liste = []; else dok();
+        gorselSlaytlar(blok).forEach((nesneler, j) => ekle({ tur: 'gorsel', nesneler, giris: kisa && !j ? giris : null }));
+        sonGorsel = s.at(-1);
+      }
+      dok();
     }
   });
   return s;
@@ -153,22 +188,34 @@ function ciz(b, sl, no) {
     return [
       { tip: 'kutu', x: 0, y: 0, w: W, h: H, renk: t.koyu },
       ...(sl.ust ? [m(KENAR, 2.4, GOVDE_W, 0.5, tekPar(sl.ust, 20, t.vurguSekil, true))] : []),
-      m(KENAR, 3.0, GOVDE_W, 2.0, tekPar(sl.baslik, 40, t.koyuMetin, true)),
+      m(KENAR, 3.0, 8.2, 2.0, tekPar(sl.baslik, 40, t.koyuMetin, true)),
+      ...[...new Set([...(sl.ikonlar ?? []), 'kupa', 'yildiz', 'hedef', 'roket', 'parilti', 'el'])].slice(0, 6)
+        .flatMap((ad, i) => pik(ad, ton(i + no), W - KENAR - 3.3 + (i % 3) * 1.15, 2.3 + Math.floor(i / 3) * 1.15, 0.85)),
       m(KENAR, 6.85, 9, 0.4, tekPar(belgeAdi(b, b.sunumBaslik), 12, t.koyuIkincil)),
       m(W - KENAR - 1, 6.85, 1, 0.4, tekPar(String(no), 12, t.koyuIkincil), { hiza: 'right' }),
     ];
   }
-  return [
-    { tip: 'kutu', x: 0, y: 0, w: W, h: H, renk: t.kagit },
+  const ust = [
+    { tip: 'kutu', x: 0, y: 0, w: W, h: H, renk: sl.tur === 'gorsel' ? BEYAZ : t.kagit },
     { tip: 'kutu', x: 0, y: 0, w: W, h: 0.12, renk: t.vurguSekil },
-    m(KENAR, 0.42, GOVDE_W, 0.4, tekPar(sl.ust ?? '', 14, t.ikincil, true)),
-    m(KENAR, 0.82, GOVDE_W, 0.85, tekPar(sl.baslik, 28, t.baslik, true)),
+    ...(sl.ikon ? pik(sl.ikon, sl.ton, KENAR, 0.5, 0.95) : []),
+    m(KENAR + (sl.ikon ? 1.25 : 0), 0.42, GOVDE_W - 1.25, 0.4, tekPar(sl.ust ?? '', 14, t.ikincil, true)),
+    m(KENAR + (sl.ikon ? 1.25 : 0), 0.82, GOVDE_W - 1.25, sl.giris ? 0.52 : 0.85, tekPar(sl.baslik, 28, t.baslik, true)),
+    ...(sl.giris ? [m(KENAR + 1.25, 1.33, GOVDE_W - 1.25, 0.5, tekPar(sl.giris, 14, t.metin))] : []),
+  ];
+  const alt = [
+    m(KENAR, 6.95, 9, 0.35, tekPar(belgeAdi(b, b.sunumBaslik), 12, t.ikincil)),
+    m(W - KENAR - 1, 6.95, 1, 0.35, tekPar(String(no), 12, t.ikincil), { hiza: 'right' }),
+  ];
+  if (sl.tur === 'gorsel') return [...ust, ...sl.nesneler, ...alt];
+  return [
+    ...ust,
+    ...(sl.ton ? [{ tip: 'kutu', x: 0, y: GOVDE_Y, w: 0.22, h: GOVDE_H, renk: PASTEL[sl.ton].guclu }] : []),
     m(KENAR, GOVDE_Y, GOVDE_W, GOVDE_H + 0.05, sl.paragraflar.map((p, i) => {
       const bc = BICIM[p.tur];
       return { metin: p.metin, boyut: bc.boyut, renk: t[bc.renk], kalin: Boolean(bc.kalin), madde: Boolean(bc.madde), once: i ? bc.once : 0 };
     }), { govde: true }),
-    m(KENAR, 6.95, 9, 0.35, tekPar(belgeAdi(b, b.sunumBaslik), 12, t.ikincil)),
-    m(W - KENAR - 1, 6.95, 1, 0.35, tekPar(String(no), 12, t.ikincil), { hiza: 'right' }),
+    ...alt,
   ];
 }
 
@@ -193,10 +240,15 @@ export async function sunumUret(b, yol) {
   pptx.author = MARKA[b.proje];
   pptx.title = belgeAdi(b, b.sunumBaslik);
   pptx.lang = 'tr-TR';
-  slaytlar.forEach((sl, i) => {
+  for (const [i, sl] of slaytlar.entries()) {
     const s = pptx.addSlide();
     for (const o of ciz(b, sl, i + 1)) {
-      if (o.tip === 'kutu') s.addShape(pptx.ShapeType.rect, { x: o.x, y: o.y, w: o.w, h: o.h, fill: { color: hex(o.renk) }, line: { color: hex(o.renk), width: 0 } });
+      if (o.tip === 'kutu' || o.tip === 'elips') {
+        s.addShape(o.tip === 'kutu' ? pptx.ShapeType.rect : pptx.ShapeType.ellipse, { x: o.x, y: o.y, w: o.w, h: o.h, fill: { color: hex(o.renk) },
+          line: o.cizgi ? { color: hex(o.cizgi), width: 1.5 } : { color: hex(o.renk), width: 0 } });
+      } else if (o.tip === 'ikon') {
+        s.addImage({ data: `data:image/png;base64,${readFileSync(await ikonPng(o.ad, o.renk)).toString('base64')}`, x: o.x, y: o.y, w: o.w, h: o.h });
+      }
       else if (o.tip === 'resim') {
         const veri = `data:image/${o.yol.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(o.yol).toString('base64')}`;
         if (!o.yol.endsWith('.jpg')) s.addImage({ data: veri, x: o.x, y: o.y, w: o.w, h: o.h });
@@ -213,10 +265,10 @@ export async function sunumUret(b, yol) {
           text: p.metin,
           options: { fontSize: p.boyut, bold: p.kalin, color: hex(p.renk), breakLine: j < o.paragraflar.length - 1, paraSpaceBefore: p.once || 0, bullet: p.madde ? { indent: 18 } : false },
         }));
-        s.addText(runs, { x: o.x, y: o.y, w: o.w, h: o.h, fontFace: FONT, valign: 'top', align: o.hiza ?? 'left', margin: 0, fit: 'none', lineSpacingMultiple: 1.0 });
+        s.addText(runs, { x: o.x, y: o.y, w: o.w, h: o.h, fontFace: FONT, valign: o.dikey ?? 'top', align: o.hiza ?? 'left', margin: 0, fit: 'none', lineSpacingMultiple: 1.0 });
       }
     }
-  });
+  }
   await pptx.writeFile({ fileName: yol, compression: true });
   return slaytlar;
 }
@@ -233,9 +285,10 @@ export function sunumOnizlemeHtml(b, slaytlar, { yazdir = false } = {}) {
   const resim = (yol) => `data:image/${yol.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(yol).toString('base64')}`;
   const govde = slaytlar.map((sl, i) => `${yazdir ? `<div class="sayfa" style="background:${ciz(b, sl, i + 1)[0].renk}">` : ''}<div class="slayt">${ciz(b, sl, i + 1).map((o) => {
     const yer = `left:${px(o.x)};top:${px(o.y)};width:${px(o.w)};height:${px(o.h)}`;
-    if (o.tip === 'kutu') return `<div style="position:absolute;${yer};background:${o.renk}"></div>`;
+    if (o.tip === 'kutu' || o.tip === 'elips') return `<div style="position:absolute;${yer};background:${o.renk};box-sizing:border-box;${o.cizgi ? `border:3px solid ${o.cizgi};` : ''}${o.tip === 'elips' ? 'border-radius:50%;' : ''}"></div>`;
+    if (o.tip === 'ikon') return `<div class="ikon" style="position:absolute;${yer}">${ikonSvg(o.ad, o.renk, 24, 2)}</div>`;
     if (o.tip === 'resim') return `<img style="position:absolute;${yer};object-fit:cover;object-position:${KIRPMA_X * 100}% 50%" src="${resim(o.yol)}" alt="">`;
-    return `<div class="metin" data-slayt="${i + 1}" style="position:absolute;${yer};text-align:${o.hiza ?? 'left'}">${o.paragraflar.map((p) => `<p class="${p.madde ? 'madde' : ''}" style="font-size:${p.boyut * 2}px;color:${p.renk};font-weight:${p.kalin ? 700 : 400};margin-top:${(p.once || 0) * 2}px">${kac(p.metin)}</p>`).join('')}</div>`;
+    return `<div class="metin${o.dikey === 'middle' ? ' orta' : ''}" data-slayt="${i + 1}" style="position:absolute;${yer};text-align:${o.hiza ?? 'left'}">${o.paragraflar.map((p) => `<p class="${p.madde ? 'madde' : ''}" style="font-size:${p.boyut * 2}px;color:${p.renk};font-weight:${p.kalin ? 700 : 400};margin-top:${(p.once || 0) * 2}px">${kac(p.metin)}</p>`).join('')}</div>`;
   }).join('')}</div>${yazdir ? '</div>' : ''}`).join('\n');
   const yazdirCss = yazdir ? `@page { size: 297mm 210mm; margin: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -246,6 +299,8 @@ body { background: none; }
 body { margin: 0; background: #888; font-family: Arial; }
 .slayt { position: relative; width: 1920px; height: 1080px; overflow: hidden; margin-bottom: 20px; }
 .metin { overflow: hidden; }
+.metin.orta { display: flex; flex-direction: column; justify-content: safe center; }
+.ikon svg { width: 100%; height: 100%; display: block; }
 .metin p { margin: 0; line-height: 1.2; white-space: pre-wrap; overflow-wrap: break-word; }
 .metin p.madde { padding-left: 36px; position: relative; }
 .metin p.madde::before { content: "•"; position: absolute; left: 4px; }
