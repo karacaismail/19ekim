@@ -11,8 +11,8 @@ import { TanitimDosyalari } from '../components/TanitimDosyalari';
 import { OnboardingDosyalari } from '../components/OnboardingDosyalari';
 import { ReklamPlaniBaglantisi } from '../components/ReklamPlaniBaglantisi';
 
-/* Segika CRM masası yol haritası yalnız bu sekme açılınca yüklenir. */
-const SegikaCrmYolHaritasi = lazy(() => import('../components/SegikaCrmYolHaritasi'));
+/* CRM masası rehberi yalnız bu sekme açılınca yüklenir. Segika ve iStoc aynı rehberi kendi verisiyle kullanır. */
+const CrmMasasi = lazy(() => import('../components/CrmMasasi'));
 
 const PROJELER = [{ id: 'istoc', ad: 'iStoc' }, { id: 'segika', ad: 'Segika' }] as const;
 // Kullanıcı kararı 17 Kasım 2026: “Öncü ortak” rolü ve bütün içeriği bu sayfadan kalktı. Eski adres ilk role döner.
@@ -20,7 +20,7 @@ type RehberRol = Exclude<RolId, 'oncu'>;
 /* Kullanıcı kararı 17 Kasım 2026 Salı: "Çözüm ortağı" ilk sekmedir ve sayfa bu sekmeyle açılır. */
 const ROLLER = PERSONALAR.filter((p): p is typeof p & { id: RehberRol } => p.id !== 'oncu')
   .sort((a, b) => Number(b.id === 'cozum') - Number(a.id === 'cozum'));
-/* Beşinci sekme pazarlama CRM masasıdır. Bu sekmede rehber yoktur. Sekme yalnız onboarding dosyalarını indirtir. */
+/* Beşinci sekme pazarlama CRM masasıdır. Sekme CRM masası rehberini ve dosyaları gösterir. */
 type Sekme = RehberRol | 'crm';
 const SEKMELER: { id: Sekme }[] = [...ROLLER, { id: 'crm' }];
 const KISA_ADLAR: Record<Sekme, string> = {
@@ -143,9 +143,9 @@ function RehberSekmeleri({ eskiRol }: { eskiRol?: RolId }) {
                 </div> : <p className="pol-yukleme" role="status">{proje.ad} rehberi yükleniyor.</p>}
             </Tabs.Panel>)}
             <Tabs.Panel value="crm">
-              {proje.id === 'segika' ? <Suspense fallback={<p className="pol-yukleme" role="status">Yol haritası yükleniyor.</p>}>
-                <SegikaCrmYolHaritasi />
-              </Suspense> : null}
+              <Suspense fallback={<p className="pol-yukleme" role="status">CRM masası rehberi yükleniyor.</p>}>
+                <CrmMasasi proje={proje.id} />
+              </Suspense>
             </Tabs.Panel>
           </Tabs>
         </Tabs.Panel>)}
