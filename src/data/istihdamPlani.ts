@@ -109,8 +109,8 @@ export const PLAN_ROLLERI: PlanRolu[] = [
     tarih: '2026-11-23',
     saat: 158,
     oneriSaat: 126,
-    hedef: 'İsmail Karaca’nın hedefi günde 60 arama ve 3 randevudur.',
-    baslangic: 'İşe başladıktan sonra günlük arama sayısı adım adım artar. 2. haftada 20, 3. haftada 40 olur. 4. haftada 50, 8. haftada 60 olur. İlk 30 günde günde 1 ya da 2 randevu beklenir.',
+    hedef: 'Günde 100 arama ve 2 randevu. Arama kabul aralığı 90 ile 110 arasıdır.',
+    baslangic: 'İlk hafta eğitimdir ve günde 30 arama yapılır. 2. haftada günde 60 arama yapılır. 3. haftadan sonra günde 100 arama yapılır.',
     kosul: 'Satıcıların sisteme alışma işini başka biri üstlenebilir. O zaman İstoç Pazarlama CRM uzmanının işi 126 saate iner.',
   },
   {
@@ -142,8 +142,8 @@ export const PLAN_ROLLERI: PlanRolu[] = [
     tarih: '2026-11-23',
     saat: 154,
     oneriSaat: 129,
-    hedef: 'Günde 40 arama, sonra kademeli olarak 60.',
-    baslangic: 'İlk 60 gün günde 40 arama yapılırsa yük 129 saate iner ve destek kalitesi korunur.',
+    hedef: 'Günde 100 arama ve 2 randevu. Arama kabul aralığı 90 ile 110 arasıdır.',
+    baslangic: 'İlk hafta eğitimdir ve günde 30 arama yapılır. 2. haftada günde 60 arama yapılır. 3. haftadan sonra günde 100 arama yapılır.',
     kosul: 'Uzman danışma hattı hazır olunca başlar.',
   },
   {

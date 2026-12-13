@@ -3,7 +3,9 @@ import {
   IconPhone, IconHeadset, IconNotes, IconCalendarEvent, IconMessage, IconUserPlus, IconDeviceDesktop, IconPercentage,
   IconNews, IconBuildingStore, IconCircleCheck, IconX, IconLock, IconAlertTriangle, IconClock, IconArrowDown,
 } from '@tabler/icons-react';
+import { Tabs } from '@mantine/core';
 import { num } from '../lib/format';
+import { href } from '../lib/paths';
 import * as V from '../data/crmMasasi';
 import type { CrmProje, IkonAdi } from '../data/crmMasasi';
 import '../styles/crmMasasi.css';
@@ -87,24 +89,10 @@ function HedefKartlari({ hedefler }: { hedefler: V.Hedef[] }) {
   </ul>;
 }
 
-export default function CrmMasasi({ proje }: { proje: CrmProje }) {
-  const v = V.CRM_VERI[proje];
-  const dizin: [string, string][] = [
-    ['crm-bugun', 'Bugün'], ['crm-hafta', 'Bu hafta'], ['crm-sinir', 'Sınırlarım'], ['crm-gun', 'Günüm'],
-    ['crm-konusma', 'Ne diyeceğim'], ['crm-itiraz', 'Müşteri şunu derse'], ['crm-anlat', 'Ne anlatacağım'], ['crm-ilerle', 'İlerleme'],
-  ];
-  return <div className="crm">
-    <header className="crm-gorev">
-      <p className="crm-gorev-ust">{v.urun} CRM masası rehberi</p>
-      <h2 className="crm-gorev-cumle">{v.gorev}</h2>
-      <p className="crm-gorev-alt">{v.gorevAlt}</p>
-      <p className="crm-gorev-kim"><IconPhone aria-hidden="true" size={20} /> {v.kimiAradiniz}</p>
-    </header>
 
-    <nav className="crm-dizin" aria-label="Bu rehberdeki bölümler">
-      <ul>{dizin.map(([id, ad]) => <li key={id}><a href={`#${id}`}>{ad}</a></li>)}</ul>
-    </nav>
-
+/** Satış öncesi pazarlama: hedefler, konuşma ve anlatılacaklar. */
+function Pazarlama({ v }: { v: V.CrmVeri }) {
+  return <div className="crm-ic">
     <Bolum id="crm-bugun" soru="Bugün ne yapacağım?" alt="Her gün bu altı işi yaparsınız. Büyük sayı hedeftir. Altındaki aralık kabul edilen sınırdır.">
       <HedefKartlari hedefler={v.gunluk} />
       <div className="crm-ornek-kutu">
@@ -118,7 +106,7 @@ export default function CrmMasasi({ proje }: { proje: CrmProje }) {
 
     <Bolum id="crm-hafta" soru="Bu hafta neyi tutturacağım?" alt="Haftalık hedef esastır. Bir gün eksik kalırsa ertesi gün tamamlayabilirsiniz.">
       <HedefKartlari hedefler={v.haftalik} />
-      <h3>100 aramadan ne çıkar?</h3>
+      <h3>{v.huniBaslik}</h3>
       <p>Bu sayılar orta değerdir. Her gün aynı çıkmaz. Ortalamada böyle olur.</p>
       <ol className="crm-huni">{v.huni.map((h) => <HuniSatiri key={h.ad} {...h} />)}</ol>
       <p className="crm-not"><IconArrowDown aria-hidden="true" size={18} /> Yani her gün yaklaşık 2 randevu, her hafta yaklaşık 12 randevu çıkar.</p>
@@ -129,19 +117,6 @@ export default function CrmMasasi({ proje }: { proje: CrmProje }) {
       </Acilir>
       <Acilir baslik="Sayı düşerse ne yaparım?">
         <dl className="crm-dl">{V.SAYI_DUSERSE.map((x) => <div key={x.durum}><dt>{x.durum}</dt><dd>{x.yap}</dd></div>)}</dl>
-      </Acilir>
-    </Bolum>
-
-    <Bolum id="crm-sinir" soru="Sınırlarım neler?" alt="Bu kurallar herkes içindir. Kurala uymak sizi ve müşteriyi korur.">
-      <ul className="crm-sinirlar">
-        {[...v.sinirlar, ...V.ORTAK_SINIRLAR].map((x) => <li key={x}><IconX aria-hidden="true" size={20} /><span>{x}</span></li>)}
-      </ul>
-    </Bolum>
-
-    <Bolum id="crm-gun" soru="Günüm nasıl geçer?" alt="Hafta içi 08.30’da başlar, 18.30’da biter.">
-      <ol className="crm-saatler">{V.GUN_PLANI.map(([s, x]) => <li key={s}><span className="crm-saat"><IconClock aria-hidden="true" size={18} /> {s}</span><span>{x}</span></li>)}</ol>
-      <Acilir baslik="Cumartesi nasıl geçer?">
-        <ol className="crm-saatler">{V.CUMARTESI.map(([s, x]) => <li key={s}><span className="crm-saat"><IconClock aria-hidden="true" size={18} /> {s}</span><span>{x}</span></li>)}</ol>
       </Acilir>
     </Bolum>
 
@@ -185,6 +160,79 @@ export default function CrmMasasi({ proje }: { proje: CrmProje }) {
       <p className="crm-not">{v.fiyat.not}</p>
       <h3>CRM’e ne yazarım?</h3>
       <ul className="crm-liste">{v.crmKaydi.map((x) => <li key={x}>{x}</li>)}</ul>
+    </Bolum>
+  </div>;
+}
+
+/** Satış sonrası müşteri desteği (iStoc): hedefler, 14 günün yolu ve sık durumlar. */
+function Destek({ d }: { d: V.DestekSureci }) {
+  return <div className="crm-ic">
+    <Bolum id="crm-destek" soru="Destekte ne yapacağım?" alt={d.ozet}>
+      <HedefKartlari hedefler={d.hedefler} />
+    </Bolum>
+    <Bolum id="crm-yol" soru="Kayıttan sonraki 14 gün nasıl geçer?" alt="Her adımda CRM kartının durumunu değiştirin. Durum adı sağda yazar.">
+      <ol className="crm-yol">{d.yol.map((y) => <li key={y.ad}>
+        <p className="crm-yol-ust"><span className="crm-yol-gun">{y.gun}</span><span className="crm-hap">“{y.durum}”</span></p>
+        <p className="crm-kart-ad">{y.ad}</p>
+        <p>{y.ne}</p>
+      </li>)}</ol>
+      <p><a className="crm-bag" href={href('/onboarding/')}>Bütün adımlar “Onboarding” sayfasında</a></p>
+    </Bolum>
+    <Bolum id="crm-durum" soru="Satıcı şunu yaşarsa ne yaparım?">
+      <ul className="crm-kartlar">{d.durumlar.map((x) => <li key={x.durum}><p className="crm-kart-ad">{x.durum}</p><ol className="crm-liste">{x.yap.map((y) => <li key={y}>{y}</li>)}</ol></li>)}</ul>
+    </Bolum>
+    <Bolum id="crm-destek-sinir" soru="Destekte nelere dikkat ederim?">
+      <ul className="crm-sinirlar">{d.sinirlar.map((x) => <li key={x}><IconX aria-hidden="true" size={20} /><span>{x}</span></li>)}</ul>
+    </Bolum>
+  </div>;
+}
+
+export default function CrmMasasi({ proje }: { proje: CrmProje }) {
+  const v = V.CRM_VERI[proje];
+  // İki süreçli masada süreç bölümleri sekme içindedir. Dizin yalnız her zaman görünen bölümlere gider.
+  const dizin: [string, string][] = v.destek
+    ? [['crm-isler', 'İki işim'], ['crm-sinir', 'Sınırlarım'], ['crm-gun', 'Günüm'], ['crm-ilerle', 'İlerleme']]
+    : [['crm-bugun', 'Bugün'], ['crm-hafta', 'Bu hafta'], ['crm-konusma', 'Ne diyeceğim'], ['crm-itiraz', 'Müşteri şunu derse'],
+      ['crm-anlat', 'Ne anlatacağım'], ['crm-sinir', 'Sınırlarım'], ['crm-gun', 'Günüm'], ['crm-ilerle', 'İlerleme']];
+  return <div className="crm">
+    <header className="crm-gorev">
+      <p className="crm-gorev-ust">{v.urun} CRM masası rehberi</p>
+      <h2 className="crm-gorev-cumle">{v.gorev}</h2>
+      <p className="crm-gorev-alt">{v.gorevAlt}</p>
+      <p className="crm-gorev-kim"><IconPhone aria-hidden="true" size={20} /> {v.kimiAradiniz}</p>
+    </header>
+
+    <nav className="crm-dizin" aria-label="Bu rehberdeki bölümler">
+      <ul>{dizin.map(([id, ad]) => <li key={id}><a href={`#${id}`}>{ad}</a></li>)}</ul>
+    </nav>
+
+    {v.destek ? <>
+      <section className="crm-bolum" id="crm-isler" aria-labelledby="crm-isler-b">
+        <h2 id="crm-isler-b">İki işiniz var</h2>
+        <ol className="crm-surecler">{v.surecler!.map((x, i) => <li key={x.ad}><span className="crm-adim-no" aria-hidden="true">{i + 1}</span><div><p className="crm-kart-ad">{x.ad}</p><p>{x.ne}</p></div></li>)}</ol>
+        <p>Aşağıdan işi seçin. Her işin hedefi ve adımları ayrıdır.</p>
+      </section>
+      <Tabs defaultValue="pazarlama" keepMounted={false} unstyled classNames={{ list: 'pol-sekme-listesi', tab: 'pol-sekme', panel: 'crm-surec-paneli' }}>
+        <Tabs.List aria-label="CRM masasındaki iş">
+          <Tabs.Tab value="pazarlama">{v.surecler![0].ad}</Tabs.Tab>
+          <Tabs.Tab value="destek">{v.surecler![1].ad}</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="pazarlama"><Pazarlama v={v} /></Tabs.Panel>
+        <Tabs.Panel value="destek"><Destek d={v.destek} /></Tabs.Panel>
+      </Tabs>
+    </> : <Pazarlama v={v} />}
+
+    <Bolum id="crm-sinir" soru="Sınırlarım neler?" alt="Bu kurallar herkes içindir. Kurala uymak sizi ve müşteriyi korur.">
+      <ul className="crm-sinirlar">
+        {[...v.sinirlar, ...V.ORTAK_SINIRLAR].map((x) => <li key={x}><IconX aria-hidden="true" size={20} /><span>{x}</span></li>)}
+      </ul>
+    </Bolum>
+
+    <Bolum id="crm-gun" soru="Günüm nasıl geçer?" alt="Hafta içi 08.30’da başlar, 18.30’da biter.">
+      <ol className="crm-saatler">{(v.gunPlani ?? V.GUN_PLANI).map(([s, x]) => <li key={s}><span className="crm-saat"><IconClock aria-hidden="true" size={18} /> {s}</span><span>{x}</span></li>)}</ol>
+      <Acilir baslik="Cumartesi nasıl geçer?">
+        <ol className="crm-saatler">{V.CUMARTESI.map(([s, x]) => <li key={s}><span className="crm-saat"><IconClock aria-hidden="true" size={18} /> {s}</span><span>{x}</span></li>)}</ol>
+      </Acilir>
     </Bolum>
 
     <Bolum id="crm-ilerle" soru="Nasıl ilerlerim?" alt="Beş seviye var. Her seviye bir önceki seviyenin üstüne kurulur.">

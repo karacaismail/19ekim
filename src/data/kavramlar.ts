@@ -22,7 +22,7 @@ export const KAVRAMLAR: Kavram[] = [
   { terim: 'Üye satıcı', tanim: 'istoc.com’da üye hesabı açmış ama henüz ödeme yapmamış satıcıdır.', ara: /üye satıcı/iu },
   // Karar 16 Kasım 2026. Kaynak: growth.ts temsilci bulma adımları (ilk eğitim, ilk satış, “Aktif kalan”).
   { terim: 'Aktif temsilci', tanim: 'İlk eğitime katılmış ve ilk satışını yapmış temsilcidir. Temsilci ağdan ayrılınca aktif sayılmaz.', ara: /aktif temsilci/iu },
-  // Karar 16 Kasım 2026. Hedef roles.ts içinde: “Günde 60 kişiyi arayın. Bunların 20’siyle nitelikli görüşme yapın.”
+  // Karar 16 Kasım 2026. Hedef roles.ts içinde: “Günde 100 kişiyi arayın. Bunların 10’uyla nitelikli görüşme yapın.”
   { terim: 'Nitelikli görüşme', tanim: 'Karar veren kişiyle yapılan ve ihtiyacın konuşulduğu görüşmedir. Açılmayan ya da hemen kapanan arama sayılmaz.', ara: /nitelikli görüşme/iu },
   // Karar 16 Kasım 2026. Kaynak: roles.ts (“CRM’deki Segika hattını her gün güncellersiniz.”).
   { terim: 'Segika hattı', tanim: 'CRM’de Segika müşteri adaylarının ve görüşmelerinin tutulduğu ayrı listedir.', ara: /segika hatt/iu },

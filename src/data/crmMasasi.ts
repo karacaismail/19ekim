@@ -27,8 +27,22 @@ export interface Adim { baslik: string; ne: string; ornek: Konusma[] }
 export interface Itiraz { der: string; soyle: string }
 export interface Alici { alici: string; dert: string; soru: string; fayda: string }
 
+/** Satış sonrası müşteri desteği (yalnız iStoc). Kaynak: src/data/onboarding.ts (yeni kayıt adımları, 14 gün). */
+export interface DestekSureci {
+  ozet: string;
+  hedefler: Hedef[];
+  yol: { gun: string; ad: string; ne: string; durum: string }[];
+  durumlar: { durum: string; yap: string[] }[];
+  sinirlar: string[];
+}
+
 export interface CrmVeri {
   urun: string;
+  /** İki süreç sorumluluğu olan masada süreçlerin adı ve kısa tanımı. */
+  surecler?: { ad: string; ne: string }[];
+  destek?: DestekSureci;
+  gunPlani?: [string, string][];
+  huniBaslik: string;
   gorev: string;
   gorevAlt: string;
   kimiAradiniz: string;
@@ -152,6 +166,7 @@ const segika: CrmVeri = {
   gunluk: GUNLUK('Demo randevusu'),
   haftalik: HAFTALIK('Demo randevusu', 'Yapılan demo'),
   huni: HUNI('Demo randevusu', 'Yapılan demo'),
+  huniBaslik: '100 aramadan ne çıkar?',
   ne: [
     'Listeden kişileri ararsınız.',
     'Kişinin SGK ve personel işlerindeki derdini öğrenirsiniz.',
@@ -235,9 +250,72 @@ const istoc: CrmVeri = {
   kimiAradiniz: 'İstoç’taki ve Türkiye’deki toptancıları ve üreticileri ararsınız.',
   randevuAdi: 'Kurulum randevusu',
   sonucAdi: 'Yapılan kurulum görüşmesi',
-  gunluk: GUNLUK('Kurulum randevusu'),
+  /* Kullanıcı kararı 13 Aralık 2026 Pazar: iStoc CRM masasının iki süreç sorumluluğu vardır. Günlük 100 aramanın
+     yaklaşık 80’i satış öncesi pazarlama, yaklaşık 20’si satış sonrası destek aramasıdır. Pazarlama hunisi 80’den kurulur. */
+  surecler: [
+    { ad: 'Satış öncesi: pazarlama', ne: 'Yeni toptancıları ve üreticileri ararsınız. İlgilenene kurulum randevusu verirsiniz.' },
+    { ad: 'Satış sonrası: müşteri desteği', ne: 'Kayıt olan satıcıya ilk 14 gün yardım edersiniz. Ücretli satıcıyı ayda bir ararsınız.' },
+  ],
+  gunluk: [
+    { ad: 'Arama (toplam)', hedef: '100', aralik: '90 ile 110 arası', ne: 'Yaklaşık 80’i yeni satıcı adayıdır. Yaklaşık 20’si destek aramasıdır.', ikon: 'telefon' },
+    { ad: 'Telefonu açan aday', hedef: 'Yaklaşık 20', aralik: '16 ile 24 arası', ne: 'Bu sayı listenin kalitesine bağlıdır. Yol göstericidir.', ikon: 'kulaklik' },
+    { ad: 'Gerçek görüşme', hedef: '8', aralik: '6 ile 10 arası', ne: 'Yetkili kişiyle konuştunuz. Derdini CRM’e yazdınız.', ikon: 'not' },
+    { ad: 'Kurulum randevusu', hedef: '2', aralik: '1 ile 3 arası', ne: 'Gün, saat ve katılacak kişi belli. Satıcı “evet” dedi.', ikon: 'takvim' },
+    { ad: 'Mesaj ve e-posta', hedef: '20', aralik: '18 ile 22 arası', ne: 'Yalnız izin veren kişilere kişisel mesaj gönderin.', ikon: 'mesaj' },
+    { ad: 'Yeni aday kaydı', hedef: '40', aralik: '36 ile 44 arası', ne: 'Yarın arayacağınız yeni satıcıları CRM’e ekleyin.', ikon: 'kisi-ekle' },
+  ],
   haftalik: HAFTALIK('Kurulum randevusu', 'Yapılan kurulum görüşmesi'),
-  huni: HUNI('Kurulum randevusu', 'Yapılan kurulum'),
+  huni: [
+    { ad: 'Pazarlama araması', sayi: 80, not: 'Günün 100 aramasının 80’i.' },
+    { ad: 'Telefonu açan', sayi: 20, not: 'Dört kişiden biri açar.' },
+    { ad: 'Gerçek görüşme', sayi: 8, not: 'Açanların yarısına yakını yetkilidir.' },
+    { ad: 'Kurulum randevusu', sayi: 2, not: 'Dört görüşmeden biri randevuya döner.' },
+    { ad: 'Yapılan kurulum', sayi: 1.5, not: 'Dört randevudan üçü yapılır.' },
+  ],
+  huniBaslik: '80 pazarlama aramasından ne çıkar?',
+  destek: {
+    ozet: 'Satıcı istoc.com’a kaydolunca destek başlar. İlk 14 gün satıcının vitrinini açmasına yardım edersiniz. Satıcı ücretli pakete geçince onu ayda bir ararsınız.',
+    hedefler: [
+      { ad: 'Yeni kayda ilk arama', hedef: 'Aynı gün', aralik: 'Kayıttan 1 ile 2 saat sonra', ne: 'Yeni kayıt gelince satıcıyı aynı gün arayın.', ikon: 'telefon' },
+      { ad: 'Destek araması', hedef: 'Yaklaşık 20', aralik: '15 ile 25 arası', ne: 'Takvimde günü gelen satıcıları ararsınız.', ikon: 'kulaklik' },
+      { ad: 'Zamanında yapılan destek işi', hedef: 'Yüzde 100', aralik: 'En az yüzde 90', ne: 'Takvimdeki aramayı ve mesajı o gün yapın.', ikon: 'takvim' },
+      { ad: 'Vitrinin yayına girmesi', hedef: '3. gün', aralik: 'En geç 4. gün', ne: 'Profil tamamdır ve en az 10 ürün yayındadır.', ikon: 'magaza' },
+      { ad: 'Teknik soruna dönüş', hedef: 'Söylenen saatte', aralik: 'Her seferinde', ne: 'Sorun çözülmese bile söylediğiniz saatte satıcıya dönün.', ikon: 'mesaj' },
+      { ad: 'Ücretli satıcı araması', hedef: 'Ayda 1', aralik: 'Her ücretli satıcı', ne: 'Nasıl gittiğini sorun. Sorun varsa CRM’e yazın.', ikon: 'not' },
+    ],
+    yol: [
+      { gun: 'Kayıt günü', ad: 'İlk temas', ne: 'Hoş geldin e-postası gönderin. 1 ile 2 saat sonra satıcıyı arayın. Kurulum günü belirleyin.', durum: 'Yeni' },
+      { gun: '1. günden 3. güne kadar', ad: 'Kurulum', ne: 'Profili satıcıyla birlikte doldurun. En az 10 ürünü birlikte yükleyin.', durum: 'Kurulumda' },
+      { gun: '3. ya da 4. gün', ad: 'Vitrin yayında', ne: 'Vitrin bağlantısını satıcıya gönderin. Eksik ürün grubunu eklemeyi önerin.', durum: 'Etkin' },
+      { gun: '7. gün', ad: 'Kontrol araması', ne: 'Neyin iyi gittiğini ve neyin eksik kaldığını sorun. Görüşme 10 dakikayı geçmesin.', durum: 'Etkin' },
+      { gun: '10. günden 12. güne kadar', ad: 'İlk günlerin özeti', ne: 'Yayındaki ürün sayısını e-postayla gönderin. Karar görüşmesi için gün önerin.', durum: 'Karar bekliyor' },
+      { gun: '14. gün', ad: 'Karar görüşmesi', ne: 'Paketi ve fiyatı söyleyin. “Bu paketle devam etmek ister misiniz?” diye sorun.', durum: 'Karar bekliyor' },
+      { gun: 'Her ay', ad: 'Ücretli satıcı', ne: 'Ödeme gelince satıcıyı ayda bir arayın. Memnun olup olmadığını sorun.', durum: 'Ücretli' },
+    ],
+    durumlar: [
+      { durum: 'Satıcı teknik sorun bildirdi', yap: ['Ekran görüntüsü isteyin.', 'Çözebiliyorsanız hemen çözün.', 'Çözemiyorsanız yazılım ekibine iletin.', 'Satıcıya ne zaman döneceğinizi söyleyin.', 'Sorun sürse bile o saatte satıcıya dönün.'] },
+      { durum: 'Kurulumdan sonra ürün yüklemiyor', yap: ['Kurulumdan iki gün sonra arayın.', 'Yüklemeyi neyin engellediğini sorun.', 'Zamanı yoksa ürün listesini göndermesini isteyin.', 'Ürünleri siz yükleyin ya da yükleyecek kişiye iletin.'] },
+      { durum: 'Kurulum görüşmesine gelmedi', yap: ['Aynı gün arayın.', 'Yeni bir gün ve saat isteyin.', 'İkinci kez de gelmezse ürün listesini isteyin.'] },
+      { durum: 'Fiyat ya da indirim sordu', yap: ['Fiyatı tablodan söyleyin.', '“İndirim yapmıyoruz. Fiyatımız herkes için aynıdır” deyin.', 'Ücretsiz ay ya da ek süre önermeyin.'] },
+    ],
+    sinirlar: [
+      'Yeni kayıt gelince aramanızı bölün. Satıcıyı 1 ile 2 saat içinde arayın.',
+      'Ölçülmeyen bir rakamı satıcıya yazmayın.',
+      'Satıcıya satış ya da sipariş sözü vermeyin.',
+    ],
+  },
+  gunPlani: [
+    ['08.30', 'CRM’i açın. Bugünün destek takvimine ve arama listesine bakın.'],
+    ['09.00', 'Yeni kayıtlara hoş geldin e-postası gönderin. Randevusu olanlara hatırlatma gönderin.'],
+    ['09.30', 'Yöneticinizle kısa toplantı yapın.'],
+    ['10.00', 'Pazarlama bloğu: yaklaşık 45 arama.'],
+    ['12.30', 'Öğle arası.'],
+    ['13.30', 'İzin veren 20 kişiye mesaj ve e-posta gönderin.'],
+    ['14.00', 'Destek bloğu: günü gelen satıcıları arayın. Yaklaşık 20 arama.'],
+    ['15.00', 'Pazarlama bloğu: yaklaşık 35 arama.'],
+    ['17.30', 'Yarın için 40 yeni aday bulun ve CRM’e ekleyin.'],
+    ['18.15', 'Bütün görüşmeleri CRM’e yazdığınızı kontrol edin. Gün biter 18.30’da.'],
+  ],
   ne: [
     'Listeden toptancıları ve üreticileri ararsınız.',
     'Satıcının ne sattığını ve yeni müşteriyi nasıl bulduğunu öğrenirsiniz.',
