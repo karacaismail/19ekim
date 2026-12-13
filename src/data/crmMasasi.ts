@@ -394,3 +394,48 @@ export const ORNEK_HAFTA = { randevu: 12, yapilan: 9 };
 
 /** Segika senaryosu: demodan satışa dönüş kaynakta yok, yüzde 20 varsayımdır. 9 × 0,2 × 4,33 ≈ 8 satış. */
 export const SEGIKA_SENARYO = { demo: 9, donusum: 20, aylikSatis: 8, paket: 6850, aylikGelir: 54800 };
+
+/* Görsel zenginleştirme (kullanıcı kararı 13 Aralık 2026 Pazar): pastel tonlar, piktogramlar ve bilgi grafikleri.
+   Tonlar sırayla dağıtılır. Grafikteki her sayı metinde de yazılıdır, renk tek başına bilgi taşımaz. */
+export type Ton = 'seftali' | 'nane' | 'lavanta' | 'gok' | 'limon' | 'pembe';
+export const TONLAR: Ton[] = ['seftali', 'nane', 'lavanta', 'gok', 'limon', 'pembe'];
+export const ton = (i: number): Ton => TONLAR[i % TONLAR.length];
+
+/** Her aramadan önce yapılan dört kontrol. */
+export const ARAMA_ONCESI: { ikon: string; baslik: string; metin: string }[] = [
+  { ikon: 'kisi', baslik: 'Kimi arıyorum?', metin: 'Kişinin adını ve firmasını CRM’den okuyun.' },
+  { ikon: 'not', baslik: 'Daha önce konuştuk mu?', metin: 'Eski notu okuyun. Aynı soruyu ikinci kez sormayın.' },
+  { ikon: 'saat', baslik: 'Saat uygun mu?', metin: 'Arama saatleri 10.00 ile 12.30 ve 14.00 ile 17.30 arasıdır.' },
+  { ikon: 'kalkan', baslik: 'İzni var mı?', metin: 'Mesaj ve e-posta için izin gerekir. İzni CRM’de görün.' },
+];
+
+/** İyi arama: yapın ve yapmayın. Sınırlarla aynı kuralları gösterir. */
+export const YAP_YAPMA = {
+  yap: [
+    'İlk cümlede adınızı ve firmanızı söyleyin.',
+    'Kısa bir soru sorun ve cevabı dinleyin.',
+    'Müşterinin derdine uyan tek faydayı söyleyin.',
+    'Randevu için iki gün ve saat seçeneği verin.',
+    'Telefonu kapatınca görüşmeyi hemen CRM’e yazın.',
+  ],
+  yapma: [
+    'Ürünün bütün özelliklerini tek tek anlatmayın.',
+    'Müşterinin sözünü kesmeyin.',
+    'Bilmediğiniz konuda tahmin etmeyin.',
+    'Fiyatta pazarlık yapmayın ve söz vermeyin.',
+    '“Hayır” diyen müşteriye ısrar etmeyin.',
+  ],
+};
+
+/** Örnek hafta: hafta içi günde 100, cumartesi 50 arama. Randevu toplamı 12. */
+export const HAFTA_GUNLERI: { gun: string; kisa: string; arama: number; randevu: number }[] = [
+  { gun: 'Pazartesi', kisa: 'Pzt', arama: 100, randevu: 2 },
+  { gun: 'Salı', kisa: 'Sal', arama: 100, randevu: 2 },
+  { gun: 'Çarşamba', kisa: 'Çar', arama: 100, randevu: 2 },
+  { gun: 'Perşembe', kisa: 'Per', arama: 100, randevu: 2 },
+  { gun: 'Cuma', kisa: 'Cum', arama: 100, randevu: 2 },
+  { gun: 'Cumartesi', kisa: 'Cmt', arama: 50, randevu: 2 },
+];
+
+/** İşe başlama merdiveni: günlük arama sayısı. */
+export const ISE_BASLAMA_SAYI = [30, 60, 100];
