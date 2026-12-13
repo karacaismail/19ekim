@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Tabs } from '@mantine/core';
 import { AppFrame } from '../components/AppFrame';
 import { PageHeader } from '../components/PageHeader';
@@ -10,6 +10,9 @@ import { KazancPlaniBolumu } from '../components/KazancPlaniBolumu';
 import { TanitimDosyalari } from '../components/TanitimDosyalari';
 import { OnboardingDosyalari } from '../components/OnboardingDosyalari';
 import { ReklamPlaniBaglantisi } from '../components/ReklamPlaniBaglantisi';
+
+/* Segika CRM masası yol haritası yalnız bu sekme açılınca yüklenir. */
+const SegikaCrmYolHaritasi = lazy(() => import('../components/SegikaCrmYolHaritasi'));
 
 const PROJELER = [{ id: 'istoc', ad: 'iStoc' }, { id: 'segika', ad: 'Segika' }] as const;
 // Kullanıcı kararı 17 Kasım 2026: “Öncü ortak” rolü ve bütün içeriği bu sayfadan kalktı. Eski adres ilk role döner.
@@ -139,7 +142,11 @@ function RehberSekmeleri({ eskiRol }: { eskiRol?: RolId }) {
                   <button className="pol-sekme" type="button" onClick={() => window.location.reload()}>Sayfayı yeniden yükle</button>
                 </div> : <p className="pol-yukleme" role="status">{proje.ad} rehberi yükleniyor.</p>}
             </Tabs.Panel>)}
-            <Tabs.Panel value="crm">{null}</Tabs.Panel>
+            <Tabs.Panel value="crm">
+              {proje.id === 'segika' ? <Suspense fallback={<p className="pol-yukleme" role="status">Yol haritası yükleniyor.</p>}>
+                <SegikaCrmYolHaritasi />
+              </Suspense> : null}
+            </Tabs.Panel>
           </Tabs>
         </Tabs.Panel>)}
       </Tabs>
