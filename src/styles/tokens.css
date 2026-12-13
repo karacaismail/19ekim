@@ -251,6 +251,34 @@
   --seviye-guclu: #9acd32;
   --seviye-tam: #16a34a;
 
+  /* CRM rehberi pastel paleti (kullanıcı kararı 13 Aralık 2026 Pazar): flat 2.0 ve pastel zemin.
+     Yazı (ink) kendi zemininde en az 9:1, grafik rengi (guclu) sayfada ve zeminde en az 3:1 kontrast verir.
+     "on" rengi, güçlü rengin üstündeki simgedir (en az 4.5:1). */
+  --pastel-seftali-bg: #ffe4cf;
+  --pastel-seftali-ink: #5c2600;
+  --pastel-seftali-guclu: #a94c0a;
+  --pastel-seftali-on: #ffffff;
+  --pastel-nane-bg: #d3f2e3;
+  --pastel-nane-ink: #08452f;
+  --pastel-nane-guclu: #1d7f55;
+  --pastel-nane-on: #ffffff;
+  --pastel-lavanta-bg: #e7e0fb;
+  --pastel-lavanta-ink: #341f6b;
+  --pastel-lavanta-guclu: #6a4fd0;
+  --pastel-lavanta-on: #ffffff;
+  --pastel-gok-bg: #d5eafa;
+  --pastel-gok-ink: #0b3a5c;
+  --pastel-gok-guclu: #1f73b0;
+  --pastel-gok-on: #ffffff;
+  --pastel-limon-bg: #fbefc2;
+  --pastel-limon-ink: #473600;
+  --pastel-limon-guclu: #8a6a00;
+  --pastel-limon-on: #ffffff;
+  --pastel-pembe-bg: #fbdce6;
+  --pastel-pembe-ink: #651230;
+  --pastel-pembe-guclu: #c23b68;
+  --pastel-pembe-on: #ffffff;
+
   --surface-page: #f7f6f2;
   --surface-raised: #ffffff;
   --surface-sunken: #efede7;
@@ -391,6 +419,34 @@
   --seviye-temel: #ff9a2e;
   --seviye-guclu: #a3e635;
   --seviye-tam: #22c55e;
+
+  /* CRM rehberi pastel paleti (kullanıcı kararı 13 Aralık 2026 Pazar): flat 2.0 ve pastel zemin.
+     Yazı (ink) kendi zemininde en az 9:1, grafik rengi (guclu) sayfada ve zeminde en az 3:1 kontrast verir.
+     "on" rengi, güçlü rengin üstündeki simgedir (en az 4.5:1). */
+  --pastel-seftali-bg: #3b2516;
+  --pastel-seftali-ink: #ffd6b5;
+  --pastel-seftali-guclu: #f59a55;
+  --pastel-seftali-on: #3b2516;
+  --pastel-nane-bg: #123629;
+  --pastel-nane-ink: #bdf1d9;
+  --pastel-nane-guclu: #4cc592;
+  --pastel-nane-on: #123629;
+  --pastel-lavanta-bg: #2a2347;
+  --pastel-lavanta-ink: #dcd2fe;
+  --pastel-lavanta-guclu: #a28ff0;
+  --pastel-lavanta-on: #2a2347;
+  --pastel-gok-bg: #13304a;
+  --pastel-gok-ink: #c3e4fb;
+  --pastel-gok-guclu: #62b4ec;
+  --pastel-gok-on: #13304a;
+  --pastel-limon-bg: #38300f;
+  --pastel-limon-ink: #f7e8a9;
+  --pastel-limon-guclu: #e8c045;
+  --pastel-limon-on: #38300f;
+  --pastel-pembe-bg: #3e1b27;
+  --pastel-pembe-ink: #fccad9;
+  --pastel-pembe-guclu: #f08aa9;
+  --pastel-pembe-on: #3e1b27;
 
   /* Koyu temada koyu kart sayfadan bir ton açıktır. */
   --surface-ink: #24282c;
