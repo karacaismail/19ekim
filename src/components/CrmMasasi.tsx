@@ -9,6 +9,7 @@ import * as V from '../data/crmMasasi';
 import type { CrmProje, Ton } from '../data/crmMasasi';
 import '../styles/crmMasasi.css';
 import { Acilir, Bolum, Pikto, useDeger, type Ikon } from './crmParcalar';
+import SogukArama from './SogukArama';
 
 /*
  * CRM masası rehberi (kullanıcı kararları 13 Aralık 2026 Pazar). Sayfa, masaya oturan kişinin sorularına sırayla cevap
@@ -354,6 +355,13 @@ export default function CrmMasasi({ proje }: { proje: CrmProje }) {
       <Denklem huni={v.huni} />
     </header>
 
+    <Tabs defaultValue="rehber" keepMounted={false} unstyled classNames={{ list: 'pol-sekme-listesi', tab: 'pol-sekme', panel: 'crm-surec-paneli' }}>
+      <Tabs.List aria-label="Rehberin bölümü">
+        <Tabs.Tab value="rehber">Rehber</Tabs.Tab>
+        <Tabs.Tab value="soguk">Soğuk arama metinleri</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="soguk"><SogukArama proje={proje} /></Tabs.Panel>
+      <Tabs.Panel value="rehber">
     <nav className="crm-dizin" aria-label="Bu rehberdeki bölümler">
       <ul>{dizin.map(([id, ad], i) => <li key={id} data-ton={V.ton(i)}><a href={`#${id}`}>{ad}</a></li>)}</ul>
     </nav>
@@ -427,5 +435,7 @@ export default function CrmMasasi({ proje }: { proje: CrmProje }) {
       <h3>İş koşulları</h3>
       <ul className="crm-tikler">{V.IS_KOSULLARI.map((x) => <li key={x}><IconCircleCheck aria-hidden="true" size={22} /><span>{x}</span></li>)}</ul>
     </Bolum>
+      </Tabs.Panel>
+    </Tabs>
   </div>;
 }
