@@ -71,9 +71,13 @@ a.dg2-cip { min-block-size: var(--hit-min); color: var(--t-ink); background: var
 .dg2 .crm-yapyapma + .crm-yapyapma { margin-block-start: var(--space-2); }
 
 @container (min-width: 40em) {
+  .crm-denklem.dg2-sayilar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .dg2-deste, .crm-dizin.dg2-basliklar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dg2-bilgi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dg2-bilgi dd { padding-inline-start: 0; }
+}
+@container (min-width: 72em) {
+  .crm-denklem.dg2-sayilar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @container (min-width: 56em) {
   .dg2-deste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
