@@ -210,7 +210,7 @@ function fiyatSatirlari(a: Ayar) {
     const ay = a.istocAyEur * a.kur;
     return [
       { ad: 'Aylık fiyat', formul: `${sayi(a.istocAyEur)} € × ${sayi(a.kur)} ₺`, sonuc: tl(ay) },
-      { ad: 'Yıllık paket', formul: `${tl(ay)} × ${a.istocYilAy} ay`, sonuc: tl(ay * a.istocYilAy) },
+      { ad: 'Yıllık paket', formul: `${tl(ay)} × ${sayi(a.istocYilAy)} ay`, sonuc: tl(ay * a.istocYilAy) },
     ];
   }
   const sg = segikaAylik(a);

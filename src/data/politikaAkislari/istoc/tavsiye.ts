@@ -1,6 +1,6 @@
 import { belgeAdimlariniCikar } from '../motor';
 import type { AkisAdimi, AkisOlustur, AkisSecenegi } from '../types';
-import { aylikFiyat, rolMetinleri, yillikFiyat, type Ayar } from '../../satisOrtakligi';
+import { aylikFiyat, rolMetinleri, yillikFiyat, yillikIndirimMetni, type Ayar } from '../../satisOrtakligi';
 import { num, tlBitisik } from '../../../lib/format';
 
 const sayi = num;
@@ -10,7 +10,7 @@ const avro = (n: number) => `${sayi(n)} €`;
 
 /** iStoc fiyatı avroyla belirlenir. TL karşılığı örnek kura bağlıdır. */
 const yillikPaket = (a: Ayar) =>
-  `Yıllık paket ${sayi(a.istocYilAy)} aylık bedeldir: ${avro(a.istocAyEur * a.istocYilAy)}. Bu örnekte kur ${sayi(a.kur)} ₺ olduğu için ${tl(yillikFiyat(a))} eder.`;
+  `${yillikIndirimMetni(a)} Yıllık paket ${avro(a.istocAyEur * a.istocYilAy)} tutar. Bu örnekte kur ${sayi(a.kur)} ₺ olduğu için ${tl(yillikFiyat(a))} eder.`;
 
 const devam = (id: string, metin: string, sonraki: string): AkisSecenegi => ({ id, metin, tur: 'devam', sonraki });
 const sonlu = (tur: 'bekle' | 'bitir' | 'tamamla', id: string, metin: string, baslik: string, ...aciklama: string[]): AkisSecenegi =>

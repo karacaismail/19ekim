@@ -34,9 +34,11 @@ for (const genislik of [320, 390, 1280]) {
     // Kullanıcı kararı 13 Kasım 2026 (5.3): paket adları istoc.com’daki gibidir.
     await expect(paketler.locator('.gm-paket-ad')).toHaveText(['Basic', 'Platinium', 'Enterprise']);
     await expect(paketler.nth(0)).toContainText('399 €');
-    await expect(paketler.nth(0)).toContainText('3.990 €');
+    // Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin ödemede %15 indirim vardır. 399 € × 12 × 0,85 = 4.069,8 €.
+    await expect(paketler.nth(0)).toContainText('4.069,8 €');
     await expect(paketler.nth(1)).toContainText('599 €');
-    await expect(paketler.nth(1)).toContainText('5.990 €');
+    // 599 € × 12 × 0,85 = 6.109,8 €.
+    await expect(paketler.nth(1)).toContainText('6.109,8 €');
     await expect(paketler.nth(2).locator('.gm-paket-fiyat')).toHaveText('Teklif');
 
     const modeller = page.locator('.gm-model');
@@ -200,7 +202,11 @@ test('gelir modelleri: 13 Kasım 2026 paket kararları bugünkü paketlerden ayr
   const crm = page.locator('#karar-crm-eki');
   await expect(crm.locator('.gm-karar-durum')).toHaveText('Yönetici ayarı yeter');
   await expect(crm).toContainText(eur(CRM_EKI_AYLIK_EUR));
-  await expect(crm).toContainText(eur(CRM_EKI_AYLIK_EUR * DEFAULT_PARAMS.annualMonths));
+  // Yıllık peşin CRM eki: 99 € × 12 × 0,85 = 1.009,8 € (kullanıcı kararı 20 Aralık 2026 Pazar).
+  await expect(crm).toContainText('1.009,8 €');
+  // Bölüm açıklaması yıllık peşin ödemedeki indirimi söyler. Eski “10 aylık ücret” kuralı geçmez.
+  await expect(page.locator('#bugunku-model')).toContainText('Yıllık peşin ödemede %15 indirim vardır.');
+  await expect(page.locator('#bugunku-model')).not.toContainText(/10 ayın ücreti|aylık ücrete eşittir/);
   await expect(page.locator('#karar-teklif-yaniti')).toContainText('Platinium paket de teklif isteğine yanıt verecek');
   await expect(page.locator('#karar-komisyon .gm-karar-durum')).toHaveText('Değişiklik yok');
   await expect(page.locator('#karar-komisyon')).toContainText('Satıştan komisyon alınmayacak');

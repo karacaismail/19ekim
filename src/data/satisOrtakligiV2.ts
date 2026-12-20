@@ -15,7 +15,7 @@
  */
 
 import { num, pct, sayiBicimi, tlBitisik } from '../lib/format';
-import { DEFAULT_PARAMS } from './params';
+import { DEFAULT_PARAMS, yillikAySayisi } from './params';
 
 export type Marka = 'istoc' | 'segika';
 export type Model = 'oran' | 'sabit';
@@ -45,7 +45,7 @@ export interface Ayar {
   /** Müşteri nasıl öder: yıllık paket ya da aylık abonelik. Komisyon her iki durumda ilk yıl bedelinden hesaplanır. */
   faturalama: Faturalama;
   kur: number;
-  /** iStoc yıllık paket kaç aylık bedeldir. */
+  /** iStoc yıllık paket kaç aylık bedeldir. %15 indirimde 10,2 aydır (kullanıcı kararı 20 Aralık 2026 Pazar). */
   istocYilAy: number;
   /** Segika fiyatı: 25 çalışanlık blok başına aylık (₺), kademeli büyük firma indirimi. */
   segikaFiyat: Record<SegikaPaket, number>;
@@ -144,7 +144,8 @@ export const VARSAYILAN_AYAR: Ayar = {
   faturalama: 'yillik',
   // Karar 16 Kasım 2026 (karar listesi 5.6): varsayılan kur sitenin genel kurudur (Parametreler).
   kur: DEFAULT_PARAMS.eurTry,
-  istocYilAy: 10,
+  // Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin ödemede %15 indirim vardır. 12 × 0,85 = 10,2 aylık bedel.
+  istocYilAy: yillikAySayisi(DEFAULT_PARAMS),
   segikaFiyat: { ikisi: 2_600, tesvik: 1_850, otomasyon: 1_600 },
   calisan: 25,
   blok: 25,

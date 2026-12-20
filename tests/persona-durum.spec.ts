@@ -270,8 +270,9 @@ test('rehberin “Kazanç” bölümü ortak kaydı ve kazanç planını birlikt
     };
   };
   let beklenen = ornek(a);
-  // 399 € × 60 ₺ = 23.940 ₺. 10 ay = 239.400 ₺. Satışı kapatan planda %15 alır. Ortak kayıttaki %20 kullanılmaz.
-  expect(beklenen.komisyon).toBe('239.400 ₺ × %15 = 35.910 ₺');
+  // 399 € × 60 ₺ = 23.940 ₺. Yıllık pakette %15 indirim vardır: 12 × 0,85 = 10,2 ay, yani 244.188 ₺.
+  // Satışı kapatan planda %15 alır: 36.628,2 ₺. Ortak kayıttaki %20 kullanılmaz.
+  expect(beklenen.komisyon).toBe('244.188 ₺ × %15 = 36.628,2 ₺');
   await expect(deger('Aylık liste fiyatı')).toHaveText(beklenen.aylik);
   await expect(deger('Yıllık paket bedeli')).toHaveText(beklenen.yillik);
   await expect(deger('Satıştaki katkınız')).toHaveText(SEVIYE_ADI.C);

@@ -946,17 +946,18 @@ test.describe('parametre kaydı doğrulaması (MS-05 / T05)', () => {
     const sahte = { getItem: (k: string) => depo.get(k) ?? null, setItem: (k: string, v: string) => void depo.set(k, v), removeItem: (k: string) => void depo.delete(k) };
     (globalThis as unknown as { localStorage: unknown }).localStorage = sahte;
     try {
-      depo.set(PARAMS_KEY, JSON.stringify({ subscriptionEur: -1, startDate: 'not-a-date', annualMonths: 13, planRetention: 150, sahaSalary: 55_000, eurTry: 'abc', decStartDate: '2026-02-30' }));
+      depo.set(PARAMS_KEY, JSON.stringify({ subscriptionEur: -1, startDate: 'not-a-date', annualDiscountPct: 60, planRetention: 150, sahaSalary: 55_000, eurTry: 'abc', decStartDate: '2026-02-30' }));
       const d = loadParamsDetay();
       expect(d.params).not.toBeNull();
       expect(d.params!.subscriptionEur).toBe(DEFAULT_PARAMS.subscriptionEur);
       expect(d.params!.startDate).toBe(DEFAULT_PARAMS.startDate);
       expect(d.params!.decStartDate).toBe(DEFAULT_PARAMS.decStartDate);
-      expect(d.params!.annualMonths).toBe(DEFAULT_PARAMS.annualMonths);
+      // Yıllık peşin indirimi en çok %50 olabilir. %60 aralık dışıdır ve varsayılana döner.
+      expect(d.params!.annualDiscountPct).toBe(DEFAULT_PARAMS.annualDiscountPct);
       expect(d.params!.planRetention).toBe(DEFAULT_PARAMS.planRetention);
       expect(d.params!.eurTry).toBe(DEFAULT_PARAMS.eurTry);
       expect(d.params!.sahaSalary).toBe(55_000);
-      expect([...d.gecersiz].sort()).toEqual(['annualMonths', 'decStartDate', 'eurTry', 'planRetention', 'startDate', 'subscriptionEur']);
+      expect([...d.gecersiz].sort()).toEqual(['annualDiscountPct', 'decStartDate', 'eurTry', 'planRetention', 'startDate', 'subscriptionEur']);
       expect(d.ham).toContain('not-a-date');
       // Eski giriş noktası aynı sonucu verir (geçersiz değer domain’e geçmez).
       expect(loadParams()!.subscriptionEur).toBe(DEFAULT_PARAMS.subscriptionEur);

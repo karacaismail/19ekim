@@ -1,6 +1,6 @@
 import { belgeAdimlariniCikar } from '../motor';
 import type { AkisAdimi, AkisOlustur } from '../types';
-import { satisKazanci, yillikFiyat, type Ayar, type Seviye } from '../../satisOrtakligi';
+import { satisKazanci, yillikFiyat, yillikIndirimMetni, type Ayar, type Seviye } from '../../satisOrtakligi';
 import { num, tlBitisik } from '../../../lib/format';
 
 const sayi = num;
@@ -11,7 +11,7 @@ const oranMetni = (n: number) => `%${sayi(n * 100)}`;
 
 /** iStoc fiyatı avroyla belirlenir. TL karşılığı örnek kura bağlıdır. */
 const yillikPaket = (a: Ayar) =>
-  `Yıllık paket ${sayi(a.istocYilAy)} aylık bedeldir: ${avro(a.istocAyEur * a.istocYilAy)}. Bu örnekte kur ${sayi(a.kur)} ₺ olduğu için ${para(yillikFiyat(a))} eder.`;
+  `${yillikIndirimMetni(a)} Yıllık paket ${avro(a.istocAyEur * a.istocYilAy)} tutar. Bu örnekte kur ${sayi(a.kur)} ₺ olduğu için ${para(yillikFiyat(a))} eder.`;
 
 const SEVIYE_OZET: Record<Seviye, string> = {
   A: 'Siz yalnız tanıştırırsınız. Ürün gösterimini ve satışı şirket yapar.',

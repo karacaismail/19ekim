@@ -1,12 +1,13 @@
 /**
  * Satış ortaklığı programı (/satis-ortakligi/; kullanıcı kararları 2026-11-03): iStoc ve Segika için beş ortak rolü.
  * Ödeme iki modelle hesaplanır: işe göre oran (tanıştırma A, demo B, kapanış C) ya da satış başı sabit tutar.
- * iStoc yıllık paket 10 ay bedelidir; tavsiye ödülü hizmet kredisidir; mali müşavir için komisyon ya da indirim seçilir.
+ * iStoc yıllık paketinde %15 indirim vardır, yani paket 10,2 aylık bedeldir (kullanıcı kararı 20 Aralık 2026 Pazar).
+ * Tavsiye ödülü hizmet kredisidir. Mali müşavir için komisyon ya da indirim seçilir.
  * Bütün sayılar değiştirilebilir başlangıç değeridir (`VARSAYILAN_AYAR`); kaynak docs: satis-ortakligi-programi.md.
  */
 
 import { sayiBicimi, tlBitisik } from '../lib/format';
-import { DEFAULT_PARAMS } from './params';
+import { DEFAULT_PARAMS, yillikAySayisi } from './params';
 
 export type Marka = 'istoc' | 'segika';
 export type Model = 'oran' | 'sabit';
@@ -124,7 +125,8 @@ export const VARSAYILAN_AYAR: Ayar = {
   istocAyEur: 399,
   // Karar 16 Kasım 2026 (karar listesi 5.6): varsayılan kur sitenin genel kurudur (Parametreler).
   kur: DEFAULT_PARAMS.eurTry,
-  istocYilAy: 10,
+  // Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin ödemede %15 indirim vardır. 12 × 0,85 = 10,2 aylık bedel.
+  istocYilAy: yillikAySayisi(DEFAULT_PARAMS),
   segikaPaket: 'ikisi',
   segikaFiyat: { ikisi: 2_600, tesvik: 1_850, otomasyon: 1_600 },
   calisan: 25,
@@ -217,8 +219,18 @@ export function segikaAylik(a: Ayar) {
 
 /** Aylık fiyat (₺). */
 export const aylikFiyat = (a: Ayar) => (a.marka === 'istoc' ? a.istocAyEur * a.kur : segikaAylik(a).toplam);
-/** Yıllık paket bedeli (₺, KDV hariç). iStoc: yıllık ay bedeli; Segika: 12 ay. */
+/** Yıllık paket bedeli (₺, KDV hariç). iStoc: `istocYilAy` aylık bedel (%15 indirimde 10,2 ay). Segika: 12 ay. */
 export const yillikFiyat = (a: Ayar) => (a.marka === 'istoc' ? a.istocAyEur * a.kur * a.istocYilAy : segikaAylik(a).toplam * 12);
+/**
+ * iStoc yıllık paketinin 12 aya göre indirim oranı (0–1). `istocYilAy` 10,2 ise indirim %15 olur. Oran dört haneye
+ * yuvarlanır. Böylece kayan nokta artığı metne geçmez.
+ */
+export const yillikIndirimOrani = (a: Pick<Ayar, 'istocYilAy'>) => Math.max(0, Math.round((1 - a.istocYilAy / 12) * 10_000) / 10_000);
+/** Rehberlerdeki yıllık paket cümlesi: “Yıllık pakette %15 indirim vardır.” İndirim yoksa bunu söyler. */
+export function yillikIndirimMetni(a: Pick<Ayar, 'istocYilAy'>) {
+  const oran = yillikIndirimOrani(a);
+  return oran > 0 ? `Yıllık pakette %${sayiBicimi(2)(oran * 100)} indirim vardır.` : 'Yıllık pakette indirim yoktur.';
+}
 /**
  * Çözüm ortağının bir müşteriden kazancı. Segika: oran modelinde kendi oranı (%25); iStoc: yaptığı işin oranı.
  * Tutar modelinde satış başı tutar.
