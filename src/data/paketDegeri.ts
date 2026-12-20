@@ -1314,7 +1314,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           ilke: 'Müşteriye kendi işi hakkında yeni bir şey öğreten satıcı kazanır. Rapor satıcıya pazarını öğretir.',
         },
         hucre: {
-          standart: h(1, 'Haftalık bülten: en çok aranan 5 ürün grubu', { hazirlik: 'ekip' }),
+          standart: h(1, 'Haftalık bültende en çok aranan 5 ürün grubu', { hazirlik: 'ekip' }),
           pro: h(2, 'Kategori raporu, aranan ama bulunamayan ürünler ve fiyat aralığı'),
           kurumsal: h(3, 'Size özel pazar araştırması'),
         },

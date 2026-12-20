@@ -118,7 +118,8 @@ test('dar ekran menüsünde de yeni nokta yanıp söner', async ({ page }) => {
   await page.getByRole('button', { name: 'Menü', exact: true }).click();
   const cekmece = page.getByRole('dialog', { name: 'Menü' });
   await expect(cekmece).toBeVisible();
-  await expect(cekmece.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(5);
+  // Paket ayrıntıları sayfası 18 Aralık 2026 Cuma toplantı notuyla eklendi ve yeni işaretlidir.
+  await expect(cekmece.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(6);
   const yeni = cekmece.getByRole('link', { name: /Çalışma rehberleri/ });
   await expect(yeni.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(1);
   const nokta = yeni.locator('.navmenu-bullet');

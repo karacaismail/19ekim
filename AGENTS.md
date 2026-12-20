@@ -1127,10 +1127,10 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     - Kurulum Platinium paketin içindedir. Basic pakette ilk 20 ürünün yüklenmesi ücretsizdir, tam kurulum ek hizmettir.
       İlk sektörde yerinde doğrulama ücretsizdir. Kurulum ve eğitim ek modülü yalnız Basic pakete eklenir.
     - Roller kadroya girdi: talep toplayan ekip, hesap yöneticisi, büyüme görüşmesi ve kurulum “Ekip hizmeti”dir.
-    - Yıllık peşin ödeme indirim değil, peşin ödeme seçeneğidir. Kazancı (12 ay kullanım, 10 aylık ücret) değer olarak
-      yazılır ve tercih nedenidir (`yillik-odeme` satırı, kartlardaki yıllık metin).
-    - Tavsiye ödülü ücretsiz ay olarak kalır: tavsiye eden 2 ay, yeni satıcı 1 ay, her 5 aktif alıcı 1 ay. Paket
-      indirimi (%15 ya da %20) kararla kapalı kalır.
+    - Yıllık peşin ödeme kararı 20 Aralık 2026 Pazar günü değişti. Yıllık peşin ödemede %15 indirim vardır, “2 ay
+      bedava” denmez (`yillik-odeme` satırı, kartlardaki yıllık metin). Eski kural 10 aylık ücretti.
+    - Tavsiye ödülü fiyat tablosundan kalktı (18 Aralık 2026 Cuma notu). Tavsiye ödülü iş ortaklığı rehberlerinde
+      ücretsiz ay olarak kalır. Tavsiyeye paket indirimi (%7, %15 ya da %20) verilmez.
     - Değer önerisi söz 7 sınırlı deneme ve Ücretsiz paketle, söz 20 kurulum kararıyla uyumlu yazıldı.
   - Fiyatlandırma sayfasının düzeni (kullanıcı isteği 8 Aralık 2026 Salı): sayfa paket kartlarıyla başlar. Paketler ve
     değer tablosu bölüm başlığı, numarası ve açıklaması olmadan durur. Hazırlık lejantı ve tablo notu

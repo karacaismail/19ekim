@@ -1,5 +1,5 @@
 import { Popover } from '@mantine/core';
-import { useId, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { useMotionMs } from '../lib/motion';
 
 /**
@@ -8,6 +8,8 @@ import { useMotionMs } from '../lib/motion';
  * Enter ya da Space paneli sabitler, ikinci basış kapatır. Escape ve dışarı tıklama kapatır, odak düğmede kalır.
  * Fareyle açılan panel işaretçiyi tutmaz, böylece altındaki komşu düğmeyi örtmez. Sabitlenen panel işaretçiyi tutar
  * (metni seçilebilir). Fare düğmeden sabit panele geçerken panel kapanmaz (panel düğmeye bitişiktir, `offset={0}`).
+ * Escape, ikinci tıklama ya da dışarı tıklama paneli kapatırsa fare düğmeden çıkana kadar panel fareyle yeniden açılmaz.
+ * Böylece kapanınca kayan sayfa ya da küçük bir fare titremesi paneli yeniden açmaz (WebKit, 20 Aralık 2026).
  * Süre ve eğri hareket tokenlarından okunur (giriş ve çıkış aynı süre ve aynı eğri). Satır içi stil yoktur.
  */
 export function Ipucu({
@@ -33,8 +35,11 @@ export function Ipucu({
   const [acik, setAcik] = useState(false);
   const [sabit, setSabit] = useState(false);
   const sure = useMotionMs('--motion-duration-fast');
+  /** Kullanıcı paneli kapattı: fare düğmeden çıkana kadar üzerine gelme paneli yeniden açmaz. */
+  const kapatildi = useRef(false);
 
   const kapat = () => {
+    kapatildi.current = true;
     setAcik(false);
     setSabit(false);
   };
@@ -55,6 +60,7 @@ export function Ipucu({
     e.currentTarget.focus({ preventScroll: true });
     if (sabit) kapat();
     else {
+      kapatildi.current = false;
       setAcik(true);
       setSabit(true);
     }
@@ -93,7 +99,11 @@ export function Ipucu({
           aria-controls={acik ? panelId : undefined}
           onMouseMove={() => {
             // Açılış fare hareketine bağlıdır: duran işaretçinin altına kayan içerik (açılan kayıt paneli) paneli açmaz.
-            if (!acik) setAcik(true);
+            if (!acik && !kapatildi.current) setAcik(true);
+          }}
+          onMouseEnter={() => {
+            // Fare düğmeye yeniden girdi: kullanıcı paneli yeniden isteyebilir.
+            kapatildi.current = false;
           }}
           onMouseLeave={ciktiysa}
           onClick={tikla}

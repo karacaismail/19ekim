@@ -165,7 +165,7 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
   }
   // İndirim yasağı: paketler bölümündeki her euro tutarı fiyat tablosunda vardır ya da 0 €’dur.
   const izinli = new Set(['0', ...tablo.flatMap((p) => [p.aylikEur, p.yillikEur]).filter((n): n is number => n !== null).map((n) => n.toLocaleString('tr-TR'))]);
-  const tutarlar = ((await page.locator('#paketler').textContent()) ?? '').match(/\d[\d.]*(?=\s?€)/g) ?? [];
+  const tutarlar = ((await page.locator('#paketler').textContent()) ?? '').match(/\d[\d.,]*(?=\s?€)/g) ?? [];
   expect(tutarlar.length).toBeGreaterThan(3);
   for (const t of tutarlar) expect(izinli.has(t), `${t} €`).toBe(true);
   await expect(page.locator('#paketler')).toContainText(FIYAT_TABLOSU_NOTU);
