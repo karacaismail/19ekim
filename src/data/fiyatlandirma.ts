@@ -762,7 +762,7 @@ export const KARARLAR: Karar[] = [
     id: 'yillik-odeme',
     soru: 'Yıllık peşin ödeme nasıl anlatılsın?',
     oneri:
-      'Bugün yıllık peşin ödeme 10 aylık ücrete eşittir ve bazı metinler bunu “2 ay bedava” diye anlatır. Bu sayfa “2 ay bedava” dilinin kaldırılmasını önerir. Yıllık ödeme indirim değil, peşin ödeme seçeneği olarak yazılsın.',
+      '8 Aralık 2026 Salı günü yıllık peşin ödeme 10 aylık ücrete eşitti. Bazı metinler bunu “2 ay bedava” diye anlatıyordu. Bu sayfa “2 ay bedava” dilinin kaldırılmasını önerdi. Yıllık ödemeyi indirim değil, peşin ödeme seçeneği olarak yazmayı önerdi.',
     cevap: `Yıllık peşin ödemede %${DEFAULT_PARAMS.annualDiscountPct} indirim vardır. “2 ay bedava” denmez. Bu karar 20 Aralık 2026 Pazar günü verildi.`,
   },
   {
