@@ -5,6 +5,8 @@
  * yok. iStoc için indirim, ücretsiz ay, satış sözü yok. “Hayır” diyen kişiye baskı yok.
  */
 import type { CrmProje } from './crmMasasi';
+import { DEFAULT_PARAMS } from './params';
+import { num } from '../lib/format';
 
 export interface SecenekDurum { ad: string; ideal: string; alt: [string, string]; not?: string }
 export interface Olgu { olgu: string; soz: string; not?: string }
@@ -147,7 +149,8 @@ const istoc: SogukArama = {
   acikNoktalar: [
     'iStoc için doğrulanmış alıcı sayısı yok. Sayı yerine gerçek vitrin gösterin.',
     'Saha ekibinin dükkâna gelmesi takvime bağlıdır. Söz vermeden önce saha ekibine sorun.',
-    'Yıllık peşin ödeme kuralını indirim gibi sunmayın.',
+    // Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin ödemede %15 indirim vardır. Bu indirim tablodaki fiyattır.
+    `Yıllık peşin ödemede %${num(DEFAULT_PARAMS.annualDiscountPct)} indirim vardır. Başka indirim sözü vermeyin.`,
   ],
 };
 

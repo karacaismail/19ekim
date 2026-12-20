@@ -15,7 +15,7 @@
  */
 import type { Params } from './params';
 import { eur, paketler } from './gelirModelleri';
-import { int, tl as paraTl } from '../lib/format';
+import { num, tl as paraTl } from '../lib/format';
 
 export const tl = paraTl;
 
@@ -149,7 +149,7 @@ export interface Durum {
   sablon?: string;
 }
 
-export function durumlar(p: Pick<Params, 'subscriptionEur' | 'annualMonths' | 'eurTry'>): Durum[] {
+export function durumlar(p: Pick<Params, 'subscriptionEur' | 'annualDiscountPct' | 'eurTry'>): Durum[] {
   const std = paketler(p).find((k) => k.id === 'standart')!;
   const aylik = std.aylikEur!;
   const yillik = std.yillikEur!;
@@ -158,6 +158,9 @@ export function durumlar(p: Pick<Params, 'subscriptionEur' | 'annualMonths' | 'e
   const tablo = paketler(p).filter((k) => k.aylikEur !== null);
   const tabloAylik = tablo.map((k) => `${k.ad} ${eur(k.aylikEur!)}`).join(', ');
   const tabloYillik = tablo.map((k) => `${k.ad} ${eur(k.yillikEur!)}`).join(', ');
+  // Yıllık peşin fiyat 12 ayın ücretinden %15 azdır (kullanıcı kararı 20 Aralık 2026 Pazar). Bu fiyat tablodaki fiyattır.
+  // Cümle “indirim” kelimesini kullanmaz: CRM sorumlusu pazarlıkla indirim vermez, tablodaki yıllık fiyatı söyler.
+  const yillikFark = `%${num(p.annualDiscountPct)}`;
   return [
     {
       id: 'yeni-kayit',
@@ -330,7 +333,7 @@ export function durumlar(p: Pick<Params, 'subscriptionEur' | 'annualMonths' | 'e
       adimlar: [
         'İlk günlerde neler olduğunu iki cümleyle özetleyin.',
         `${std.ad} paketi önerin: aylık ${eur(aylik)}, yaklaşık ${tl(aylik * p.eurTry)}.`,
-        `Yıllık peşin seçeneğini söyleyin: ${eur(yillik)}. 12 ay için ${int(p.annualMonths)} ayın ücreti ödenir.`,
+        `Yıllık peşin seçeneğini söyleyin: ${eur(yillik)}. Bu fiyat 12 ayın ücretinden ${yillikFark} azdır.`,
         'Türk lirası karşılığının ödeme günündeki kurla hesaplandığını söyleyin.',
         'Doğrudan sorun: “Bu paketle devam etmek ister misiniz?”',
         { metin: 'Evet derse:', git: 'evet' },
@@ -383,7 +386,7 @@ export function durumlar(p: Pick<Params, 'subscriptionEur' | 'annualMonths' | 'e
       adimlar: [
         `Aylık fiyatları söyleyin: ${tabloAylik}.`,
         `Yıllık peşin fiyatları söyleyin: ${tabloYillik}.`,
-        `Yıllık peşin ödemede 12 ay için ${int(p.annualMonths)} ayın ücreti ödenir.`,
+        `Yıllık peşin fiyat, 12 ayın ücretinden ${yillikFark} azdır.`,
         'Türk lirası karşılığının ödeme günündeki kurla hesaplandığını söyleyin.',
         'Satıcı henüz Aşama 4’e gelmediyse önce vitrini açmayı önerin.',
         '“Kaydınızın 14. gününde sonuçlara birlikte bakalım.” deyin.',
@@ -566,7 +569,7 @@ export interface Sablon {
 const IMZA = 'Saygılarımla,\n[Ad Soyad]\nistoc.com\n[Telefon]';
 
 /** Hazır metinler. Köşeli parantezli yerler doldurulur. Teklif metni paket ücretini Parametreler’den alır. */
-export function sablonlar(p: Pick<Params, 'subscriptionEur' | 'annualMonths'>): Record<string, Sablon> {
+export function sablonlar(p: Pick<Params, 'subscriptionEur' | 'annualDiscountPct'>): Record<string, Sablon> {
   const std = paketler(p).find((k) => k.id === 'standart')!;
   const liste: Sablon[] = [
     {
@@ -596,7 +599,7 @@ export function sablonlar(p: Pick<Params, 'subscriptionEur' | 'annualMonths'>): 
       id: 'teklif',
       ad: 'Teklif e-postası',
       konu: 'Konuştuğumuz paket',
-      metin: `Merhaba [Ad] Bey ya da Hanım,\n\nKonuştuğumuz gibi ${std.ad} paketle devam ediyoruz.\n- Aylık ücret: ${eur(std.aylikEur!)}\n- Yıllık peşin: ${eur(std.yillikEur!)} (12 ay için ${int(p.annualMonths)} ayın ücreti)\n- Türk lirası karşılığı ödeme günündeki kurla hesaplanır.\n\nÖdemeyi şöyle yapabilirsiniz: [ödeme adımı]\n\n${IMZA}\n\nBu tür e-postaları almak istemiyorsanız “istemiyorum” yazmanız yeterlidir.`,
+      metin: `Merhaba [Ad] Bey ya da Hanım,\n\nKonuştuğumuz gibi ${std.ad} paketle devam ediyoruz.\n- Aylık ücret: ${eur(std.aylikEur!)}\n- Yıllık peşin: ${eur(std.yillikEur!)} (12 ayın ücretinden %${num(p.annualDiscountPct)} az)\n- Türk lirası karşılığı ödeme günündeki kurla hesaplanır.\n\nÖdemeyi şöyle yapabilirsiniz: [ödeme adımı]\n\n${IMZA}\n\nBu tür e-postaları almak istemiyorsanız “istemiyorum” yazmanız yeterlidir.`,
     },
     {
       id: 'simdi-degil',

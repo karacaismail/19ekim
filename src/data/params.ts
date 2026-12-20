@@ -208,7 +208,7 @@ export const PARAM_GROUPS: ParamGroup[] = [
       { key: 'crmActivesMonthly', label: 'Aylık yeni aktif satıcı (İstoç Pazarlama CRM uzmanı)', kind: 'count', unit: 'satıcı / ay', min: 0, help: 'Günde yaklaşık 40 arama ve 100 e-postayla haftada yaklaşık 5 kayıt varsayılır.' },
       { key: 'organizatorActivesMonthly', label: 'Aylık yeni aktif satıcı (organizatör)', kind: 'count', unit: 'satıcı / ay', min: 0, help: 'Ayda 2 etkinlik ve etkinlik başına yaklaşık 25 katılımcıyla yaklaşık 30 kayıt varsayılır.' },
       { key: 'secondSahaDate', label: 'İkinci saha personelinin başlangıcı (sistem oturunca)', kind: 'date', help: 'Tarih olarak ayın ilk gününü yazın.' },
-      { key: 'annualShare', label: 'Yıllık peşin ödeyen yeni satıcı payı', kind: 'percent', unit: '%', min: 0, max: 100, help: 'Yıllık peşin ödeme 3.990 €’dur. Bu tutar 10 aylık ücrete eşittir. Diğer yeni satıcılar ayda 399 € öder.' },
+      { key: 'annualShare', label: 'Yıllık peşin ödeyen yeni satıcı payı', kind: 'percent', unit: '%', min: 0, max: 100, help: 'Yıllık peşin ödeyen satıcı 12 ayın ücretini indirimli öder. İndirim oranı “Yıllık peşin ödemede indirim” alanındadır. Diğer yeni satıcılar her ay öder.' },
       { key: 'pessimisticFactor', label: 'Kötümser senaryo: kapasite çarpanı', kind: 'percent', unit: '%', min: 10, max: 100 },
       { key: 'pessimisticRetention', label: 'Kötümser senaryo: aylık elde tutma', kind: 'percent', unit: '%', min: 0, max: 100 },
     ],

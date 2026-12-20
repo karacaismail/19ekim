@@ -15,7 +15,7 @@
  */
 import { addDays, daysBetween, longDate, monthName, monthStart, nextMonth, shortDate } from '../lib/dates';
 import type { ScenarioId } from '../lib/scenario';
-import { DEFAULT_PARAMS, type Params } from './params';
+import { DEFAULT_PARAMS, yillikAySayisi, type Params } from './params';
 import type { Program as ProgramModel } from './program';
 import type { RoleKey } from './types';
 import { int, sayiBicimi } from '../lib/format';
@@ -190,14 +190,15 @@ export const adCapacity = (p: Params, budget: number) => (p.dijitalCostPerLead >
 /** Yeni satıcı başına beklenen gelir (ilk ay fiyatıyla): aylık ödeyen ömrü ve yıllık peşin payıyla. */
 export function ltvOf(p: Params, inp: Pick<SimInputs, 'retention' | 'annualShare' | 'priceEur'>) {
   const abonelik = inp.priceEur * p.eurTry;
-  return r2((1 - inp.annualShare) * (abonelik / Math.max(0.05, 1 - inp.retention)) + inp.annualShare * abonelik * p.annualMonths);
+  return r2((1 - inp.annualShare) * (abonelik / Math.max(0.05, 1 - inp.retention)) + inp.annualShare * abonelik * yillikAySayisi(p));
 }
 
 /** Ay ay ₺ fiyat: € sabit, kur yıllık `fxGrowth` ile bileşik büyür. */
 export function priceSeries(p: Params, months: RevMonth[], inp: Pick<SimInputs, 'priceEur' | 'fxGrowth'>) {
   const g = Math.pow(1 + inp.fxGrowth, 1 / 12);
   const abonelik = months.map((m) => r2(inp.priceEur * p.eurTry * Math.pow(g, m.t)));
-  return { abonelik, yillik: abonelik.map((v) => r2(v * p.annualMonths)) };
+  const yillikAy = yillikAySayisi(p);
+  return { abonelik, yillik: abonelik.map((v) => r2(v * yillikAy)) };
 }
 
 /** Reklam takvimi: ölçek çarpanı (LTV ÷ CAC kuralı), bütçe, kayıt, reklam ve organik yeni aktif (çarpansız). */
@@ -463,14 +464,16 @@ export function makeRevenue(p: Params, prog: ProgramModel) {
     return { gelir3m: m.milestones.find((k) => k.id === 'gelir3m')!, kum90: m.kumulatif[2], kum12: m.kumulatif[11] };
   });
 
+  /** Yıllık peşin ücret (€): 12 ayın ücreti, indirimle (kullanıcı kararı 20 Aralık 2026 Pazar). */
+  const yillikEur = p.subscriptionEur * yillikAySayisi(p);
   const pricing = [
     { paket: 'Aylık abonelik', fiyat: `${sayi(p.subscriptionEur)} € / ay`, tl: prog.SUBSCRIPTION_TRY, note: `Her ay yenilenir ve elde tutma oranına bağlıdır. Fiyatın ₺ karşılığı kurla birlikte yılda %${sayi(p.eurTryGrowth)} artar.` },
-    { paket: 'Yıllık peşin', fiyat: `${sayi(p.subscriptionEur * p.annualMonths)} € / yıl`, tl: prog.ANNUAL_TRY, note: `${int(p.annualMonths)} aylık ücret ödenir, ${int(12 - p.annualMonths)} ay ücretsizdir. Nakit önden gelir ve yıl içinde abonelik kaybı olmaz.` },
+    { paket: 'Yıllık peşin', fiyat: `${sayi(yillikEur)} € / yıl`, tl: prog.ANNUAL_TRY, note: `Satıcı 12 ayın ücretini %${sayi(p.annualDiscountPct)} indirimle öder. Nakit önden gelir ve yıl içinde abonelik kaybı olmaz.` },
   ];
 
   const assumptions = [
     `Tüm senaryolar ${longDate(p.simStartDate)} günü başlar. Senaryolar ${longDate(p.simEndDate)} günü biter (${months.length} ay). İlk satış ${longDate(p.firstSaleDate)} günüdür. Bu tarihten önce satışa bağlı gelir 0 ₺ sayılır. İlk satış ayında satış yalnız ayın kalan günleri için sayılır. Aktif satıcı, ilk ödemesini yapmış ve ürünleri yayında olan satıcıdır. Hesap satıcıyı ilk ödeme ayında aktif sayar. Üye satıcı kayıt olan satıcıdır. Her aktif satıcıya ${sayi(ratio)} kayıt düşer (${int(p.memberTarget)} üye ve ${int(p.activeTarget)} aktif).`,
-    `Aylık abonelik ${sayi(p.subscriptionEur)} €, yani ${int(prog.SUBSCRIPTION_TRY)} ₺ olur (kur ${sayi(p.eurTry)} ₺/€). Yıllık ödeme ${sayi(p.subscriptionEur * p.annualMonths)} €, yani ${int(prog.ANNUAL_TRY)} ₺ olur. Yeni satıcıların yüzde ${sayi(p.annualShare)} kadarı yıllık peşin öder. Bu oran bir parametredir. Peşin tutar ödendiği ayda bütünüyle sayılır. Kur yılda %${sayi(p.eurTryGrowth)} artar. Abonelik fiyatı euro olarak değişmez. Kur artışı her ay bir önceki ayın kuruna eklenir. Bu yüzden fiyatın ₺ karşılığı her ay büyür.`,
+    `Aylık abonelik ${sayi(p.subscriptionEur)} €, yani ${int(prog.SUBSCRIPTION_TRY)} ₺ olur (kur ${sayi(p.eurTry)} ₺/€). Yıllık peşin ödemede %${sayi(p.annualDiscountPct)} indirim vardır. Yıllık ödeme ${sayi(yillikEur)} €, yani ${int(prog.ANNUAL_TRY)} ₺ olur. Yeni satıcıların yüzde ${sayi(p.annualShare)} kadarı yıllık peşin öder. Bu oran bir parametredir. Peşin tutar ödendiği ayda bütünüyle sayılır. Kur yılda %${sayi(p.eurTryGrowth)} artar. Abonelik fiyatı euro olarak değişmez. Kur artışı her ay bir önceki ayın kuruna eklenir. Bu yüzden fiyatın ₺ karşılığı her ay büyür.`,
     `Tam kapasitede saha personeli ayda ${sayi(p.sahaActivesMonthly)} yeni aktif satıcı getirir. İstoç Pazarlama CRM uzmanı ayda ${sayi(p.crmActivesMonthly)}, organizatör ayda ${sayi(p.organizatorActivesMonthly)} yeni aktif satıcı getirir. Her kişi ilk ay kapasitesinin yüzde 50’si, ikinci ay yüzde 75’i ile çalışır. İkinci saha personeli ${longDate(monthStart(p.secondSahaDate))} günü başlar. Organizatör ve temsilciler ${longDate(p.decStartDate)} günü başlar. Plan senaryosunda her 6 ayda 1 saha personeli eklenir. İyimser senaryoda her 4 ayda 1 saha personeli eklenir. Saha personeli en çok ${int(p.sahaMaxCount)} kişi olur. Kötümser senaryoda kadro büyümez.`,
     `Satıcı kazanım reklamı ${longDate(monthStart(p.dijitalAdStartDate))} günü başlar. Aylık bütçe ${sayi(p.dijitalAdBudgetMonthly)} ₺ olur. Kayıt başına maliyet ${sayi(p.dijitalCostPerLead)} ₺, kayıttan ilk ödemeye dönüşüm %${sayi(p.dijitalLeadToActive)} olur. Bu durumda tam hızda ayda ${sayi1(adCapacity(p, p.dijitalAdBudgetMonthly))} yeni aktif satıcı gelir. Bütçe artırma kuralı şudur. Satıcı değeri (LTV) ile satıcı edinme maliyeti (CAC) karşılaştırılır. Değer maliyetin en az ${SCALE_RULE.threshold} katıysa bütçe her ${SCALE_RULE.everyMonths} ayda ${sayi(SCALE_RULE.step)} katına çıkar. Bütçe en çok başlangıcın ${sayi(p.dijitalScaleMax)} katına ulaşır. Oran 1,5 ile ${SCALE_RULE.threshold} arasındaysa bütçe aynı kalır ve ödemeye geçiş oranı iyileştirilir. Oran 1,5’in altındaysa reklam durur. Bu durumda kayıt sayfası ve CRM mesajları düzeltilir. Simülasyon bu kuralı uygular. Organik içerik ${longDate(monthStart(p.dijitalOrganicStartDate))} gününden itibaren ayda ${sayi(p.dijitalOrganicActivesMonthly)} yeni aktif satıcı getirir. Reklam bütçesi nakit akışında ve başabaş hesabında gider olarak sayılır.`,
     `Bağımsız temsilci ağına her ay ${sayi(p.repPerMonth)} yeni temsilci katılır. Ağ en çok ${int(p.repCap)} temsilciye ulaşır. Temsilci başına ayda ${REP_SALES} ilk ödeme beklenir.`,

@@ -1,6 +1,6 @@
 import { addDays, daysBetween, longDate, monthName, nextMonth, shiftText, shortDate } from '../lib/dates';
 import { int, num, pct, tl, tlExact } from '../lib/format';
-import { DEFAULT_PARAMS, type Params } from './params';
+import { DEFAULT_PARAMS, yillikAySayisi, type Params } from './params';
 import type { PlanRow, RoleKey, Status } from './types';
 
 export const meta = {
@@ -186,7 +186,8 @@ export function makeProgram(p: Params) {
   const SUBSCRIPTION_EUR = p.subscriptionEur;
   const EUR_TRY = p.eurTry;
   const SUBSCRIPTION_TRY = p.subscriptionEur * p.eurTry;
-  const ANNUAL_TRY = SUBSCRIPTION_TRY * p.annualMonths;
+  /** Yıllık peşin ücret: 12 ayın ücreti, %15 indirimle 10,2 ay (kullanıcı kararı 20 Aralık 2026 Pazar). */
+  const ANNUAL_TRY = SUBSCRIPTION_TRY * yillikAySayisi(p);
   const planRetention = p.planRetention / 100;
   const targetPlan = scalePlan(BASE_TARGET_PLAN, p.activeTarget, p.activeTarget + p.memberTarget).map((r) =>
     r.role === 'saha-uzmani' ? { ...r, source: `Saha ekibi (${int(p.sahaCount + p.sahaDecCount)} kişi) ve ekip lideri` } : r,

@@ -27,7 +27,7 @@ function ornek(rol: RolId, marka: v1.Marka, ayar = v1.VARSAYILAN_AYAR): HesapOrn
     { ad: 'Yıllık paket bedeli', deger: `${tl(fiyat)} (KDV hariç)` },
   ];
   const aciklama = marka === 'istoc'
-    ? [`Aylık liste fiyatı ${sayi(a.istocAyEur)} avrodur. Bu örnekte 1 avro ${tl(a.kur)} sayılır.`, `Yıllık pakette 12 ay için ${sayi(a.istocYilAy)} aylık bedel ödenir.`]
+    ? [`Aylık liste fiyatı ${sayi(a.istocAyEur)} avrodur. Bu örnekte 1 avro ${tl(a.kur)} sayılır.`, v1.yillikIndirimMetni(a)]
     : [`Örnek, ${sayi(a.calisan)} çalışan için ${v1.PAKET_ADI[a.segikaPaket]} paketini kullanır.`, `Fiyat, çalışan sayısı ${sayi(a.blok)} kişilik gruplara yukarı yuvarlanarak hesaplanır. Örneğin ${sayi(a.blok + 1)} ile ${sayi(2 * a.blok)} arası çalışan için ${sayi(2 * a.blok)} çalışanın bedeli ödenir. Sayı başka gruba geçerse bedeli yeniden hesaplayın. Sayı aynı grupta kalırsa bedel değişmez.`];
   if (rol === 'kadrolu' && marka === 'istoc' && a.kadroluPaket && a.model === 'oran') {
     // Kullanıcı kararı 20 Kasım 2026 Cuma: iStoc kadrolu uzmanın kotaları paket sayısıdır.

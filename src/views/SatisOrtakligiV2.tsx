@@ -652,7 +652,7 @@ function hesapSatirlari(a: Ayar, sozlesme: RolMetni['sozlesme']) {
     .filter((p) => p.adet > 0)
     .map((p) => ({
       ad: `${p.ad}: ilk yıl bedeli`,
-      formul: a.marka === 'istoc' ? `${sayi(a.istocPaketEur[p.id as IstocPaket])} € × ${sayi(a.kur)} ₺ × ${ay} ay` : `${tl(p.aylik)} × ${ay} ay`,
+      formul: a.marka === 'istoc' ? `${sayi(a.istocPaketEur[p.id as IstocPaket])} € × ${sayi(a.kur)} ₺ × ${sayi(ay)} ay` : `${tl(p.aylik)} × ${sayi(ay)} ay`,
       sonuc: tl(p.ilkYil),
     }));
   const ciro = { ad: 'Bu ayki satışların tutarı', formul: s.paketler.filter((p) => p.adet > 0).map((p) => `${sayi(p.adet)} × ${tl(p.ilkYil)}`).join(' + ') || 'Satış yok', sonuc: tl(s.ciro) };

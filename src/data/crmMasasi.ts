@@ -17,6 +17,8 @@
  */
 import { CANLI_DENEME_GUN, CANLI_PAKETLER } from './canliPaketler';
 import { ILK_FIYAT_EUR, eur } from './gelirModelleri';
+import { DEFAULT_PARAMS } from './params';
+import { num } from '../lib/format';
 
 export type CrmProje = 'segika' | 'istoc';
 
@@ -368,7 +370,8 @@ const istoc: CrmVeri = {
   fiyat: {
     baslik: 'Satıcı paketlerinin aylık fiyatı',
     satirlar: [[basic.ad, eur(basic.aylikEur ?? 0)], [platinium.ad, eur(platinium.aylikEur ?? 0)], ['Enterprise', 'Teklifle belirlenir']],
-    not: 'Türk lirası karşılığı ödeme günündeki kurla hesaplanır. Yıllık peşin ödemede 12 ay için 10 ayın ücreti ödenir.',
+    // Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin ödemede %15 indirim vardır.
+    not: `Türk lirası karşılığı ödeme günündeki kurla hesaplanır. Yıllık peşin ödemede %${num(DEFAULT_PARAMS.annualDiscountPct)} indirim vardır.`,
   },
   itirazlar: [
     { der: '“İnternete ihtiyacım yok, müşterim dükkâna geliyor.”', soyle: '“Dükkâna gelen müşteriniz kalsın. istoc.com ürünlerinizi İstanbul dışındaki alıcılara da gösterir.”' },

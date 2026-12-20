@@ -121,7 +121,7 @@ function GoalsContent() {
   const gapMonths = Math.ceil(CIRO_TARGET / SUBSCRIPTION_TRY - firstTotal);
   const plan = payments(m.planRetention);
   const options = [
-    { option: 'Yıllık peşin (10 ay ücreti, 2 ay bedava)', unit: lira(ANNUAL_TRY), count: Math.ceil(gap / (ANNUAL_TRY - SUBSCRIPTION_TRY)), note: 'Aylık yerine peşin ödeyen aktif satıcı' },
+    { option: `Yıllık peşin (%${num(m.params.annualDiscountPct)} indirimli)`, unit: lira(ANNUAL_TRY), count: Math.ceil(gap / (ANNUAL_TRY - SUBSCRIPTION_TRY)), note: 'Aylık yerine peşin ödeyen aktif satıcı' },
     { option: 'Üye satıcıyı aktif satıcıya dönüştürmek', unit: `Ayda ${num(SUBSCRIPTION_EUR)} €`, count: gapMonths, note: m.params.memberTarget > 0 ? `${int(m.params.memberTarget)} üyenin ${pct(gapMonths / m.params.memberTarget)} kadarı` : 'Üye satıcı hedefi 0 olduğu için oran hesaplanmaz.' },
   ];
 

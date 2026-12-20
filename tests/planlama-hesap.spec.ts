@@ -309,7 +309,8 @@ test.describe('Parametreler: türetilen değerler', () => {
     }
     await expect(satir(page, '90 günlük personel maliyeti')).toHaveText(tl(m.staffCost90));
     await expect(satir(page, 'Aylık abonelik')).toHaveText(tl(p.subscriptionEur * p.eurTry));
-    await expect(satir(page, 'Yıllık peşin abonelik')).toHaveText(tl(p.subscriptionEur * p.eurTry * p.annualMonths));
+    // Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin, 12 ayın ücretinden %15 indirimlidir.
+    await expect(satir(page, 'Yıllık peşin abonelik')).toHaveText(tl(p.subscriptionEur * p.eurTry * 12 * (1 - p.annualDiscountPct / 100)));
     await expect(satir(page, 'gereken aylık ödeme sayısı')).toHaveText(int(Math.ceil(p.ciroTarget / (p.subscriptionEur * p.eurTry))));
     // Elde tutma eşiği: hedefe ulaştıran en düşük tam yüzde; %100 de yetmezse eşik yoktur.
     const ulasir = (r: number) => m.payments(r).total * m.SUBSCRIPTION_TRY >= p.ciroTarget;

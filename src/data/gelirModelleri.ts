@@ -15,8 +15,8 @@
  * Kararlar istoc.com’da henüz uygulanmadı.
  */
 import { CANLI_PAKETLER, type PaketId } from './canliPaketler';
-import type { Params } from './params';
-import { int, sayiBicimi } from '../lib/format';
+import { yillikAySayisi, type Params } from './params';
+import { sayiBicimi } from '../lib/format';
 
 const sayi = sayiBicimi(3);
 
@@ -57,7 +57,7 @@ export interface Paket {
   ad: string;
   /** Aylık ücret (€); Enterprise için yok (teklif). */
   aylikEur: number | null;
-  /** Yıllık peşin ücret (€): aylık ücret × yıllık pakette ücreti alınan ay. */
+  /** Yıllık peşin ücret (€): 12 ayın ücreti, yıllık peşin indirimiyle (kullanıcı kararı 20 Aralık 2026 Pazar). */
   yillikEur: number | null;
   not: string;
 }
@@ -76,7 +76,7 @@ export const eur = (n: number) => `${sayi(n)} €`;
 /** Kararların alındığı gün. */
 export const KARAR_TARIHI = '13 Kasım 2026 Cuma';
 
-/** Basic pakete CRM ekinin aylık ücreti (€). Kullanıcı kararı 13 Kasım 2026. Yıllık ücret Parametreler’deki ay sayısıyla hesaplanır. */
+/** Basic pakete CRM ekinin aylık ücreti (€). Kullanıcı kararı 13 Kasım 2026. Yıllık ücret Parametreler’deki yıllık peşin indirimiyle hesaplanır. */
 export const CRM_EKI_AYLIK_EUR = 99;
 
 /** Ek hizmetlerin onaylanan ilk fiyatları (€). Kullanıcı kararı 13 Kasım 2026. Esnafla denenmedi. */
@@ -119,7 +119,7 @@ export interface PaketKarari {
 }
 
 /** Paketler için alınan kararlar (kullanıcı kararı 13 Kasım 2026). istoc.com’daki paketler henüz değişmedi. */
-export function paketKararlari(p: Pick<Params, 'annualMonths'>): PaketKarari[] {
+export function paketKararlari(p: Pick<Params, 'annualDiscountPct'>): PaketKarari[] {
   return [
     {
       id: 'ucretsiz',
@@ -144,7 +144,7 @@ export function paketKararlari(p: Pick<Params, 'annualMonths'>): PaketKarari[] {
       is: 'ayar',
       metin: [
         `${BASIC} paketi kullanan satıcı CRM’i ayda ${eur(CRM_EKI_AYLIK_EUR)} ek ücretle alır.`,
-        `Satıcı yıllık peşin ödemede ${eur(CRM_EKI_AYLIK_EUR * p.annualMonths)} öder.`,
+        `Satıcı yıllık peşin ödemede ${eur(yillikTutar(CRM_EKI_AYLIK_EUR, p))} öder.`,
         `Satıcı ${PLATINIUM} pakete geçerse ekip ek ücreti durdurur. Çünkü ${PLATINIUM} pakette CRM zaten vardır.`,
       ],
       bag: { metin: 'CRM ekini görün', yol: '#model-crm-eki' },
@@ -187,23 +187,30 @@ export function paketKararlari(p: Pick<Params, 'annualMonths'>): PaketKarari[] {
   ];
 }
 
-/** Bugünkü abonelik paketleri; Basic ücreti ve yıllık pakette ücreti alınan ay Parametreler’den gelir. */
-export function paketler(p: Pick<Params, 'subscriptionEur' | 'annualMonths'>): Paket[] {
-  const yillik = (aylik: number) => aylik * p.annualMonths;
+/**
+ * Yıllık peşin tutar (€): 12 ayın ücreti, indirimle. %15 indirimde aylık ücretin 10,2 katıdır (kullanıcı kararı 20 Aralık
+ * 2026 Pazar). Tutar kuruşa yuvarlanır. Böylece kayan nokta artığı kalmaz: 399 € → 4.069,8 €.
+ */
+export const yillikTutar = (aylik: number, p: Pick<Params, 'annualDiscountPct'>) => Math.round(aylik * yillikAySayisi(p) * 100) / 100;
+
+/** Bugünkü abonelik paketleri; Basic ücreti ve yıllık peşin indirimi Parametreler’den gelir. */
+export function paketler(p: Pick<Params, 'subscriptionEur' | 'annualDiscountPct'>): Paket[] {
+  const yillik = (aylik: number) => yillikTutar(aylik, p);
+  const yillikNot = `Satıcı yıllık peşin öderse 12 ayın ücretini %${sayi(p.annualDiscountPct)} indirimle öder.`;
   return [
     {
       id: 'standart',
       ad: BASIC,
       aylikEur: p.subscriptionEur,
       yillikEur: yillik(p.subscriptionEur),
-      not: `Yıllık peşin ödemede ${eur(yillik(p.subscriptionEur))} ödenir. Bu tutar ${int(p.annualMonths)} aylık ücrete eşittir.`,
+      not: yillikNot,
     },
     {
       id: 'pro',
       ad: PLATINIUM,
       aylikEur: PRO_AYLIK_EUR,
       yillikEur: yillik(PRO_AYLIK_EUR),
-      not: `Yıllık peşin ödemede ${eur(yillik(PRO_AYLIK_EUR))} ödenir. Bu tutar ${int(p.annualMonths)} aylık ücrete eşittir.`,
+      not: yillikNot,
     },
     {
       id: 'kurumsal',

@@ -63,12 +63,12 @@
   },
   "gelirHedefleri": {
    "kaynak": "Projenin gelir planı simülasyonu (src/data/revenue.ts) varsayılan parametrelerle çalıştırıldı. Ayrı bir 2027 gelir hedefi kararı bulunmadı. Bu yüzden her seçenek kendi senaryosunun 2027 gelirine göre boyutlandırıldı.",
-   "gelirTanimi": "Gelir yalnız abonelik ödemesidir (399 € / ay, yıllık peşin 3.990 €). Platinium (599 €) ve Enterprise paket, işlem komisyonu, güvenli ödeme ve ihracat gelire dahil değildir. Kur yılda yüzde 25 artar. KDV ve tahsilat gecikmesi yoktur.",
+   "gelirTanimi": "Gelir yalnız abonelik ödemesidir (399 € / ay). Yıllık peşin ödemede %15 indirim vardır. Yıllık peşin tutar 4.069,8 €’dur. Platinium (599 €) ve Enterprise paket, işlem komisyonu, güvenli ödeme ve ihracat gelire dahil değildir. Kur yılda yüzde 25 artar. KDV ve tahsilat gecikmesi yoktur.",
    "senaryolar": {
     "ekonomik": {
      "senaryo": "Kötümser",
-     "gelir2027": 32242641,
-     "gelirAralik2027": 4107419,
+     "gelir2027": 32616057,
+     "gelirAralik2027": 4154145,
      "yeniAktif2027": 355,
      "odeyenAralik2027": 133,
      "kayitToplam": 1831,
@@ -77,8 +77,8 @@
     },
     "medyan": {
      "senaryo": "Plan",
-     "gelir2027": 68205762,
-     "gelirAralik2027": 9432233,
+     "gelir2027": 68874322,
+     "gelirAralik2027": 9519271,
      "yeniAktif2027": 634,
      "odeyenAralik2027": 304,
      "kayitToplam": 3262,
@@ -87,8 +87,8 @@
     },
     "guclu": {
      "senaryo": "İyimser",
-     "gelir2027": 106586176,
-     "gelirAralik2027": 15806950,
+     "gelir2027": 107514554,
+     "gelirAralik2027": 15932010,
      "yeniAktif2027": 878,
      "odeyenAralik2027": 509,
      "kayitToplam": 4514,
@@ -2363,9 +2363,9 @@
     "yeniPozisyonlar": 9839700
    },
    "aylikMaliyetAralik2027": 2615165,
-   "gelirHedefi2027": 32242641,
-   "gelirPayi": 94.3,
-   "medyanGelireGorePay": 44.6,
+   "gelirHedefi2027": 32616057,
+   "gelirPayi": 93.2,
+   "medyanGelireGorePay": 44.2,
    "hedefler": {
     "yeniAktifSatici2027": 355,
     "odeyenSaticiAralik2027": 133,
@@ -2430,8 +2430,8 @@
      "yillikMaliyet2027": 1311204
     }
    },
-   "gelirAralik2027": 4107419,
-   "aralikGelirPayi": 63.7,
+   "gelirAralik2027": 4154145,
+   "aralikGelirPayi": 63,
    "payAciklamasi": "gelirPayi, 2027 toplam kadro ve hizmet giderinin aynı senaryonun 2027 abonelik gelirine oranıdır (yüzde). aralikGelirPayi, Aralık 2027 aylık giderinin Aralık 2027 aylık gelirine oranıdır. Reklam, prim, ofis ve yazılım araçları bu oranlara dahil değildir."
   },
   "medyan": {
@@ -2452,9 +2452,9 @@
     "yeniPozisyonlar": 39405805
    },
    "aylikMaliyetAralik2027": 5943341,
-   "gelirHedefi2027": 68205762,
-   "gelirPayi": 87.9,
-   "medyanGelireGorePay": 87.9,
+   "gelirHedefi2027": 68874322,
+   "gelirPayi": 87.1,
+   "medyanGelireGorePay": 87.1,
    "hedefler": {
     "yeniAktifSatici2027": 634,
     "odeyenSaticiAralik2027": 304,
@@ -2519,8 +2519,8 @@
      "yillikMaliyet2027": 2159604
     }
    },
-   "gelirAralik2027": 9432233,
-   "aralikGelirPayi": 63,
+   "gelirAralik2027": 9519271,
+   "aralikGelirPayi": 62.4,
    "payAciklamasi": "gelirPayi, 2027 toplam kadro ve hizmet giderinin aynı senaryonun 2027 abonelik gelirine oranıdır (yüzde). aralikGelirPayi, Aralık 2027 aylık giderinin Aralık 2027 aylık gelirine oranıdır. Reklam, prim, ofis ve yazılım araçları bu oranlara dahil değildir."
   },
   "guclu": {
@@ -2541,9 +2541,9 @@
     "yeniPozisyonlar": 72414420
    },
    "aylikMaliyetAralik2027": 9678482,
-   "gelirHedefi2027": 106586176,
-   "gelirPayi": 87.2,
-   "medyanGelireGorePay": 136.3,
+   "gelirHedefi2027": 107514554,
+   "gelirPayi": 86.5,
+   "medyanGelireGorePay": 135,
    "hedefler": {
     "yeniAktifSatici2027": 878,
     "odeyenSaticiAralik2027": 509,
@@ -2608,8 +2608,8 @@
      "yillikMaliyet2027": 2523204
     }
    },
-   "gelirAralik2027": 15806950,
-   "aralikGelirPayi": 61.2,
+   "gelirAralik2027": 15932010,
+   "aralikGelirPayi": 60.7,
    "payAciklamasi": "gelirPayi, 2027 toplam kadro ve hizmet giderinin aynı senaryonun 2027 abonelik gelirine oranıdır (yüzde). aralikGelirPayi, Aralık 2027 aylık giderinin Aralık 2027 aylık gelirine oranıdır. Reklam, prim, ofis ve yazılım araçları bu oranlara dahil değildir."
   }
  },

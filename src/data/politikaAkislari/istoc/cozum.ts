@@ -1,6 +1,6 @@
 import { belgeAdimlariniCikar } from '../motor';
 import type { AkisAdimi, AkisOlustur, AkisSecenegi, IsAkisi } from '../types';
-import { aylikFiyat, cozumKazanci, yillikFiyat, type Ayar, type Seviye } from '../../satisOrtakligi';
+import { aylikFiyat, cozumKazanci, yillikFiyat, yillikIndirimMetni, type Ayar, type Seviye } from '../../satisOrtakligi';
 import { kosulSonucu, seciliKosul } from '../../kosullar';
 import { num, tlBitisik } from '../../../lib/format';
 
@@ -12,7 +12,7 @@ const yuzde = (n: number) => `yüzde ${sayi(n * 100)}`;
 
 /** iStoc fiyatı avroyla belirlenir. TL karşılığı örnek kura bağlıdır. */
 const yillikPaket = (a: Ayar) =>
-  `Yıllık paket ${sayi(a.istocYilAy)} aylık bedeldir: ${avro(a.istocAyEur * a.istocYilAy)}. Bu örnekte kur ${sayi(a.kur)} ₺ olduğu için ${tl(yillikFiyat(a))} eder.`;
+  `${yillikIndirimMetni(a)} Yıllık paket ${avro(a.istocAyEur * a.istocYilAy)} tutar. Bu örnekte kur ${sayi(a.kur)} ₺ olduğu için ${tl(yillikFiyat(a))} eder.`;
 const aylikBedel = (a: Ayar) =>
   `Satıcının aylık bedeli ${avro(a.istocAyEur)} olur. Bu örnekte kur ${sayi(a.kur)} ₺ olduğu için ${tl(aylikFiyat(a))} eder.`;
 

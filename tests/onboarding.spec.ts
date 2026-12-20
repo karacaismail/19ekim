@@ -205,7 +205,8 @@ test('fiyat: benzer fiyat durumları akışla karşılanır, hiçbir metin indir
   // Metinde geçen her euro tutarı fiyat tablosundadır.
   const izinli = new Set(tablo.flatMap((p) => [eur(p.aylikEur!), eur(p.yillikEur!)]));
   const tum = [...parcalar, ...Object.values(METINLER).map((s) => s.metin)].join(' ');
-  const tutarlar = tum.match(/\d{1,3}(?:\.\d{3})* €/g) ?? [];
+  // Tutar küsuratlı olabilir: yıllık peşin fiyat 4.069,8 €’dur (kullanıcı kararı 20 Aralık 2026 Pazar).
+  const tutarlar = tum.match(/\d{1,3}(?:\.\d{3})*(?:,\d+)? €/g) ?? [];
   expect(tutarlar.length).toBeGreaterThan(0);
   for (const t of tutarlar) expect(izinli.has(t), `${t} fiyat tablosunda yok`).toBe(true);
 });

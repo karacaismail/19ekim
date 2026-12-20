@@ -77,10 +77,12 @@ test('Koşullar penceresi: sabit koşullar burada, panelde kısa segment durumu'
 test('fiyatlandırma robotu: üç iStoc paketi ciroyu verir, Enterprise teklifle satılır (paket adları istoc.com’daki gibi, karar listesi 5.3)', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'şimdilik yalnız masaüstü Chrome');
   await ac(page);
-  await expect(page.locator('.v2-so2-fiyat strong')).toHaveText('223.440 ₺');
+  // Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık paket 12 ayın ücretinden %15 indirimlidir, yani 10,2 aylık bedeldir.
+  // 399 € × 56 ₺ × 10,2 ay = 227.908,8 ₺.
+  await expect(page.locator('.v2-so2-fiyat strong')).toHaveText('227.909 ₺');
   await robot(page).getByRole('textbox', { name: /Enterprise paket/ }).fill('1');
-  // 1.200 € × 56 ₺ × 10 ay = 672.000 ₺ eklenir.
-  await expect(page.locator('.v2-so2-fiyat strong')).toHaveText('895.440 ₺');
+  // 1.200 € × 56 ₺ × 10,2 ay = 685.440 ₺ eklenir. Toplam 913.348,8 ₺.
+  await expect(page.locator('.v2-so2-fiyat strong')).toHaveText('913.349 ₺');
   await page.getByRole('button', { name: 'Aylık abonelik' }).click();
   // Aylık abonelikte ilk yıl 12 aydır: (399 + 1.200) × 56 × 12.
   await expect(page.locator('.v2-so2-fiyat strong')).toHaveText('1.074.528 ₺');
@@ -230,15 +232,16 @@ test('arkadaşını getir: tahsilat süresi ve bedava ay adedi kenarlıklı tek 
 test('kadrolu ve müşteri hesabı; bize kalan ağ payı düşülerek', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'şimdilik yalnız masaüstü Chrome');
   await ac(page);
-  // Kadrolu: Satış uzmanı basamağı, maaş 50.000; kota 50.000 × 2 × 1,2 = 120.000; prim (223.440 − 120.000) × %5 = 5.172.
-  expect(await sekmeTutari(page, 'kadrolu')).toBe(55172);
+  // Kadrolu: Satış uzmanı basamağı, maaş 50.000; kota 50.000 × 2 × 1,2 = 120.000.
+  // Yıllık paket 399 € × 56 ₺ × 10,2 ay = 227.908,8 ₺. Prim (227.908,8 − 120.000) × %5 = 5.395,44. Toplam 55.395,44.
+  expect(await sekmeTutari(page, 'kadrolu')).toBe(55395);
   // Müşteri: 3 tavsiye × (399 € × 56 ₺ × 2 ay) = 134.064 ₺ kredi.
   expect(await sekmeTutari(page, 'tavsiye')).toBe(134064);
-  // Bize kalan: 223.440 − 33.516 komisyon − 223.440 × %4,5 ağ payı = 179.869.
-  await expect(page.locator('.v2-so2-bize')).toContainText('179.869 ₺');
-  // Karşılaştırmalar ağ payını değil satış komisyonunu kullanır.
+  // Bize kalan: 227.908,8 − 34.186,32 komisyon − 227.908,8 × %4,5 ağ payı (10.255,896) = 183.466,584.
+  await expect(page.locator('.v2-so2-bize')).toContainText('183.467 ₺');
+  // Karşılaştırmalar ağ payını değil satış komisyonunu kullanır: 227.908,8 × %15 = 34.186,32.
   await sekme(page, 'tavsiye').click();
-  await expect(page.locator('.v2-adalet')).toContainText('33.516 ₺ satış komisyonu');
+  await expect(page.locator('.v2-adalet')).toContainText('34.186 ₺ satış komisyonu');
 });
 
 test('özel program seçilince klavye odağı seçilen düğmede kalır', async ({ page, browserName }) => {
@@ -292,14 +295,15 @@ test('320 px önce: sayfada sonuç, ayarlar alttaki çubuktan açılan çekmeced
   const cubuk = page.locator('.v2-so2-alt-cubuk');
   await expect(cubuk).toBeInViewport();
   await expect(cubuk).toContainText('Öncü satış ortağı');
-  await expect(cubuk.locator('strong')).toContainText('46.922 ₺');
+  // Öncü: 227.908,8 × %15 = 34.186,32 komisyon + 2 temsilci × 227.908,8 × %3 = 13.674,528 ağ payı = 47.860,848.
+  await expect(cubuk.locator('strong')).toContainText('47.861 ₺');
   const dugme = cubuk.getByRole('button', { name: 'Ayarlar' });
   await dugme.click();
   const cekmece = page.getByRole('dialog', { name: 'Ayarlar' });
   await expect(cekmece).toBeVisible();
   await cekmece.getByRole('group', { name: 'Satış: ayda kaç yeni müşteri?' }).getByRole('textbox', { name: /Basic paket/ }).fill('2');
-  // Sonuç çekmece kapanmadan güncellenir: 2 × 223.440 × %15 + ağ 13.406 = 80.438.
-  await expect(cekmece.locator('.v2-cekmece-sonuc strong')).toContainText('80.438 ₺');
+  // Sonuç çekmece kapanmadan güncellenir: 2 × 227.908,8 × %15 + ağ 13.674,528 = 82.047,168.
+  await expect(cekmece.locator('.v2-cekmece-sonuc strong')).toContainText('82.047 ₺');
   await cekmece.getByRole('button', { name: 'Persona' }).click();
   await expect(cekmece).toContainText('Özel koşullar: Öncü satış ortağı');
   await cekmece.getByRole('button', { name: 'Kurallar' }).click();
@@ -308,7 +312,7 @@ test('320 px önce: sayfada sonuç, ayarlar alttaki çubuktan açılan çekmeced
   await page.keyboard.press('Escape');
   await expect(cekmece).toHaveCount(0);
   await expect(dugme).toBeFocused();
-  await expect(cubuk.locator('strong')).toContainText('80.438 ₺');
+  await expect(cubuk.locator('strong')).toContainText('82.047 ₺');
 });
 
 test('uyarlanmış teslim: Koşullar penceresi ilk yüklemede indirilmez, açılınca yüklenir', async ({ page, browserName }) => {
@@ -367,7 +371,7 @@ test('1024 × 768: seçimler önce, özet sonda, canlı sonuç alttaki çubukta'
   expect(ozetUst).toBeGreaterThan(panelUst);
   const cubuk = page.locator('.v2-so2-alt-cubuk');
   await expect(cubuk).toBeInViewport();
-  await expect(cubuk.locator('strong')).toContainText('46.922 ₺');
+  await expect(cubuk.locator('strong')).toContainText('47.861 ₺');
   await page.mouse.move(500, 500);
   await page.mouse.wheel(0, 2400);
   await page.waitForTimeout(400);
