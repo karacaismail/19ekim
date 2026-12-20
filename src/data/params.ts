@@ -17,6 +17,8 @@ export const DEFAULT_PARAMS = {
   subscriptionEur: 399,
   eurTry: 55.31,
   annualMonths: 10,
+  /* Kullanıcı kararı 20 Aralık 2026 Pazar (18 Aralık 2026 toplantı notu): yıllık peşin ödemede “2 ay” değil %15 indirim. */
+  annualDiscountPct: 15,
   planRetention: 70,
   /* Kadro */
   sahaCount: 2,
@@ -85,6 +87,12 @@ export const DEFAULT_PARAMS = {
 };
 
 export type Params = typeof DEFAULT_PARAMS;
+
+/**
+ * Yıllık peşin ödemede ücreti alınan ay sayısı: 12 ay × (1 − indirim). %15 indirimde 10,2 aydır (kullanıcı kararı
+ * 20 Aralık 2026 Pazar). Yıllık tutar her yerde bu çarpanla hesaplanır.
+ */
+export const yillikAySayisi = (p: Pick<Params, 'annualDiscountPct'>) => Math.round(12 * (1 - p.annualDiscountPct / 100) * 10_000) / 10_000;
 export type ParamKey = keyof Params;
 
 export type ParamKind = 'date' | 'money' | 'count' | 'number' | 'multiplier' | 'percent' | 'rate';
@@ -130,6 +138,7 @@ export const PARAM_GROUPS: ParamGroup[] = [
       { key: 'subscriptionEur', label: 'Aktif satıcı aboneliği', kind: 'number', unit: '€ / ay', min: 0 },
       { key: 'eurTry', label: 'Kur', kind: 'rate', unit: '₺ / €', min: 0, step: 0.01 },
       { key: 'annualMonths', label: 'Yıllık peşin ödemede ücreti alınan ay sayısı', kind: 'count', unit: 'ay', min: 1, max: 12, help: '“2 ay bedava” kampanyasında bu değer 10 olur.' },
+      { key: 'annualDiscountPct', label: 'Yıllık peşin ödemede indirim', kind: 'percent', unit: '%', min: 0, max: 50, help: 'Yıllık peşin ödeyen satıcı 12 ayın ücretini bu oranda indirimli öder. Karar 20 Aralık 2026 Pazar günü %15 oldu.' },
       { key: 'planRetention', label: 'Plan senaryosu: aylık elde tutma', kind: 'percent', unit: '%', min: 0, max: 100 },
     ],
   },
