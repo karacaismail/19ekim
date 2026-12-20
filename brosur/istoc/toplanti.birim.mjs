@@ -3,6 +3,8 @@
 // Kaldırılan cümleler üretici denetimine girer. Böylece bu cümleler belgelere geri gelemez.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { tavsiye, hesap, fiyat, senaryo, toplamEgrisi } from './veri.mjs';
 import { toplamGrafigi } from './sablon.mjs';
 import { metinDenetimi } from './kontrol.mjs';
@@ -11,10 +13,20 @@ test('tavsiye ödülü yıllık bedelden %15 indirimdir', () => {
   assert.equal(tavsiye.indirimOrani, 0.15);
   assert.equal(tavsiye.yeniIndirimOrani, 0.15);
   assert.equal(tavsiye.sinir, 3);
-  assert.equal(fiyat.basicYilEur, 3_990);
-  // 3.990 € × %15 = 598,50 €.
-  assert.equal(hesap.tavsiyeIndirimEur, 598.5);
+  assert.equal(fiyat.basicYilEur, 4_069.8);
+  // 4.069,8 € × %15 = 610,47 €.
+  assert.equal(hesap.tavsiyeIndirimEur, 610.47);
   assert.equal('tavsiyeEur' in hesap, false);
+});
+
+// Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin ödemede “2 ay” değil %15 indirim vardır. Karar bütün sitede geçerlidir.
+test('yıllık bedel sitedeki yıllık indirim kuralından gelir', () => {
+  const params = fs.readFileSync(path.resolve(import.meta.dirname, '../../src/data/params.ts'), 'utf8');
+  const indirim = Number(params.match(/annualDiscountPct: (\d+)/)[1]) / 100;
+  assert.equal(indirim, 0.15);
+  assert.equal(fiyat.yillikIndirim, indirim);
+  assert.equal(fiyat.yilAy, Math.round(12 * (1 - indirim) * 10_000) / 10_000);
+  assert.equal(fiyat.basicYilEur, Math.round(fiyat.basicAyEur * 12 * (1 - indirim) * 100) / 100);
 });
 
 test('toplam kazanç eğrisi 48 ayı ve 6 kilometre taşını verir', () => {
@@ -51,9 +63,11 @@ test('kaldırılan cümleler üretici denetiminden geçemez', () => {
     'Bu koşul bağlayıcıdır.',
     'Hukuk birimi onaylar.',
     'Anlaşmayı imzalarsınız.',
+    'Yıllık pakette 12 ay için 10 aylık bedel ödenir.',
+    'Yıllık ödemede 2 ay bedava kullanırsınız.',
   ]) assert.ok(metinDenetimi(cumle).length > 0, cumle);
   // Kalan doğru cümleler denetimden geçer.
-  for (const cumle of ['Satışını kapattığınız müşteri size 48 aya kadar kazanç getirir.', 'Satıcı paketi 14 gün ücretsiz dener.', 'Connect to iStoc.com']) {
+  for (const cumle of ['Satışını kapattığınız müşteri size 48 aya kadar kazanç getirir.', 'Satıcı paketi 14 gün ücretsiz dener.', 'Connect to iStoc.com', 'Yıllık pakette %15 indirim vardır.']) {
     assert.deepEqual(metinDenetimi(cumle), [], cumle);
   }
 });

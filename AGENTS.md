@@ -1153,6 +1153,8 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     yönetimine girdi), cari hesap, fatura finansmanı, siparişte vadeli satış, yerinde denetim rozeti, toptan satış sözleşmesi,
     satış ortakları, tavsiye ödülü, alıcı getirme ödülü, kurucu satıcı, ihracat (ek modüle taşındı).
   - Tavsiye için %7 indirim satırı eklenmez. Toplantı tutanağı notu fiyat tablosuna girmez (kullanıcı kararları 20 Aralık 2026 Pazar).
+  - İş ortaklığı seti ve iStoc onboarding belgeleri %15 kuralıyla yeniden üretildi (20 Aralık 2026 Pazar). Yıllık bedel
+    `brosur/istoc/veri.mjs` içindeki `fiyat` kaydındadır. Birim testi bedeli `params.ts` dosyasındaki indirimle karşılaştırır.
 
 ### Oyunlaştırma sayfası (kullanıcı kararları 2026-11-04)
 

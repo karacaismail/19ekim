@@ -68,7 +68,7 @@ Satıcı paketi 14 gün ücretsiz dener.
 
 Basic paket ayda 399 € tutar.
 
-Yıllık pakette 12 ay için 10 aylık bedel ödenir. Bu bedel 3.990 € tutar.
+Yıllık pakette %15 indirim vardır. Yıllık bedel 4.069,8 € tutar.
 
 Fiyatlara KDV dahil değildir. KDV, katma değer vergisidir.
 
@@ -280,7 +280,7 @@ Uygun her tavsiye size %15 indirim kazandırır.
 
 Siz Thoptan kullanan bir satıcısınız. Yalnız tanıştırma yaparsınız. Satışı ve desteği şirket yürütür.
 
-Her uygun tavsiye size yıllık bedelinizden %15 indirim kazandırır. 3.990 € yıllık bedelin %15’i 598,50 € eder.
+Her uygun tavsiye size yıllık bedelinizden %15 indirim kazandırır. 4.069,8 € yıllık bedelin %15’i 610,47 € eder.
 
 Tavsiye ettiğiniz yeni müşteri de ilk yılında %15 indirim alır.
 

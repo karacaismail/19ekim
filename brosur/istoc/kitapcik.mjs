@@ -299,7 +299,7 @@ function nedenSiz() {
     <div class="bedel-sayi">
       <div><b>${fiyat.denemeGun} gün</b><span>Satıcı paketi ücretsiz dener.</span></div>
       <div><b>${avro(fiyat.basicAyEur)}</b><span>Basic paket ayda bu kadar tutar.</span></div>
-      <div><b>${avro(fiyat.basicYilEur)}</b><span>Yıllık pakette 12 ay için 10 aylık bedel ödenir.</span></div>
+      <div><b>${avro(fiyat.basicYilEur)}</b><span>Yıllık pakette %15 indirim vardır.</span></div>
     </div>
     <p class="not">Thoptan satıcının satışından komisyon almaz. Fiyat herkes için aynıdır. Fiyatlara KDV dahil değildir. KDV, katma değer vergisidir.</p>
     ${alt(3)}

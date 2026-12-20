@@ -42,6 +42,8 @@ const YASAK = [
   // Tavsiye ödülü %15 indirim oldu. Eski ücretsiz ay kuralı geri gelemez.
   [/\d+ ay ücretsiz/i, 'eski “ay ücretsiz” tavsiye ödülü'], [/ücretsiz kullanım/i, 'eski “ücretsiz kullanım” ödülü'],
   [/yeni müşteri yıllık paket alır/i, 'kalkan “yıllık paket” koşulu'],
+  // Yıllık peşin ödemede %15 indirim vardır (kullanıcı kararı 20 Aralık 2026 Pazar). Eski “10 aylık bedel” kuralı geri gelemez.
+  [/10 aylık bedel|12 ay için 10|\d+ ay bedava/i, 'eski yıllık ödeme kuralı'],
   // “Pay” yerine “kazanç” denir.
   [/pay getirir/i, '“pay getirir” ifadesi'],
 ];

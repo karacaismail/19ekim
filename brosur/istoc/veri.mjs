@@ -17,9 +17,11 @@ export const plan = {
   musteriAy: 48,
 };
 
-// src/data/canliPaketler.ts ve src/data/gelirModelleri.ts. src/data/params.ts → eurTry.
+// src/data/canliPaketler.ts ve src/data/gelirModelleri.ts. src/data/params.ts → eurTry ve annualDiscountPct.
 // Kaynakta kurun tarihi yazmıyor. Bu yüzden belge üretim tarihi kur tarihi sayıldı.
-export const fiyat = { basicAyEur: 399, basicYilEur: 3990, yilAy: 10, kurulumEur: 150, denemeGun: 14, kur: 55.31, kurTarihi: '25 Kasım 2026 Çarşamba' };
+// Kullanıcı kararı 20 Aralık 2026 Pazar: yıllık peşin ödemede “2 ay” değil %15 indirim vardır. Yıllık bedel
+// 399 € × 12 × 0,85 = 4.069,8 € olur. Ücreti alınan ay sayısı 10,2'dir.
+export const fiyat = { basicAyEur: 399, yillikIndirim: 0.15, basicYilEur: 4069.8, yilAy: 10.2, kurulumEur: 150, denemeGun: 14, kur: 55.31, kurTarihi: '25 Kasım 2026 Çarşamba' };
 
 // Tavsiye ödülü (kullanıcı kararı 25 Kasım 2026 Çarşamba, toplantı). Eski “2 ay ücretsiz” kuralı belgelerden kalktı.
 // Tavsiye eden müşteri yıllık bedelinden %15 indirim alır. Yeni müşteri de ilk yılında %15 indirim alır.
@@ -136,7 +138,7 @@ export const hesap = {
   senaryolar: SENARYOLAR.map((s) => ({ ...s, kapat: senaryo('kapatir', s.yeniMusteri), tanis: senaryo('tanistir', s.yeniMusteri) })),
   // Marka elçisi örneği: tanıttığı satıcılar ayda K3 eşiği kadar öder.
   elci: (() => { const ciro = plan.tanistir.esik[2]; const o = oran('tanistir', ciro); return { ciro, ...o, aylik: Math.round(ciro * o.oran * 100) / 100 }; })(),
-  // Bir uygun tavsiyenin indirimi: yıllık bedelin %15'i. 3.990 € × %15 = 598,50 €.
+  // Bir uygun tavsiyenin indirimi: yıllık bedelin %15'i. 4.069,8 € × %15 = 610,47 €.
   tavsiyeIndirimEur: Math.round(fiyat.basicYilEur * tavsiye.indirimOrani * 100) / 100,
 };
 export const kur12 = kurKutusu(hesap.kapat.aylar[11].kazanc);
@@ -177,7 +179,7 @@ export function saglama() {
     [iki(hesap.senaryolar[2].kapat.aylar[47].toplam), iki(166_534.62 * 2 + 478.8)],
     [kur12.eur, 2_873], [kur12.tl, 158_906],
     [hesap.elci.oran, 0.15], [hesap.elci.aylik, 478.8],
-    [hesap.tavsiyeIndirimEur, 598.5], [fiyat.basicAyEur * fiyat.yilAy, fiyat.basicYilEur],
+    [hesap.tavsiyeIndirimEur, 610.47], [iki(fiyat.basicAyEur * 12 * (1 - fiyat.yillikIndirim)), fiyat.basicYilEur], [iki(fiyat.basicAyEur * fiyat.yilAy), fiyat.basicYilEur],
     [toplamEgrisi(hesap.kapat).isaretler.map((x) => x.toplamEur).join(','), '160,1157,4748,18394,59092,166535'],
   ];
   // Her senaryo ve iki yol için ay sırası ile grup sırası aynı toplamı verir.
@@ -204,11 +206,12 @@ export function kaynakDenetimi() {
     [kp, "'tanistir.kotaEsik.0': 798, 'tanistir.kotaEsik.1': 1_596, 'tanistir.kotaEsik.2': 3_192,"],
     [kp, "'kapatir.kotaEsik.0': 798, 'kapatir.kotaEsik.1': 1_596, 'kapatir.kotaEsik.2': 3_192,"],
     [kp, 'sureAy: 6'],
-    [paket, '"aylikEur": 399,\n    "yillikEur": 3990'],
+    // Aylık fiyat istoc.com'daki canlı paketten gelir. Yıllık bedel sitenin %15 indirim kuralından gelir (20 Aralık 2026).
+    [paket, '"aylikEur": 399,'], [prm, 'annualDiscountPct: 15'],
     [paket, 'CANLI_DENEME_GUN = 14'],
     [gm, 'kurulum: 150'],
     // Tavsiye ödülü toplantı kararıyla değişti. Sitedeki eski kredi değerleri bu yüzden denetlenmez. Yalnız yıllık sınır aynıdır.
-    [so, 'istocAyEur: 399'], [so, 'istocYilAy: 10'], [so, 'tavsiyeSinir: 3'],
+    [so, 'istocAyEur: 399'], [so, 'istocYilAy: yillikAySayisi(DEFAULT_PARAMS)'], [so, 'tavsiyeSinir: 3'],
     [prm, 'eurTry: 55.31'],
   ];
   const eksik = aranan.filter(([metin, parca]) => !metin.includes(parca)).map(([, p]) => p);
