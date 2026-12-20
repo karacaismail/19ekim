@@ -28,6 +28,12 @@ const ISTOC_AKISLARI = { oncu, kadrolu, cozum, tavsiye, elci };
 test.describe('yıllık peşin ödeme: %15 indirim', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'Veri denetimi bir kez çalışır.');
 
+  test('eski ay sayısı parametresi yoktur, yalnız indirim oranı vardır', () => {
+    expect(Object.keys(DEFAULT_PARAMS)).not.toContain('annualMonths');
+    expect(PARAM_GROUPS.flatMap((g) => g.fields.map((f) => f.key as string))).not.toContain('annualMonths');
+    expect(DEFAULT_PARAMS.annualDiscountPct).toBe(15);
+  });
+
   test('yıllık tutarlar 12 ayın %85’idir', () => {
     // 399 € × 55,31 ₺ × 12 × 0,85 = 225.100,638 ₺.
     expect(DEFAULT_MODEL.ANNUAL_TRY).toBeCloseTo(225_100.638, 2);
@@ -66,8 +72,7 @@ test.describe('yıllık peşin ödeme: %15 indirim', () => {
       'gelir modelleri': [paketler(DEFAULT_PARAMS), paketKararlari(DEFAULT_PARAMS)],
       'yeni kayıtlar': [HER_DURUMDA, ASAMALAR, durumlar(DEFAULT_PARAMS), sablonlar(DEFAULT_PARAMS)],
       'CRM masası': CRM_VERI,
-      // `annualMonths` alanı yalnız fiyatlandırma sayfası için kalır. O sayfa `yillikAySayisi` işlevine geçince alan silinir.
-      parametreler: PARAM_GROUPS.map((g) => ({ ...g, fields: g.fields.filter((f) => (f.key as string) !== 'annualMonths') })),
+      parametreler: PARAM_GROUPS,
       'istihdam v2': istihdam.varsayimlar.gelirHedefleri,
       rehberler: [Object.values(ISTOC_AKISLARI).map((f) => f(a)), (['oncu', 'kadrolu', 'cozum', 'tavsiye', 'elci'] as const).map((r) => rehberHesabi(r, 'istoc'))],
     };
