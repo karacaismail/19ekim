@@ -64,8 +64,8 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     await page.goto('pricing/');
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fiyatlandırma');
-    // Sayfada yalnız fiyat tablosu durur. Karar soruları fiyat tablosunun üstündedir (kullanıcı isteği 8 Aralık 2026 Salı).
-    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['paketler', 'deger']);
+    // Sayfada yalnız paket kartları durur. Değer tablosu Paket ayrıntıları sayfasındadır (18 Aralık 2026 Cuma toplantı notu).
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['paketler']);
     await expect(page.locator('.pz-giris, .pz-degisim, .pz-elestiri, #bugun, #deneme, #kaynaklar, .pz-modul, .pz-ilkeler, .pz-ilgili, nav.bolum-dizini, #kapsam, .pz-kapsam')).toHaveCount(0);
     // Kullanıcı isteği 8 Aralık 2026 Salı: karar soruları cevaplandı ve sayfadan kalktı.
     await expect(page.locator('#kararlar')).toHaveCount(0);
@@ -77,10 +77,27 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     const ucretsiz = page.locator('#paketler #oneri-ucretsiz.pz-baslangic');
     await expect(ucretsiz.locator('.pz-paket-ad')).toHaveText('Ücretsiz');
     await expect(ucretsiz.locator('.pz-paket-tutar')).toHaveText('0 €');
+    await expect(page.locator('#deger')).toHaveCount(0);
+
+    const olcum = await page.evaluate(OLC);
+    expect(olcum.tasma).toBeLessThanOrEqual(0);
+    expect(olcum.disari).toEqual([]);
+    expect(olcum.kucuk).toEqual([]);
+    expect(olcum.metin).not.toMatch(/[;—]/);
+    expect(olcum.metin).not.toMatch(/\d{1,2}\.\d{1,2}\.\d{4}/);
+  });
+
+  test(`paket ayrıntıları ${genislik}×${yukseklik}: değer tablosu ve ek modüller, taşma yok, metin ≥ 14 px`, async ({ page }) => {
+    await page.setViewportSize({ width: genislik, height: yukseklik });
+    await page.goto('paket-ayrintilari/');
+    await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paket ayrıntıları');
+    expect(await page.evaluate(() => [...document.querySelectorAll('.pz-sayfa > section')].map((e) => e.id))).toEqual(['deger']);
     // Paket değer tablosu: her değer grubu bir tablodur. Ek modüller tablonun son parçasıdır.
     await expect(page.locator('#deger .pz-deger-grup')).toHaveCount(DEGER_GRUPLARI.length);
     await expect(page.locator('#deger .pz-notlar')).toHaveCount(0);
     await expect(page.locator('#deger-ek-moduller')).toHaveCount(1);
+    await expect(page.locator('#paketler')).toHaveCount(0);
 
     const olcum = await page.evaluate(OLC);
     expect(olcum.tasma).toBeLessThanOrEqual(0);
@@ -103,7 +120,7 @@ for (const [genislik, yukseklik] of GENISLIKLER) {
     // Her eleştiride üç alan var: bugün, neden önemli ve öneri.
     await expect(page.locator('.pz-elestiri .pz-alan')).toHaveCount(ELESTIRILER.length * 3);
     await expect(page.locator('.pz-modul')).toHaveCount(EK_MODULLER.length);
-    await expect(page.locator('ul.pz-ilkeler li.pz-ilke')).toHaveCount(SUNUM_ILKELERI.length);
+    await expect(page.locator('#ilkeler ul.pz-ilkeler li.pz-ilke')).toHaveCount(SUNUM_ILKELERI.length);
     await expect(page.locator('#kararlar .pz-kural')).toHaveCount(KARARLAR.length);
     for (const k of KARARLAR) await expect(page.locator(`#karar-${k.id}`)).toContainText(k.cevap);
     await expect(page.locator('.pz-paket, .pz-deger-grup')).toHaveCount(0);
@@ -137,12 +154,13 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
   await expect(page.locator('#oneri-ucretsiz .pz-paket-tutar')).toHaveText('0 €');
   await expect(page.locator('#oneri-ucretsiz')).toContainText(BASLANGIC.metin);
   await expect(page.locator('#oneri-kurumsal .pz-paket-tutar')).toHaveText('Teklif');
-  // Yıllık peşin fiyat da fiyat tablosundan gelir, kaç aylık ücrete eşit olduğu ve peşin ödemenin kazancı yazılır
-  // (kullanıcı kararı 8 Aralık 2026 Salı: kazanç bir değerdir ve yıllık seçimin nedenidir).
+  // Yıllık peşin fiyat da fiyat tablosundan gelir ve indirim oranı yazılır (kullanıcı kararı 20 Aralık 2026 Pazar: “2 ay”
+  // değil %15 indirim).
   for (const id of ['standart', 'pro'] as const) {
     const p = tablo.find((x) => x.id === id)!;
+    expect(p.yillikEur).toBeCloseTo(p.aylikEur! * 12 * (1 - DEFAULT_PARAMS.annualDiscountPct / 100), 2);
     await expect(page.locator(`#oneri-${id} .pz-paket-yillik`)).toHaveText(
-      `Yıllık peşin ${p.yillikEur!.toLocaleString('tr-TR')} €. Bu tutar ${DEFAULT_PARAMS.annualMonths} aylık ücrete eşittir. Peşin ödeyen ${12 - DEFAULT_PARAMS.annualMonths} aylık ücret kadar kazanır.`,
+      `Yıllık peşin ${p.yillikEur!.toLocaleString('tr-TR')} €. Yıllık peşin ödemede %${DEFAULT_PARAMS.annualDiscountPct} indirim vardır.`,
     );
   }
   // İndirim yasağı: paketler bölümündeki her euro tutarı fiyat tablosunda vardır ya da 0 €’dur.
@@ -152,6 +170,8 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
   for (const t of tutarlar) expect(izinli.has(t), `${t} €`).toBe(true);
   await expect(page.locator('#paketler')).toContainText(FIYAT_TABLOSU_NOTU);
   // Teklif yanıt kotası fiyat tablosunun satırındadır: Basic ayda 20, Platinium ayda 40 yanıt verir.
+  await page.goto('paket-ayrintilari/');
+  await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
   const yanit = page.locator('#deger-grup-talep table tbody tr', { hasText: 'Teklif isteğine yanıt' });
   await expect(yanit).toContainText(`ayda ${ONERI_SAYILARI.standartYanit}`);
   await expect(yanit).toContainText(`ayda ${ONERI_SAYILARI.proYanit}`);
@@ -165,7 +185,7 @@ test('fiyatlandırma: bugünkü tablo canlı veriden, önerilen fiyat fiyat tabl
 test('fiyatlandırma: 13 Kasım 2026 kararlarına uyar', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   let metin = '';
-  for (const yol of ['pricing/', 'gerekce/']) {
+  for (const yol of ['pricing/', 'paket-ayrintilari/', 'gerekce/']) {
     await page.goto(yol);
     await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
     // Sayfa başı da denetlenir: amaç cümlesi yeni ad önermez.
@@ -190,7 +210,7 @@ test('fiyatlandırma: 13 Kasım 2026 kararlarına uyar', async ({ page }) => {
 
 test('fiyatlandırma: ek modüller fiyat tablosunda, paket ve hazırlık veriden gelir, ayrıntı gerekçe sayfasında', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('pricing/');
+  await page.goto('paket-ayrintilari/');
   await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
   const satirlar = page.locator('#deger-ek-moduller tbody tr');
   await expect(satirlar).toHaveCount(EK_MODULLER.length);
@@ -248,8 +268,11 @@ test('fiyatlandırma: menüde Pazarlama grubunda, hizmetlerden sonra ve yeni iş
   await expect(oge).toHaveAttribute('aria-current', 'page');
   await expect(oge).toHaveAttribute('href', '/19ekim/pricing/');
   await expect(oge.getByRole('img', { name: 'Yeni', exact: true })).toHaveCount(1);
-  // Gerekçe sayfası Fiyatlandırma’dan hemen sonra gelir (8 Aralık 2026 Salı).
-  expect(ogeler.findIndex((t) => t.startsWith('Fiyatlandırma gerekçesi'))).toBe(ogeler.indexOf('Fiyatlandırma') + 1);
+  // Paket ayrıntıları Fiyatlandırma’dan hemen sonra, gerekçe ondan sonra gelir (18 Aralık 2026 Cuma toplantı notu).
+  const ayrinti = ogeler.findIndex((t) => t.startsWith('Paket ayrıntıları'));
+  expect(ayrinti).toBe(ogeler.indexOf('Fiyatlandırma') + 1);
+  expect(ogeler.findIndex((t) => t.startsWith('Fiyatlandırma gerekçesi'))).toBe(ayrinti + 1);
+  await expect(menu.getByRole('menuitem', { name: /Paket ayrıntıları/ })).toHaveAttribute('href', '/19ekim/paket-ayrintilari/');
   await expect(menu.getByRole('menuitem', { name: /Fiyatlandırma gerekçesi/ })).toHaveAttribute('href', '/19ekim/gerekce/');
 });
 

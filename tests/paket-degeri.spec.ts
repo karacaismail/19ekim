@@ -45,9 +45,10 @@ const vurguSayisi = (p: UcretliPaketId) => hucreler(p).filter((h) => h.vurgu).le
 const satir = (id: string) => DEGER_SATIRLARI.find((s) => s.id === id);
 const grubu = (s: DegerSatiri) => DEGER_GRUPLARI.find((g) => g.satirlar.includes(s))!;
 
-async function ac(page: Page, genislik = 1280, yukseklik = 900) {
+/** Değer tablosu Paket ayrıntıları sayfasındadır, paket kartları Fiyatlandırma sayfasındadır (18 Aralık 2026 Cuma notu). */
+async function ac(page: Page, genislik = 1280, yukseklik = 900, yol = 'paket-ayrintilari/') {
   await page.setViewportSize({ width: genislik, height: yukseklik });
-  await page.goto('pricing/');
+  await page.goto(yol);
   await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
 }
 
@@ -143,18 +144,12 @@ test.describe('paket değeri verisi', () => {
     expect(PAKET_KARTLARI.kurumsal.nedenler).toBeUndefined();
   });
 
-  test('veri: Basic pakette beden ve renk seçeneği yok (13 Kasım 2026 kararı)', () => {
-    const varyant = satir('varyant');
-    expect(varyant, 'varyant satırı').toBeTruthy();
-    expect(varyant!.hucre.standart.seviye).toBe(0);
-    expect(varyant!.hucre.pro.seviye).toBeGreaterThan(0);
-  });
 });
 
 /* ---------- Sayfa: paket kartları ---------- */
 
 test('paket değeri: Ücretsiz şerit, üç kart, Platinium ortada ve önerimiz', async ({ page }) => {
-  await ac(page);
+  await ac(page, 1280, 900, 'pricing/');
   const ucretsiz = page.locator('#paketler #oneri-ucretsiz.pz-baslangic');
   await expect(ucretsiz).toHaveCount(1);
   await expect(ucretsiz.locator('.pz-paket-ad')).toHaveText('Ücretsiz');
@@ -223,12 +218,18 @@ test('paket değeri veri: kapsam tablosunun her satırı fiyat tablosunun içind
  * dahil) başlıksız gelir, karar soruları fiyat tablosunun bitiminde, en alttadır. Gerekçe `/gerekce/` sayfasındadır.
  */
 test('paket değeri: bölüm sırası sözleşmeye uyar, sayfa paketlerle başlar, karar soruları sayfada yok', async ({ page }) => {
-  await ac(page);
+  await ac(page, 1280, 900, 'pricing/');
   expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('paketler');
-  await expect(page.locator('#paketler .section-head, #deger .section-head')).toHaveCount(0);
+  await expect(page.locator('#paketler .section-head')).toHaveCount(0);
   await expect(page.locator('.pz-giris')).toHaveCount(0);
   await expect(page.locator('#kararlar')).toHaveCount(0);
-  const sira = ['paketler', 'deger', 'deger-ek-moduller'];
+  await expect(page.locator('#deger')).toHaveCount(0);
+  // Değer tablosu ve ek modüller Paket ayrıntıları sayfasındadır.
+  await ac(page);
+  expect(await page.evaluate(() => document.querySelector('.pz-sayfa')!.firstElementChild!.id)).toBe('deger');
+  await expect(page.locator('#deger .section-head')).toHaveCount(0);
+  await expect(page.locator('#kararlar')).toHaveCount(0);
+  const sira = ['deger', 'deger-ek-moduller'];
   const dogru = await page.evaluate((ids) => {
     const els = ids.map((id) => document.getElementById(id));
     if (els.some((e) => !e)) return ids.filter((_, i) => !els[i]);

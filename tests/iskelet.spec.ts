@@ -52,8 +52,11 @@ test.describe('sayfa iskeleti: bütün sayfalar aynı düzeni izler', () => {
       const olcu = await page.evaluate(() => {
         // Başlıksız bölüm (`data-basliksiz`, Fiyatlandırma, kullanıcı isteği 8 Aralık 2026 Salı) başlık ölçüsüne girmez.
         const bolumler = [...document.querySelectorAll<HTMLElement>('main section.section:not([data-basliksiz])')];
+        // Yalnız başlıksız bölümü olan sayfa (Fiyatlandırma ve Paket ayrıntıları) bölüm ölçüsüne girmez.
+        const yalnizBasliksiz = !bolumler.length && document.querySelectorAll('main section.section[data-basliksiz]').length > 0;
         const h2 = [...document.querySelectorAll<HTMLElement>('main h2')];
         return {
+          yalnizBasliksiz,
           h1: document.querySelectorAll('h1').length,
           h1Kirintida: document.querySelectorAll('.crumbs-row h1').length,
           amac: document.querySelectorAll('.page-intro .page-purpose').length,
@@ -76,7 +79,7 @@ test.describe('sayfa iskeleti: bütün sayfalar aynı düzeni izler', () => {
       expect.soft(olcu.sayfaSonu, 'sayfa sonu gezinmesi').toHaveLength(1);
       expect.soft(olcu.sayfaSonu[0]?.ad, 'sayfa sonu türü').toBe(SIRADA.has(yol.replace(/\?.*$/, '')) ? 'Sunum sırası' : 'İlgili sayfalar');
       expect.soft(olcu.sayfaSonu[0]?.baglanti ?? 0).toBeGreaterThan(0);
-      if (UYGULAMA.has(yol)) return;
+      if (UYGULAMA.has(yol) || olcu.yalnizBasliksiz) return;
       // Metin düzeni: gövde bölümlerden oluşur.
       expect.soft(olcu.numaralar.length, 'en az bir bölüm').toBeGreaterThan(0);
       // Numara yalnız sırası anlamlı sayfada kullanılır (ux.md §3, P6.1). Bir sayfada ya bütün bölümler numaralıdır ya da

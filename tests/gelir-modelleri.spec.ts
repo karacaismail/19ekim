@@ -14,7 +14,7 @@ import { CRM_EKI_AYLIK_EUR, MODELLER, UCRETSIZ_SINIRLAR, eur, paketKararlari } f
  * Kart kısa başlar: ad, hazırlık etiketi, nasıl çalıştığı ve örnek hesap. Kim öder, risk ve gerekenler açılan panelde
  * durur. Kart tıklanmaz, bu yüzden üzerine gelince zemini değişmez.
  */
-const MODEL_SAYISI = 18;
+const MODEL_SAYISI = 19;
 const HAZIRLIK = ['Hazır', 'Yakında', 'Hazır değil'];
 const BOLUMLER = ['kisa-ozet', 'bugunku-model', 'oncelik-onerisi', 'aday-modeller', 'arastirma-notu', 'kisaltmalar'];
 
@@ -78,10 +78,11 @@ test('gelir modelleri: kısa özet bugün satılanı, bugün eklenebileni ve sat
   await expect(ozet).toHaveCount(3);
   await expect(ozet.nth(0)).toHaveAttribute('data-durum', 'hazir');
   await expect(ozet.nth(0)).toContainText('abonelik');
-  // 18 modelden 2’si hazır: kurulum ve CRM eki. Kalan 16 model bugün satılamaz. Bunların 9’u yakında, 7’si hazır değil.
+  // 19 modelden 2’si hazır: kurulum ve CRM eki. Kalan 17 model bugün satılamaz. Bunların 9’u yakında, 8’i hazır değil.
+  // Ürün fotoğrafı çekimi (Media11) 18 Aralık 2026 Cuma toplantı notuyla eklendi.
   // İşlem komisyonu çıktı, marka vitrini ve alıcı paketi girdi (kullanıcı kararları 13 Kasım 2026, 9.3, 9.4 ve 9.7).
   await expect(ozet.nth(1)).toContainText('2 ek hizmet bugün satılabilir');
-  await expect(ozet.nth(2)).toContainText('16 model bugün satılamaz');
+  await expect(ozet.nth(2)).toContainText('17 model bugün satılamaz');
   await expect(ozet.nth(2)).toContainText('söz vermeyin');
   // Her özet maddesi ilgili bölüme götürür. Üçüncü madde iki gruba da bağlanır.
   await expect(ozet.nth(2).getByRole('link')).toHaveText(['Yakında gelecek modelleri görün', 'Hazır olmayan modelleri görün']);
@@ -173,10 +174,11 @@ test('gelir modelleri: Pazarlama menüsünde Fiyatlandırma’dan sonra', async 
   await page.getByRole('button', { name: 'Pazarlama' }).click();
   const menu = page.getByRole('menu', { name: 'Pazarlama' });
   // Sıra (kullanıcı kararları 2026-11-12): Değer önerisi → Hizmetler → Fiyatlandırma → Gelir modelleri → Küresel pazaryerleri.
+  // Fiyatlandırma ile Gelir modelleri arasında Paket ayrıntıları (18 Aralık 2026) ve Fiyatlandırma gerekçesi (8 Aralık 2026) durur.
   // Oyunlaştırma (2026-11-04) bunlardan sonra gelir.
   await expect(menu).toBeVisible();
   const ogeler = await menu.getByRole('menuitem').allInnerTexts();
-  expect(ogeler.indexOf('Gelir modelleri')).toBe(ogeler.indexOf('Fiyatlandırma') + 1);
+  expect(ogeler.indexOf('Gelir modelleri')).toBe(ogeler.findIndex((t) => t.startsWith('Fiyatlandırma gerekçesi')) + 1);
   await expect(menu.getByRole('menuitem', { name: 'Gelir modelleri' })).toHaveAttribute('aria-current', 'page');
 });
 

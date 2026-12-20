@@ -4,6 +4,9 @@
  *
  * Kurallar:
  * - Fiyat bu dosyada yazılmaz. Fiyat ve yıllık tutar `ONERI_PAKETLERI` ile fiyat tablosundan gelir (indirim yasağı, 2026-11-10).
+ *   Tek istisna yıllık peşin ödemedir: %15 indirim (`DEFAULT_PARAMS.annualDiscountPct`, kullanıcı kararı 20 Aralık 2026 Pazar).
+ * - 18 Aralık 2026 Cuma toplantı notları ve 20 Aralık 2026 Pazar kararları işlendi (`tests/fiyat-notlari.spec.ts`). Kaldırılan
+ *   satırlar ve sonraya bırakılan notlar `docs/fiyat-tablosu-sozlesmesi.md` belgesinin “18 Aralık 2026 notları” bölümündedir.
  *   Bu dosyadaki metinde euro tutarı yoktur. Test bunu denetler.
  * - Her satırın sol başlığında nedensellik ipucu vardır: satır neden değer üretir (`neden`) ve hangi yazarın hangi
  *   ilkesine dayanır (`dayanak`).
@@ -126,8 +129,6 @@ export interface DegerGrubu {
 
 const h = (seviye: Seviye, metin: string, ek: Partial<Omit<DegerHucresi, 'seviye' | 'metin'>> = {}): DegerHucresi => ({ seviye, metin, ...ek });
 const KOTLER = 'Philip Kotler, Marketing Management';
-/** Yıllık peşin ödemenin kazancı: 12 ay kullanılır, `annualMonths` aylık ücret ödenir (8 Aralık 2026 kararı). */
-const KAZANC_AY = 12 - DEFAULT_PARAMS.annualMonths;
 
 /* ---------- Gruplar ve satırlar ---------- */
 
@@ -161,6 +162,24 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
             vurgu: `Yanıt hakkı dört katına çıkar. Talep akışı büyüyen satıcı için ${PLATINIUM} paketin asıl gerekçesi budur.`,
           }),
           kurumsal: h(3, 'Teklif isteklerini görür, sınırsız yanıt verir'),
+        },
+      },
+      {
+        id: 'toplu-talep',
+        ad: 'Ortak toplu alım talebi',
+        tur: 'is-akisi',
+        hazirlik: 'planlanan',
+        neden:
+          'Küçük perakendeci tek başına az adet ister. Perakendeciler taleplerini birleştirir. Örneğin biri 200, diğeri 300 beyaz bardak ister. İkisi 500 adetlik tek bir toplu alım talebi açar. Talep toptancıya gelir. Toptancı tek seferde büyük siparişe yanıt verir.',
+        dayanak: {
+          yazar: 'Ronald Coase',
+          eser: 'The Nature of the Firm',
+          ilke: 'Her pazarlığın bir maliyeti vardır. İki küçük talebi tek talepte birleştirmek bu maliyeti düşürür.',
+        },
+        hucre: {
+          standart: h(2, 'Birleşen toplu alım talebini görür ve yanıt verir'),
+          pro: h(2, 'Birleşen toplu alım talebini görür ve yanıt verir'),
+          kurumsal: h(2, 'Birleşen toplu alım talebini görür ve yanıt verir'),
         },
       },
       {
@@ -293,7 +312,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         hazirlik: 'hazir-degil',
         kapsam: ['reklam'],
         neden:
-          'Alıcının aradığı kelimede üstte çıkmak en hızlı görünürlüktür. Satıcı yalnız tıklama için öder. Yeni ürün ya da sezon başında talep hızla toplanır.',
+          'Alıcının aradığı kelimede üstte çıkmak en hızlı görünürlüktür. Satıcı yalnız tıklama için öder. Yeni ürün ya da sezon başında talep hızla toplanır. Her paket reklam verebilir.',
         dayanak: {
           yazar: 'David Ogilvy',
           eser: 'Ogilvy on Advertising',
@@ -301,7 +320,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         canli: ['feature.marketing.keyword_ads', 'quota.ad_credit_monthly'],
         hucre: {
-          standart: h(0, 'Yok'),
+          standart: h(2, 'Tıklama başı anahtar kelime reklamı'),
           pro: h(2, 'Tıklama başı anahtar kelime reklamı'),
           kurumsal: h(3, 'Anahtar kelime reklamı ve aylık reklam kredisi'),
         },
@@ -312,18 +331,18 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         tur: 'is-akisi',
         hazirlik: 'planlanan',
         neden:
-          'Alıcı kampanya döneminde daha çok ve daha hızlı alır. Al X Öde Y teklifi sepeti büyütür ve stoğu eritir. Pazaryeri kampanyasına katılan satıcı tek başına ulaşamayacağı trafiği alır.',
+          'Alıcı kampanya döneminde daha çok ve daha hızlı alır. Platform da kampanya açar. Örneğin oyuncak kategorisinde %10 indirim yapılır. Satıcı bu kampanyaya katılır ve tek başına ulaşamayacağı trafiği alır. Parti mal satışı da kampanya yönetiminin içindedir. Al X Öde Y teklifi sepeti büyütür ve stoğu eritir.',
         dayanak: {
           yazar: 'Dan Ariely',
           eser: 'Predictably Irrational',
           ilke: 'Bedavanın gücü: “bir tane bedava” teklifi aynı tutardaki indirimden çok daha çekici gelir.',
         },
         sozler: [25],
-        pano: 'Kampanya: satıcı kampanyası ve pazaryeri kampanyasına katılım, Al X Öde Y (BOGO) motoru',
+        pano: 'Kampanya: satıcı kampanyası ve pazaryeri kampanyasına katılım, Al X Öde Y (BOGO) motoru, parti mal kampanyası',
         hucre: {
-          standart: h(1, 'Pazaryeri kampanyalarına katılım'),
-          pro: h(2, 'Kendi Al X Öde Y kampanyanızı kurma'),
-          kurumsal: h(3, 'Kampanya takvimi ve markaya özel kampanya'),
+          standart: h(1, 'Platformun açtığı kampanyalara katılım'),
+          pro: h(2, 'Platform kampanyaları, kendi Al X Öde Y kampanyanız ve parti mal satışı'),
+          kurumsal: h(3, 'Kampanya takvimi, markaya özel kampanya ve seçili alıcılara parti mal satışı'),
         },
       },
       {
@@ -343,26 +362,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(0, 'Yok'),
           pro: h(2, 'Ziyaret eden şirketlerin listesi'),
           kurumsal: h(3, 'Liste ve ilgi bildirimi'),
-        },
-      },
-      {
-        id: 'mesaj',
-        ad: 'Alıcıyla canlı mesaj ve randevu',
-        tur: 'yazilim',
-        hazirlik: 'ayar',
-        neden:
-          'Alıcı soruyu sorduğu an yanıt bekler. Dükkânda yoğun satıcı yalnız açtığı saatlerde görüşme kabul eder. Ekibi olan satıcı randevusuz canlı sohbetle talebi sıcakken yakalar.',
-        dayanak: {
-          yazar: 'James Oldroyd',
-          eser: 'The Short Life of Online Sales Leads',
-          ilke: 'Bir saat içinde yanıtlanan talep çok daha sık satışa döner.',
-        },
-        hucre: {
-          standart: h(1, 'Açtığınız saatlerde randevulu mesaj'),
-          pro: h(2, 'Randevusuz canlı sohbet ve randevu takvimi', {
-            vurgu: 'Alıcı sorusunu sorduğu an size ulaşır. Talep soğumadan yanıt verirsiniz.',
-          }),
-          kurumsal: h(3, 'Çok temsilcili canlı sohbet ve randevu yönetimi'),
         },
       },
       {
@@ -403,21 +402,21 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'kurumsal-alici',
-        ad: 'Kurumsal alıcının satın alma kurallarına uyum',
+        ad: 'Otel, okul ve şirketlere satış',
         tur: 'is-akisi',
         hazirlik: 'planlanan',
         canli: ['feature.functional.approval_chain', 'feature.b2b.approved_vendor_list', 'feature.b2b.cost_center'],
         neden:
-          'Otel, okul ve büyük şirket satın almayı onay zinciriyle yapar. Onaylı tedarikçi listesinde olmayan satıcıdan alamaz. Bu kurallara uyan satıcı kurumsal siparişe kapı açar.',
+          'Otel, okul ve şirket bir ürünü hemen satın almaz. Önce bir yönetici siparişi onaylar. Kurum yalnız kendi onaylı satıcı listesindeki satıcıdan alır. Bu düzene uyan satıcı kurumlardan sipariş alır.',
         dayanak: {
           yazar: 'Frederick Webster ve Yoram Wind',
           eser: 'Organizational Buying Behavior',
-          ilke: 'Kurumsal satın almayı tek kişi değil, bir satın alma merkezi verir.',
+          ilke: 'Kurumda satın alma kararını tek kişi vermez. İsteyen, onaylayan ve satın alan kişiler birlikte karar verir.',
         },
         hucre: {
           standart: h(0, 'Yok'),
-          pro: h(1, 'Onay zinciriyle uyumlu teklif ve sipariş'),
-          kurumsal: h(3, 'Onaylı tedarikçi listesi, maliyet merkezi ve çok şubeli alıcı uyumu'),
+          pro: h(1, 'Kurumun onayına uygun teklif ve sipariş'),
+          kurumsal: h(3, 'Kurumun onaylı satıcı listesine girme, bölüm bütçesi ve şube bilgisiyle sipariş'),
         },
       },
       {
@@ -456,24 +455,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(1, 'Sektör açılış reklamının trafiğinden yararlanma'),
           pro: h(2, 'Açılış trafiği, alt kategoride ilk 10 satıcıya kurucu vitrini ve cam plaketi'),
           kurumsal: h(3, 'Sektör teklif gününde ana vitrin görünürlüğü'),
-        },
-      },
-      {
-        id: 'hizli-baslangic',
-        ad: 'Katalogsuz hızlı başlangıç ve erken talep',
-        tur: 'is-akisi',
-        hazirlik: 'planlanan',
-        neden:
-          'Kataloğu bitmemiş satıcı da talebe teklif verebilmelidir. Teklifte girilen bilgiden taslak ürün kartı oluşur. Taleplere hızlı dönen satıcı yeni talebi 2 saat önce görür.',
-        dayanak: {
-          yazar: 'Nir Eyal',
-          eser: 'Hooked',
-          ilke: 'Kullanıcı küçük bir yatırım yaptıkça ürüne bağlanır. Her teklif kataloğu biraz daha doldurur.',
-        },
-        hucre: {
-          standart: h(1, 'Tekliften kendiliğinden taslak ürün kartı'),
-          pro: h(2, 'Taslak ürün kartı ve kazanılan statüyle 2 saat erken talep'),
-          kurumsal: h(3, 'Öncelikli talep bildirimi ve ekibe yönlendirme'),
         },
       },
       {
@@ -553,7 +534,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         hazirlik: 'hazir',
         canli: ['quota.max_regions'],
         neden:
-          'Satıcı malını hangi bölgeye satacağını seçer. Daha çok bölge daha çok alıcı demektir. Basic paket Türkiye içinde satar.',
+          `Satıcı malını hangi bölgeye satacağını seçer. Daha çok bölge daha çok alıcı demektir. ${BASIC} paket Türkiye içinde satar. ${PLATINIUM} ve ${ENTERPRISE} paket bütün dünyaya satar.`,
         dayanak: {
           yazar: 'Philip Kotler',
           eser: 'Marketing Management',
@@ -561,7 +542,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         hucre: {
           standart: h(1, `${c('quota.max_regions', 'standart')} bölge, Türkiye`),
-          pro: h(2, `${c('quota.max_regions', 'pro')} bölge, Türkiye, Avrupa Birliği, Orta Doğu ve Kuzey Afrika ile Azerbaycan`),
+          pro: h(3, `${c('quota.max_regions', 'kurumsal')} bölge, Orta Asya ülkeleri dahil bütün dünya`, { hazirlik: 'ayar' }),
           kurumsal: h(3, `${c('quota.max_regions', 'kurumsal')} bölge, Orta Asya ülkeleri dahil bütün dünya`),
         },
       },
@@ -593,16 +574,14 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         neden:
           'Giyim ve tekstilde aynı ürün beden ve renkle satılır. Varyant yoksa her beden ayrı ürün olur, katalog dağılır ve alıcı karşılaştıramaz. Varyant tek sayfada bütün seçenekleri gösterir ve sepeti büyütür.',
         dayanak: {
-          yazar: 'Madhavan Ramanujam ve Georg Tacke',
-          eser: 'Monetizing Innovation',
-          ilke: 'Her paket bir lider özellikle satılır. Lider özellik, belirli bir müşteri grubunun paketi seçme nedenidir.',
+          yazar: 'Don Norman',
+          eser: 'The Design of Everyday Things',
+          ilke: 'Seçenekler tek yerde görünürse insan doğru seçimi kolay yapar.',
         },
         canli: ['feature.pim.multi_variant'],
         hucre: {
-          standart: h(0, 'Yok'),
-          pro: h(3, 'Üç eksene kadar seçenek (beden, renk, malzeme), seçenek görseli, barkod ve otomatik stok kodu', {
-            vurgu: `İstoç’ta giyim ve tekstil satıcısı çoktur. Bu satıcı için ${PLATINIUM} paketin lider özelliği varyanttır. ${BASIC} pakette beden ve renk seçeneği yoktur (13 Kasım 2026 kararı).`,
-          }),
+          standart: h(3, 'Üç eksene kadar seçenek (beden, renk, malzeme), seçenek görseli, barkod ve otomatik stok kodu', { hazirlik: 'ayar' }),
+          pro: h(3, 'Üç eksene kadar seçenek (beden, renk, malzeme), seçenek görseli, barkod ve otomatik stok kodu'),
           kurumsal: h(3, 'Üç eksene kadar seçenek, seçenek görseli, barkod, otomatik stok kodu ve ürün ailesi şablonu', {
             hazirlik: 'ayar',
           }),
@@ -627,25 +606,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(1, c('feature.storefront.languages', 'standart')),
           pro: h(2, `${c('feature.storefront.languages', 'pro')} ve çok dilli ürün içeriği`),
           kurumsal: h(3, `${c('feature.storefront.languages', 'kurumsal')} ve yapay zekâ ile çeviri`, { hazirlik: 'yakinda' }),
-        },
-      },
-      {
-        id: 'doviz',
-        ad: 'Dövizle fiyat',
-        tur: 'yazilim',
-        hazirlik: 'yakinda',
-        sozler: [16],
-        neden:
-          'Toptancı malını çoğunlukla dövizle alır. Fiyatı dolar ya da avroyla girmek kur riskini azaltır. Alıcı tutarı kendi para biriminde görür.',
-        dayanak: {
-          yazar: 'Pankaj Ghemawat',
-          eser: 'Redefining Global Strategy',
-          ilke: 'Para birimi farkı ülkeler arası ticaretteki ekonomik mesafedir. Yerel para birimi bu mesafeyi kısaltır.',
-        },
-        hucre: {
-          standart: h(1, 'Fiyatı dolar ya da avroyla girme'),
-          pro: h(2, 'Dövizle fiyat, alıcı kendi para biriminde görür'),
-          kurumsal: h(3, 'Dövizle fiyat ve para birimine göre fiyat listesi'),
         },
       },
       {
@@ -693,7 +653,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         tur: 'yazilim',
         hazirlik: 'hazir',
         neden:
-          'Satıcı ürünlerini tek tek girmek zorunda kalırsa vitrin yarım kalır. Toplu aktarım bir öğleden sonrada bütün kataloğu yükler. Vitrin dolu açılır ve ilk talep daha erken gelir.',
+          `Satıcı ürünlerini tek tek girmek zorunda kalırsa vitrin yarım kalır. Toplu aktarım bir öğleden sonrada bütün kataloğu yükler. Vitrin dolu açılır ve ilk talep daha erken gelir. Yazılım bağlantısı (API) yalnız ${PLATINIUM} ve ${ENTERPRISE} paketlerindedir.`,
         dayanak: {
           yazar: 'B. J. Fogg',
           eser: 'Tiny Habits',
@@ -701,13 +661,36 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         canli: ['feature.pim.bulk_import', 'feature.pim.bulk_csv_upload', 'feature.api.access'],
         hucre: {
-          standart: h(2, 'Excel şablonuyla toplu aktarım', {
+          standart: h(3, 'Excel, CSV ve XML (ürün listesi dosyası) akışını her gün seçtiğiniz saatte çekme', {
+            hazirlik: 'ayar',
             vurgu: `${BASIC} paket kurulumu satıcıya bırakmaz. Şablonu doldurup yükleyen satıcının vitrini aynı gün dolar.`,
           }),
-          pro: h(3, 'Excel, CSV ve XML (ürün listesi dosyası) akışını her gün seçtiğiniz saatte çekme', {
-            vurgu: 'Kendi sisteminizin ya da tedarikçinizin XML akışı ürünlerinizi her gün kendiliğinden günceller. Akış 3 kez üst üste bozulursa durur ve vitrin yanlış stokla dolmaz.',
+          pro: h(3, 'Excel, CSV ve XML akışı ile yazılım bağlantısıyla (API) aktarım', {
+            vurgu: 'Kendi yazılımınız ürünlerinizi API ile doğrudan günceller. Akış 3 kez üst üste bozulursa durur ve vitrin yanlış stokla dolmaz.',
           }),
-          kurumsal: h(3, 'Dosya ve yazılım bağlantısıyla (API) otomatik aktarım'),
+          kurumsal: h(3, 'Excel, CSV ve XML akışı ile yazılım bağlantısıyla (API) otomatik aktarım'),
+        },
+      },
+      {
+        id: 'eslestirme-hafizasi',
+        ad: 'Aktarım kuralları ve eşleştirme hafızası',
+        tur: 'yazilim',
+        hazirlik: 'hazir',
+        neden:
+          'Toptancının Excel dosyasındaki sütun adları her seferinde farklıdır. Sistem yaptığınız eşleştirmeyi hatırlar. Kurallar hatalı satırı ayıklar ve alanı dönüştürür. Her yükleme sıfırdan başlamaz.',
+        dayanak: {
+          yazar: 'Atul Gawande',
+          eser: 'The Checklist Manifesto',
+          ilke: 'Tekrarlanan işi kurala bağlamak hatayı azaltır.',
+        },
+        hucre: {
+          standart: h(1, 'Sütun eşleştirme hafızası'),
+          pro: h(2, 'Değer ve şablon eşleştirme hafızası, otomatik doğrulama kuralları', {
+            hazirlik: 'ayar',
+          }),
+          kurumsal: h(3, 'Çok kaynaklı kural ve dönüştürme zinciri', {
+            hazirlik: 'ayar',
+          }),
         },
       },
       {
@@ -731,12 +714,32 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
+        id: 'disa-aktarim',
+        kapsam: ['disa-aktarim'],
+        ad: 'Veriyi dışa aktarma',
+        tur: 'yazilim',
+        hazirlik: 'yakinda',
+        neden:
+          'Satıcı verisini kendi bilgisayarında da tutmak ister. Dışa aktarım ürün, sipariş ve müşteri listesini Excel ya da CSV dosyası olarak indirir. Verisini çıkarabilen satıcı platforma daha kolay başlar.',
+        dayanak: {
+          yazar: 'Carl Shapiro ve Hal Varian',
+          eser: 'Information Rules',
+          ilke: 'Müşteri verisine kilitlenmekten korkarsa satın almayı erteler. Veriyi taşıma hakkı bu korkuyu azaltır.',
+        },
+        canli: ['feature.analytics.export'],
+        hucre: {
+          standart: h(3, 'Ürün, sipariş ve müşteri listesini Excel ve CSV olarak indirme'),
+          pro: h(3, 'Ürün, sipariş ve müşteri listesini Excel ve CSV olarak indirme'),
+          kurumsal: h(3, 'Ürün, sipariş ve müşteri listesini Excel ve CSV olarak indirme'),
+        },
+      },
+      {
         id: 'marka',
         ad: 'Marka sayfası ve marka vitrini',
         tur: 'yazilim',
         hazirlik: 'ayar',
         neden:
-          'Alıcı tanıdığı markaya daha kolay güvenir ve daha çok öder. Marka sayfası hikâyeyi, ürünleri ve resmi marka işaretini bir arada gösterir. Satıcı fiyatla değil markayla rekabet eder.',
+          `Alıcı tanıdığı markaya daha kolay güvenir ve daha çok öder. Marka sayfası hazır bir şablonla kurulur. Sayfa hikâyeyi ve ürünleri bir arada gösterir. Resmi marka olmak isteyen satıcı ${ENTERPRISE} paketi alır.`,
         dayanak: {
           yazar: 'Kevin Lane Keller',
           eser: 'Strategic Brand Management',
@@ -744,9 +747,9 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         pano: 'Marka modülü: marka dizini, detay sayfası, marka vitrini, resmi marka başvurusu, marka rozeti',
         hucre: {
-          standart: h(1, 'Marka sayfası'),
-          pro: h(2, 'Marka sayfası, marka vitrini ek hak olarak alınır'),
-          kurumsal: h(3, 'Marka sayfası, marka vitrini ve resmi marka işareti teklife dahil edilebilir'),
+          standart: h(1, 'Hazır şablonla marka sayfası'),
+          pro: h(2, 'Hazır şablonla marka sayfası, marka vitrini ek hak olarak alınır'),
+          kurumsal: h(3, 'Şablonlu marka sayfası, marka vitrini ve resmi marka işareti'),
         },
       },
       {
@@ -808,25 +811,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
-        id: 'parti-mal',
-        ad: 'Kapalı parti mal vitrini',
-        tur: 'is-akisi',
-        hazirlik: 'planlanan',
-        sozler: [24],
-        neden:
-          'Satılmayan stok depoda değer kaybeder. Açık piyasada indirimle satmak fiyatınızı düşürür. Kapalı vitrin malı yalnız doğrulanmış toptan alıcılara gösterir.',
-        dayanak: {
-          yazar: 'Hermann Simon',
-          eser: 'Confessions of the Pricing Man',
-          ilke: 'Açık indirim fiyat algısını kalıcı bozar. Kapalı kanal fiyatı korurken stoğu eritir.',
-        },
-        hucre: {
-          standart: h(0, 'Yok'),
-          pro: h(2, 'Kapalı vitrinde parti mal satışı'),
-          kurumsal: h(3, 'Kapalı vitrin ve seçili alıcılara özel parti'),
-        },
-      },
-      {
         id: 'depolama',
         ad: 'Fotoğraf, video ve katalog depolama',
         tur: 'yazilim',
@@ -850,42 +834,38 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'medya-kotasi',
-        ad: 'Aylık görsel trafiği, görsel işleme ve yapay zekâ işlemi',
+        ad: 'Aylık görsel trafiği ve görsel işleme',
         tur: 'yazilim',
         hazirlik: 'hazir',
         neden:
-          'Vitrin büyüdükçe görseller daha çok yüklenir ve işlenir. Aylık sınır baştan bellidir, sürpriz fatura çıkmaz. Yapay zekâ işlemi ürün metni ve katalog işini hızlandırır.',
+          'Vitrin büyüdükçe görseller daha çok yüklenir ve işlenir. Aylık sınır baştan bellidir, sürpriz fatura çıkmaz.',
         dayanak: {
           yazar: 'Patrick Campbell',
           eser: 'Price Intelligently araştırmaları',
           ilke: 'Değer ölçütü kullanımla büyür. Kullanım arttıkça paket de büyür.',
         },
         hucre: {
-          standart: h(1, 'Ayda 20 GB trafik, 2.000 görsel işleme ve 100 yapay zekâ işlemi'),
-          pro: h(2, 'Ayda 500 GB trafik, 50.000 görsel işleme ve 5.000 yapay zekâ işlemi'),
-          kurumsal: h(3, 'Sınırsız trafik, görsel işleme ve yapay zekâ işlemi'),
+          standart: h(1, 'Ayda 20 GB trafik ve 2.000 görsel işleme'),
+          pro: h(2, 'Ayda 500 GB trafik ve 50.000 görsel işleme'),
+          kurumsal: h(3, 'Sınırsız trafik ve görsel işleme'),
         },
       },
       {
-        id: 'eslestirme-hafizasi',
-        ad: 'Aktarım kuralları ve eşleştirme hafızası',
+        id: 'yz-kontor',
+        ad: 'Aylık yapay zekâ kontörü',
         tur: 'yazilim',
         hazirlik: 'hazir',
         neden:
-          'Toptancının Excel dosyasındaki sütun adları her seferinde farklıdır. Sistem yaptığınız eşleştirmeyi hatırlar. Kurallar hatalı satırı ayıklar ve alanı dönüştürür. Her yükleme sıfırdan başlamaz.',
+          'Yapay zekâ ürün metni, katalog ve çeviri işini hızlandırır. Her yapay zekâ işlemi kontör harcar. Kontör her ay sıfırlanır ve paketin hakkı kadar yeniden yüklenir. Kullanılmayan kontör sonraki aya geçmez.',
         dayanak: {
-          yazar: 'Atul Gawande',
-          eser: 'The Checklist Manifesto',
-          ilke: 'Tekrarlanan işi kurala bağlamak hatayı azaltır.',
+          yazar: 'Patrick Campbell',
+          eser: 'Price Intelligently araştırmaları',
+          ilke: 'Değer ölçütü kullanımla büyür. Kullanım arttıkça paket de büyür.',
         },
         hucre: {
-          standart: h(1, 'Sütun eşleştirme hafızası'),
-          pro: h(2, 'Değer ve şablon eşleştirme hafızası, otomatik doğrulama kuralları', {
-            hazirlik: 'ayar',
-          }),
-          kurumsal: h(3, 'Çok kaynaklı kural ve dönüştürme zinciri', {
-            hazirlik: 'ayar',
-          }),
+          standart: h(1, 'Ayda 100 yapay zekâ kontörü'),
+          pro: h(2, 'Ayda 5.000 yapay zekâ kontörü'),
+          kurumsal: h(3, 'Sınırsız yapay zekâ kontörü'),
         },
       },
       {
@@ -1041,26 +1021,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
-        id: 'cari',
-        ad: 'Cari hesap ve ödeme hatırlatması',
-        tur: 'is-akisi',
-        hazirlik: 'planlanan',
-        neden:
-          'Toptan satışta para çoğunlukla vadeyle gelir. Hatırlatılmayan alacak gecikir, geciken alacak nakit sıkışıklığı yaratır. Otomatik ekstre ve hatırlatma tahsilatı hızlandırır ve müşteriyle ilişkiyi germez.',
-        dayanak: {
-          yazar: 'Verne Harnish',
-          eser: 'Scaling Up',
-          ilke: 'Büyüyen işletmeyi en çok nakit dönüşüm süresi zorlar. Alacağın birkaç gün erken gelmesi büyümenin finansmanıdır.',
-        },
-        sozler: [5],
-        pano: 'Muhasebe: cari, ekstre, mahsuplaşma, eşleşmeyen ödemeler',
-        hucre: {
-          standart: h(1, 'Cari hesap ekstresi'),
-          pro: h(2, 'Ekstre ve WhatsApp ile otomatik ödeme hatırlatması'),
-          kurumsal: h(3, 'Mahsuplaşma ve eşleşmeyen ödeme uyarısı'),
-        },
-      },
-      {
         id: 'fiyat-kurali',
         ad: 'Kademeli ve koşullu fiyat',
         tur: 'is-akisi',
@@ -1088,7 +1048,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         tur: 'yazilim',
         hazirlik: 'yakinda',
         neden:
-          'Alıcının tercih ettiği yolla ödeyememesi siparişi son adımda durdurur. Kartla taksit, havale ve parçalı ödeme her alıcıya bir yol bırakır. Vade riskini satıcı değil ödeme ortağı taşır.',
+          `Alıcının tercih ettiği yolla ödeyememesi siparişi son adımda durdurur. Kartla taksit, havale ve parçalı ödeme her alıcıya bir yol bırakır. ${PLATINIUM} ve ${ENTERPRISE} pakette satıcı ödeme planına koşul kuralı tanımlar. Kural bir olay olunca koşulu denetler ve işi kendiliğinden yapar. Örneğin ilk siparişte peşin, sonraki siparişlerde 30 gün vade uygulanır.`,
         dayanak: {
           yazar: 'Dan Ariely',
           eser: 'Predictably Irrational',
@@ -1099,27 +1059,8 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         pano: 'Ödeme: kart, tek çekim, taksit, havale, dekont yükleme, parçalı ödeme',
         hucre: {
           standart: h(1, 'Havale ve EFT (elektronik fon transferi), dekont yükleme ve onay'),
-          pro: h(2, 'Satıcının onayladığı vadeli taksit planı ve parçalı ödeme'),
-          kurumsal: h(3, 'Kartla ödeme ve alıcıya özel ödeme koşulu', { hazirlik: 'hazir-degil' }),
-        },
-      },
-      {
-        id: 'finansman',
-        ad: 'Fatura finansmanı',
-        tur: 'is-akisi',
-        hazirlik: 'planlanan',
-        sozler: [2, 3],
-        neden:
-          'Vadeli satan toptancının parası aylarca alıcıda kalır. Vadeli fatura bir finans ortağıyla birkaç günde nakde döner. Vade riskini finans ortağı taşır.',
-        dayanak: {
-          yazar: 'Verne Harnish',
-          eser: 'Scaling Up',
-          ilke: 'Büyüyen işletmeyi en çok nakit dönüşüm süresi zorlar. Erken nakit büyümenin yakıtıdır.',
-        },
-        hucre: {
-          standart: h(0, 'Yok'),
-          pro: h(2, 'Vadeli faturayı nakde çevirme'),
-          kurumsal: h(3, 'Vadeli satışta peşin para, vade riski finans ortağında'),
+          pro: h(2, 'Vadeli taksit planı, parçalı ödeme ve koşul kuralıyla ödeme planı'),
+          kurumsal: h(3, 'Kartla ödeme, alıcıya özel ödeme koşulu ve koşul kuralıyla ödeme planı', { hazirlik: 'hazir-degil' }),
         },
       },
       {
@@ -1149,16 +1090,16 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         tur: 'is-akisi',
         hazirlik: 'hazir',
         neden:
-          `Yıllık peşin ödeme indirim değil, peşin ödeme seçeneğidir. Peşin ödeyen satıcı 12 ay kullanır, ${12 - KAZANC_AY} aylık ücret öder. Bu kazanç yıllık seçimin nedenidir.`,
+          `Yıllık peşin ödeyen satıcı %${DEFAULT_PARAMS.annualDiscountPct} indirim alır. İndirim yüzdeyle yazılır. Bu anlatım “2 ay bedava” sözünden daha doğrudur.`,
         dayanak: {
           yazar: 'Richard Thaler',
           eser: 'Mental Accounting Matters',
           ilke: 'İnsanlar kazancı ayrı bir hesapta görür. Açıkça adı konan kazanç seçimi kolaylaştırır.',
         },
         hucre: {
-          standart: h(2, `Yıllık peşin ödemede ${KAZANC_AY} aylık ücret kadar kazanç`),
-          pro: h(2, `Yıllık peşin ödemede ${KAZANC_AY} aylık ücret kadar kazanç`, {
-            vurgu: `12 ay kullanırsınız, ${12 - KAZANC_AY} aylık ücret ödersiniz. Kazanç ${PLATINIUM} pakette daha büyüktür.`,
+          standart: h(2, `Yıllık peşin ödemede %${DEFAULT_PARAMS.annualDiscountPct} indirim`),
+          pro: h(2, `Yıllık peşin ödemede %${DEFAULT_PARAMS.annualDiscountPct} indirim`, {
+            vurgu: `Yıllık peşin ödeyen satıcı %${DEFAULT_PARAMS.annualDiscountPct} indirim alır. ${PLATINIUM} pakette indirim tutarı daha büyüktür.`,
           }),
           kurumsal: h(2, 'Yıllık sözleşme koşulu teklifte belirlenir'),
         },
@@ -1224,44 +1165,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           standart: h(0, 'Yok'),
           pro: h(2, 'Ücretli numune ilanı ve siparişi'),
           kurumsal: h(3, 'Numune satışı ve bedelin ilk toptan siparişe mahsubu'),
-        },
-      },
-      {
-        id: 'vadeli-satis',
-        ad: 'Siparişte vadeli satış',
-        tur: 'is-akisi',
-        hazirlik: 'hazir-degil',
-        sozler: [2],
-        neden:
-          'Alıcı vadeli almak, satıcı peşin almak ister. Finans ortağı alıcıya 30 ila 90 gün vade açar. Satıcı parasını peşin alır, vade riski finans ortağındadır.',
-        dayanak: {
-          yazar: 'Richard Thaler ve Cass Sunstein',
-          eser: 'Nudge',
-          ilke: 'Ödemeyi zamana yaymak kararı kolaylaştırır.',
-        },
-        hucre: {
-          standart: h(0, 'Yok'),
-          pro: h(2, 'Finans ortağıyla siparişte vade'),
-          kurumsal: h(3, 'Özel sınırlı tedarik zinciri finansmanı'),
-        },
-      },
-      {
-        id: 'toplu-tedarik',
-        ad: 'Çarşı ölçeğinde toplu tedarik anlaşmaları',
-        tur: 'topluluk',
-        hazirlik: 'planlanan',
-        sozler: [33],
-        neden:
-          'Tek dükkân koli, bant ve streç filmi pahalıya alır. Çarşı topluluğu adına toplu pazarlık birim maliyeti düşürür. Bu paket indirimi değildir, girdi maliyeti avantajıdır.',
-        dayanak: {
-          yazar: 'Michael Porter',
-          eser: 'Competitive Strategy',
-          ilke: 'Alıcı gücü birleşince tedarikçiyle pazarlık gücü artar.',
-        },
-        hucre: {
-          standart: h(1, 'Anlaşmalı ambalaj ve sarf tedarikçileri'),
-          pro: h(2, 'Ambalaj, anlaşmalı kart okuyucu (POS) ve sigorta teklifleri'),
-          kurumsal: h(3, 'Yüksek hacimli özel kurumsal tedarik koşulları'),
         },
       },
     ],
@@ -1383,7 +1286,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         tur: 'hizmet',
         hazirlik: 'ekip',
         neden:
-          'Esnafın en büyük engeli zaman ve alışkanlıktır. Ekibimiz fotoğrafı çeker ve ürünü yükler. Satıcı ilk günden dolu bir vitrinle açılır. İlk talep erken gelir ve satıcı platformda kalır.',
+          'Esnafın en büyük engeli zaman ve alışkanlıktır. Ekibimiz ürünü yükler ve vitrini kurar. Ürün fotoğrafı çekimi pakete dahil değildir. Fotoğrafı Media11 ek ücretle çeker. Satıcı ilk günden dolu bir vitrinle açılır.',
         dayanak: {
           yazar: 'Robert Cialdini',
           eser: 'Influence',
@@ -1391,8 +1294,8 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         sozler: [20],
         hucre: {
-          standart: h(1, 'İlk 20 ürünün fotoğrafı ve yüklenmesi ücretsiz, tam kurulum ek hizmettir'),
-          pro: h(2, 'Dükkânda fotoğraf çekimi ve ürün yükleme pakete dahil', {
+          standart: h(1, 'İlk 20 ürünün yüklenmesi ücretsiz, tam kurulum ek hizmettir'),
+          pro: h(2, 'Ürün yükleme ve vitrin kurulumu pakete dahil', {
             vurgu: `Kurulum hizmeti ${PLATINIUM} paketin içindedir (8 Aralık 2026 kararı). Ayrıca kurulum ücreti ödenmez.`,
           }),
           kurumsal: h(3, 'Kurulum, ürün metni yazımı ve çeviri dahil'),
@@ -1449,7 +1352,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           ilke: 'İlişki en ucuz ve en kalıcı pazarlama kanalıdır. Buluşma ilişkiyi düzenli kılar.',
         },
         hucre: {
-          standart: h(0, 'Yok'),
+          standart: h(2, 'Haftada iki 15 kişilik sektör buluşmasına davet'),
           pro: h(2, 'Haftada iki 15 kişilik sektör buluşmasına davet'),
           kurumsal: h(3, 'Buluşmaya öncelikli davet ve eşleştirme etkinliği'),
         },
@@ -1527,7 +1430,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           ilke: 'Sosyal sermaye bir güven ağıdır. Ağdaki işletme daha kolay iş bulur.',
         },
         hucre: {
-          standart: h(0, 'Yok'),
+          standart: h(1, 'Oda ve dernek etkinliklerinin duyurusu'),
           pro: h(2, 'Protokollü oda ve dernek etkinliklerine davet', {
             vurgu: 'Oda ve dernek etkinliklerinde sizi tanıtırız. Esnafın güvendiği ortamda yeni iş bağlantısı kurarsınız.',
           }),
@@ -1545,12 +1448,12 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     satirlar: [
       {
         id: 'dogrulama',
-        kapsam: ['dogrulama'],
+        kapsam: ['dogrulama', 'rozet'],
         ad: 'Şirket doğrulaması',
         tur: 'guvence',
         hazirlik: 'hazir',
         neden:
-          'Alıcı ilk kez çalışacağı satıcının gerçekten var olduğunu bilmek ister. Doğrulama rozeti bu soruyu sormadan cevaplar. Rozetli satıcı ilk siparişi daha kolay alır.',
+          'Alıcı ilk kez çalışacağı satıcının gerçekten var olduğunu bilmek ister. Doğrulama rozeti bu soruyu sormadan cevaplar. Rozetli satıcı ilk siparişi daha kolay alır. Yerinde denetim rozeti pakette yoktur, ek modülle alınır.',
         dayanak: {
           yazar: 'Robert Cialdini',
           eser: 'Influence',
@@ -1584,21 +1487,21 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
-        id: 'istoc-adresi',
-        ad: 'İstoç adresiyle mağaza',
+        id: 'dukkan-adresi',
+        ad: 'Dükkân adresiyle mağaza',
         tur: 'guvence',
         hazirlik: 'planlanan',
         neden:
-          'İstoç adı alıcının zihninde toptan ticaretle zaten eşleşmiştir. Dükkânın blok ve numarasıyla görünmesi dijital mağazayı gerçek bir dükkâna bağlar. Alıcı gelip görebileceği satıcıya daha çok güvenir.',
+          'Alıcı gelip görebileceği satıcıya daha çok güvenir. Dükkânın açık adresi dijital mağazayı gerçek bir dükkâna bağlar. Satıcı İstoç’ta, Ankara’da ya da başka bir şehirde olabilir.',
         dayanak: {
-          yazar: 'Al Ries ve Jack Trout',
-          eser: 'Positioning',
-          ilke: 'Zihinde var olan bir konumu kullanmak yeni bir konum kurmaktan çok daha ucuzdur.',
+          yazar: 'Bernard Booms ve Mary Jo Bitner',
+          eser: 'Marketing Strategies and Organization Structures for Service Firms',
+          ilke: 'Alıcı göremediği hizmeti somut kanıtla değerlendirir. Gerçek bir adres bu kanıtlardan biridir.',
         },
         sozler: [30],
         hucre: {
-          standart: h(2, 'Çarşı ve blok adresiyle görünür'),
-          pro: h(2, 'Çarşı ve blok adresiyle görünür'),
+          standart: h(2, 'Dükkânın açık adresiyle görünür'),
+          pro: h(2, 'Dükkânın açık adresiyle görünür'),
           kurumsal: h(3, 'Adres, marka sayfası ve showroom bilgisi'),
         },
       },
@@ -1644,32 +1547,12 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
-        id: 'denetim',
-        kapsam: ['rozet'],
-        ad: 'Yerinde denetim rozeti',
+        id: 'satis-guvencesi',
+        ad: 'Satış güvencesi',
         tur: 'guvence',
         hazirlik: 'planlanan',
         neden:
-          'Yerinde denetlenmiş satıcı, aynı malı satan rakiplerinden kanıtla ayrılır. Yabancı ve kurumsal alıcı denetimi çoğunlukla şart koşar. Rozet bu kapıyı açar.',
-        dayanak: {
-          yazar: 'Michael Spence',
-          eser: 'Job Market Signaling',
-          ilke: 'Maliyetli bir işaret, iddiadan daha inandırıcıdır. Denetimden geçmek satıcının kalitesini kanıtlar.',
-        },
-        sozler: [27],
-        hucre: {
-          standart: h(1, 'İlk sektörde ücretsiz, sonra ek modülle yılda bir'),
-          pro: h(1, 'İlk sektörde ücretsiz, sonra ek modülle yılda bir'),
-          kurumsal: h(2, 'Teklife dahil edilebilir'),
-        },
-      },
-      {
-        id: 'sonuc-guvencesi',
-        ad: 'Sonuç güvencesi',
-        tur: 'guvence',
-        hazirlik: 'planlanan',
-        neden:
-          'Satıcının en büyük çekincesi para verip sonuç alamamaktır. Ölçülebilir sonuç sözü bu riski platforma taşır. Riski alınan satıcı kararı daha kolay verir.',
+          'Satıcının en büyük çekincesi para verip satış yapamamaktır. Satış güvencesi bu riski platforma taşır. Riski alınan satıcı kararı daha kolay verir.',
         dayanak: {
           yazar: 'Jay Abraham',
           eser: 'Getting Everything You Can Out of All You’ve Got',
@@ -1679,26 +1562,8 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         pano: '%100 satış garantisi',
         hucre: {
           standart: h(0, 'Yok'),
-          pro: h(2, 'Belirlenen sürede ölçülebilir sonuç yoksa ücret iadesi'),
+          pro: h(2, 'Belirlenen sürede satış olmazsa ücret iadesi'),
           kurumsal: h(3, 'Sözleşmeye bağlı satış hedefi güvencesi'),
-        },
-      },
-      {
-        id: 'satis-sozlesmesi',
-        ad: 'Toptan satış sözleşmesi',
-        tur: 'guvence',
-        hazirlik: 'hazir',
-        neden:
-          'Toptan satışta vade, teslim şekli ve iade koşulu yazılı olmazsa anlaşmazlık çıkar. Seçimlerinizden 3 resmi sözleşme metni üretilir. Her sipariş değiştirilemez bir izle ve banka hesabı sürümüyle kayda geçer.',
-        dayanak: {
-          yazar: 'Oliver Williamson',
-          eser: 'The Economic Institutions of Capitalism',
-          ilke: 'Açık sözleşme fırsatçılığı ve pazarlık maliyetini azaltır.',
-        },
-        hucre: {
-          standart: h(3, 'Vade, çek, akreditif, teslim şekli, muayene süresi ve yetkili mahkeme seçimli sözleşme'),
-          pro: h(3, 'Vade, çek, akreditif, teslim şekli, muayene süresi ve yetkili mahkeme seçimli sözleşme'),
-          kurumsal: h(3, 'Vade, çek, akreditif, teslim şekli, muayene süresi ve yetkili mahkeme seçimli sözleşme'),
         },
       },
       {
@@ -1714,9 +1579,27 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           ilke: 'Kalite belgelenince alıcı aynı denetimi tekrar yapmaz.',
         },
         hucre: {
-          standart: h(1, 'Mağaza belgesi yükleme ve süre takibi'),
-          pro: h(2, 'Mağaza ve ürün belgesi, sertifika filtresinde görünürlük'),
-          kurumsal: h(3, 'Çok markalı belge havuzu ve uyumluluk takibi'),
+          standart: h(3, 'Mağaza ve ürün belgesi, sertifika filtresi, süre uyarısı ve çok markalı belge havuzu'),
+          pro: h(3, 'Mağaza ve ürün belgesi, sertifika filtresi, süre uyarısı ve çok markalı belge havuzu'),
+          kurumsal: h(3, 'Mağaza ve ürün belgesi, sertifika filtresi, süre uyarısı ve çok markalı belge havuzu'),
+        },
+      },
+      {
+        id: 'sahte-belge',
+        ad: 'Sahte belge denetimi',
+        tur: 'guvence',
+        hazirlik: 'planlanan',
+        neden:
+          'Sahte belge alıcının güvenini bütün platformda bozar. Sistem belgeyi yüklenirken arka planda kendiliğinden doğrular. Belge sahteyse ya da geçerliliği bittiyse sistem platform yöneticisine rapor gönderir.',
+        dayanak: {
+          yazar: 'George Akerlof',
+          eser: 'The Market for “Lemons”',
+          ilke: 'Alıcı sahteyi gerçekten ayıramazsa dürüst satıcıya da güvenmez. Denetim dürüst satıcıyı korur.',
+        },
+        hucre: {
+          standart: h(3, 'Belge yüklenince otomatik doğrulama, sahte ya da süresi geçmiş belge raporu'),
+          pro: h(3, 'Belge yüklenince otomatik doğrulama, sahte ya da süresi geçmiş belge raporu'),
+          kurumsal: h(3, 'Belge yüklenince otomatik doğrulama, sahte ya da süresi geçmiş belge raporu'),
         },
       },
       {
@@ -1739,12 +1622,12 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'uyusmazlik',
-        ad: 'Kayıtlı uyuşmazlık ve hakemlik',
+        ad: 'Kayıtlı uyuşmazlık ve tahkim',
         tur: 'guvence',
         hazirlik: 'planlanan',
         sozler: [28],
         neden:
-          'Eksik ya da ayıplı mal iddiası kanıtsız kalırsa iki taraf da kaybeder. Kanıt dosyası ve karar akışı anlaşmazlığı kısaltır. Haklı iadede taşıma yükü platform anlaşmasıyla çözülür.',
+          'Eksik ya da ayıplı mal iddiası kanıtsız kalırsa iki taraf da kaybeder. Sistem kanıtı kayda alır ve çözüm adımlarını dijital olarak yürütür. Taraflar anlaşamazsa dosya tahkim kuruluna gider. Tahkim kurulu mahkeme dışında karar veren kuruldur. Platform karar vermez ve yasal sorumluluk üstlenmez.',
         dayanak: {
           yazar: 'Roger Fisher ve William Ury',
           eser: 'Getting to Yes',
@@ -1752,8 +1635,8 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
         hucre: {
           standart: h(1, 'Kanıtlı uyuşmazlık dosyası'),
-          pro: h(2, 'Platform hakemliği ve anlaşmalı iade taşıması'),
-          kurumsal: h(3, 'Öncelikli uyuşmazlık masası'),
+          pro: h(2, 'Dijital çözüm adımları ve tahkim kuruluna hazır dosya'),
+          kurumsal: h(3, 'Öncelikli dosya hazırlığı ve tahkim başvurusu desteği'),
         },
       },
     ],
@@ -1805,9 +1688,47 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         hucre: {
           standart: h(0, 'Ek olarak alınır'),
           pro: h(3, 'CRM modülü pakete dahil', {
-            vurgu: `${BASIC} paket ve CRM eki birlikte ${PLATINIUM} paketten biraz ucuzdur. ${PLATINIUM} aradaki küçük farkla ${c('quota.max_sub_users', 'pro')} kullanıcı, varyant ve yazılım bağlantısı da verir. Müşteri kaydı tutan satıcı için daha kârlı seçim ${PLATINIUM} pakettir.`,
+            vurgu: `${BASIC} paket ve CRM eki birlikte ${PLATINIUM} paketten biraz ucuzdur. ${PLATINIUM} aradaki küçük farkla ${c('quota.max_sub_users', 'pro')} kullanıcı, randevu takvimi ve yazılım bağlantısı da verir. Müşteri kaydı tutan satıcı için daha kârlı seçim ${PLATINIUM} pakettir.`,
           }),
           kurumsal: h(3, 'CRM modülü pakete dahil'),
+        },
+      },
+      {
+        id: 'mesaj',
+        ad: 'Alıcıyla canlı mesaj ve randevu',
+        tur: 'yazilim',
+        hazirlik: 'ayar',
+        neden:
+          'Mesajlaşma CRM modülünün içindedir. Müşterinin kaydı ve mesajları tek ekranda durur. Alıcı soruyu sorduğu an yanıt bekler. Dükkânda yoğun satıcı yalnız açtığı saatlerde görüşme kabul eder. Ekibi olan satıcı randevusuz canlı sohbetle talebi sıcakken yakalar.',
+        dayanak: {
+          yazar: 'James Oldroyd',
+          eser: 'The Short Life of Online Sales Leads',
+          ilke: 'Bir saat içinde yanıtlanan talep çok daha sık satışa döner.',
+        },
+        hucre: {
+          standart: h(1, 'Açtığınız saatlerde canlı mesaj'),
+          pro: h(2, 'Randevusuz canlı sohbet ve randevu takvimi', {
+            vurgu: 'Alıcı sorusunu sorduğu an size ulaşır. Talep soğumadan yanıt verirsiniz.',
+          }),
+          kurumsal: h(3, 'Çok temsilcili canlı sohbet ve randevu yönetimi'),
+        },
+      },
+      {
+        id: 'sohbet-robotu',
+        ad: 'Yapay zekâ sohbet robotu',
+        tur: 'yazilim',
+        hazirlik: 'planlanan',
+        neden:
+          `Alıcı gece de soru sorar. Yapay zekâ sohbet robotu ürün bilginize göre hemen yanıt verir. Robot her yanıtta paketin aylık yapay zekâ kontöründen harcar. Sohbet robotu yalnız ${PLATINIUM} ve ${ENTERPRISE} paketlerindedir.`,
+        dayanak: {
+          yazar: 'James Oldroyd',
+          eser: 'The Short Life of Online Sales Leads',
+          ilke: 'Bir saat içinde yanıtlanan talep çok daha sık satışa döner.',
+        },
+        hucre: {
+          standart: h(0, 'Yok'),
+          pro: h(2, 'Mağazanızda alıcının sorusunu yanıtlayan sohbet robotu'),
+          kurumsal: h(2, 'Mağazanızda alıcının sorusunu yanıtlayan sohbet robotu'),
         },
       },
       {
@@ -1835,7 +1756,7 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
       },
       {
         id: 'rapor',
-        kapsam: ['analitik', 'disa-aktarim', 'gelismis'],
+        kapsam: ['analitik', 'gelismis'],
         ad: 'Satış ve veri raporları',
         tur: 'yazilim',
         hazirlik: 'hazir',
@@ -1846,13 +1767,13 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           eser: 'The Lean Startup',
           ilke: 'Kurmak, ölçmek ve öğrenmek bir döngüdür. Ölçmeyen işletme öğrenemez.',
         },
-        canli: ['feature.analytics.basic', 'feature.functional.commission_report', 'feature.analytics.export', 'feature.analytics.advanced'],
+        canli: ['feature.analytics.basic', 'feature.functional.commission_report', 'feature.analytics.advanced'],
         hucre: {
           standart: h(2, 'Ürün ve ilan istatistikleri, yanıt hızı ve tekrar sipariş karnesi', {
             vurgu: `${BASIC} pakette de ilgi gören ve duran ürünlerinizi görürsünüz.`,
           }),
-          pro: h(2, 'İlan istatistikleri, müşteri göstergeleri ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
-          kurumsal: h(3, 'Gelişmiş raporlar ve veri dışa aktarımı', { hazirlik: 'yakinda' }),
+          pro: h(2, 'İlan istatistikleri ve müşteri göstergeleri', { hazirlik: 'yakinda' }),
+          kurumsal: h(3, 'Gelişmiş raporlar', { hazirlik: 'yakinda' }),
         },
       },
       {
@@ -1894,102 +1815,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
         },
       },
       {
-        id: 'ortaklik',
-        ad: 'Kendi satış ortaklarınız',
-        tur: 'topluluk',
-        hazirlik: 'planlanan',
-        neden:
-          'Memnun müşteri ve iş ortağı en inandırıcı satış elemanıdır. Takip bağlantısıyla gelen siparişi ortağa yazmak bu gücü düzenli bir kanala çevirir. Satıcı yalnız sonuç için öder.',
-        dayanak: {
-          yazar: 'Philip Kotler',
-          eser: 'Marketing 4.0',
-          ilke: 'Müşteri yolculuğunun son adımı savunuculuktur. Markayı savunan müşteri yeni müşteri getirir.',
-        },
-        pano: 'Satış ortaklığı: başvuru, takip bağlantısı, atıf süresi, komisyon kuralı, hakediş onayı, ortak paneli',
-        hucre: {
-          standart: h(0, 'Yok'),
-          pro: h(2, 'Takip bağlantısı ve ortak komisyonu'),
-          kurumsal: h(3, 'Ortak paneli, hakediş onayı ve ödeme talebi'),
-        },
-      },
-      {
-        id: 'tavsiye-odulu',
-        ad: 'Tavsiye ve davet ödülü',
-        tur: 'topluluk',
-        hazirlik: 'planlanan',
-        sozler: [32],
-        neden:
-          'Esnaf en çok komşusunun tavsiyesine güvenir. Tavsiye eden satıcı 2 ay, gelen yeni satıcı 1 ay ücretsiz kullanır. Ödül kullanım ayıdır, paket indirimi değildir.',
-        dayanak: {
-          yazar: 'Jonah Berger',
-          eser: 'Contagious',
-          ilke: 'Ağızdan ağıza yayılan tavsiye en inandırıcı reklamdır.',
-        },
-        hucre: {
-          standart: h(2, 'Tavsiye eden 2 ay, yeni satıcı 1 ay ücretsiz kullanır'),
-          pro: h(2, 'Tavsiye eden 2 ay, yeni satıcı 1 ay ücretsiz kullanır'),
-          kurumsal: h(2, 'Tavsiye eden 2 ay, yeni satıcı 1 ay ücretsiz kullanır'),
-        },
-      },
-      {
-        id: 'alici-odulu',
-        ad: 'Alıcı getirme ödülü',
-        tur: 'topluluk',
-        hazirlik: 'planlanan',
-        pano: 'Oyunlaştırma: her 5 aktif alıcıya 1 ay',
-        neden:
-          'Kendi alıcısını platforma getiren satıcı iki tarafı da büyütür. Her 5 aktif alıcıya 1 ay ücretsiz kullanım kazanılır. Ödül çalışmayla kazanılır, satın alınmaz.',
-        dayanak: {
-          yazar: 'Gabe Zichermann ve Christopher Cunningham',
-          eser: 'Gamification by Design',
-          ilke: 'Kazanılan ödül davranışı tekrarlatır.',
-        },
-        hucre: {
-          standart: h(2, 'Her 5 aktif alıcıya 1 ay ücretsiz kullanım'),
-          pro: h(2, 'Her 5 aktif alıcıya 1 ay ücretsiz kullanım'),
-          kurumsal: h(2, 'Her 5 aktif alıcıya 1 ay ücretsiz kullanım'),
-        },
-      },
-      {
-        id: 'kurucu',
-        ad: 'Kurucu satıcı ve çarşı topluluğu',
-        tur: 'topluluk',
-        hazirlik: 'planlanan',
-        neden:
-          'İlk katılan satıcılar platformun kurallarını birlikte belirlerse platform onların ihtiyacına göre büyür. Komşu dükkânlarla birlikte açılmak alıcıya tek sepette daha çok ürün sunar. Topluluk satıcıyı tek başına bırakmaz.',
-        dayanak: {
-          yazar: 'Geoffrey Moore',
-          eser: 'Crossing the Chasm',
-          ilke: 'Yeni bir pazar önce küçük ve birbirine bağlı bir öncü grupla kazanılır. Öncüler sonra gelenlere kanıt olur.',
-        },
-        sozler: [31, 35],
-        hucre: {
-          standart: h(2, 'Kurucu satıcı kuruluna katılım (ilk 100 esnaf), kesintisiz abonelikte bugünkü fiyat korunur'),
-          pro: h(2, 'Kurucu satıcı kurulu, komşu dükkânlarla tek sepet ve fiyat koruma'),
-          kurumsal: h(3, 'Çarşı kampanyalarına ortak marka katılımı ve sözleşmeli çok yıllık fiyat'),
-        },
-      },
-      {
-        id: 'ihracat',
-        ad: 'İhracata hazırlık',
-        tur: 'topluluk',
-        hazirlik: 'planlanan',
-        neden:
-          'İhracat altyapısı hazır olduğunda önce hazırlıklı satıcılar kazanır. Ürün bilgisi bugünden eksiksiz tutulursa yurt dışına açılmak haftalar değil günler sürer.',
-        dayanak: {
-          yazar: 'Theodore Levitt',
-          eser: 'The Globalization of Markets',
-          ilke: 'Teknoloji pazarları birbirine yaklaştırır. Standart ve eksiksiz ürün bilgisi her pazarda satar.',
-        },
-        canli: ['feature.support.vat_refund_advisory'],
-        sozler: [36, 37],
-        hucre: {
-          standart: h(1, 'İhracat bekleme listesinde ilk sıra'),
-          pro: h(2, 'Ürün bilgisinin ihracata hazırlık denetimi, küçük gönderiyle ihracat evrakı ve devlet desteği rehberi'),
-          kurumsal: h(3, 'Vergi ve ihracat danışmanlığı', { hazirlik: 'hazir-degil' }),
-        },
-      },
-      {
         id: 'panel',
         ad: 'Satıcı paneli, hazır grafikler ve geri alma',
         tur: 'yazilim',
@@ -2016,24 +1841,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
     duzey: 'Ürünün sınırı',
     duzeyNeden: `${KOTLER}: ürünün düzeyleri kadar sınırı da tanımlanır. Sınırı açık yazılan paket, söz vermediği şeyle karıştırılmaz.`,
     satirlar: [
-      {
-        id: 'yillik-bedava',
-        ad: 'Yıllık ödemeyi indirim diye anlatmak',
-        tur: 'guvence',
-        hazirlik: 'karar-disi',
-        neden:
-          'Yıllık peşin ödeme indirim değil, peşin ödeme seçeneğidir. Peşin ödemenin kazancı “Yıllık peşin ödeme” satırında değer olarak yazar. Fiyat herkes için aynıdır.',
-        dayanak: {
-          yazar: 'Rafi Mohammed',
-          eser: 'The Art of Pricing',
-          ilke: 'Tutarlı fiyat alıcının güvenini korur.',
-        },
-        hucre: {
-          standart: h(0, 'Verilmez'),
-          pro: h(0, 'Verilmez'),
-          kurumsal: h(0, 'Verilmez'),
-        },
-      },
       {
         id: 'tavsiye-indirimi',
         ad: 'Tavsiyeye %15 paket indirimi',
@@ -2081,24 +1888,6 @@ export const DEGER_GRUPLARI: DegerGrubu[] = [
           yazar: 'W. Chan Kim ve Renée Mauborgne',
           eser: 'Blue Ocean Strategy',
           ilke: 'Sektörün kanıksadığı maliyeti kaldırmak yeni bir pazar açar.',
-        },
-        hucre: {
-          standart: h(0, 'Verilmez'),
-          pro: h(0, 'Verilmez'),
-          kurumsal: h(0, 'Verilmez'),
-        },
-      },
-      {
-        id: 'basic-varyant',
-        ad: `${BASIC} pakette beden ve renk seçeneği`,
-        tur: 'yazilim',
-        hazirlik: 'karar-disi',
-        neden:
-          `${BASIC} pakette beden ve renk seçeneği yoktur (13 Kasım 2026 kararı). Varyant ${PLATINIUM} paketin lider özelliğidir. Yazılımda ürün formu kilidi tamamlanmalıdır.`,
-        dayanak: {
-          yazar: 'Madhavan Ramanujam ve Georg Tacke',
-          eser: 'Monetizing Innovation',
-          ilke: 'Her paket bir lider özellikle satılır.',
         },
         hucre: {
           standart: h(0, 'Verilmez'),
@@ -2186,16 +1975,16 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     is: 'Tek dükkânlı satıcının vitrinini dijitale taşır ve düzenli talep akışı kurar.',
     oneCikanlar: ['teklif-yaniti', 'komisyon', 'karsilama', 'urun-sayisi', 'fiyat-kurali', 'klinik', 'egitim', 'sozlesme'],
     ekip: ['İlk 20 ürününüzü ücretsiz yükler ve vitrininizi açar.', 'İlk 14 günde vitrininizi açar ve sizinle 3 kez görüşür.', 'Her ay arar ve değer raporu gönderir.', 'Her iş günü eğitim ve birebir destek verir.'],
-    gecis: `Beden ve renk seçeneği, müşteri kayıtları ya da ekip hesabı gerekince ${PLATINIUM} paket gerekir.`,
+    gecis: `Randevu takvimi, müşteri kayıtları ya da ekip hesabı gerekince ${PLATINIUM} paket gerekir.`,
   },
   pro: {
     seviye: 2,
     seviyeAdi: 'Büyüme',
     baslik: 'Ekibiniz, vitrininiz, müşterileriniz ve muhasebeniz tek yerde.',
     is: 'Büyüyen işletmenin satışını, müşteri takibini ve faturasını tek akışta toplar.',
-    oneCikanlar: ['teklif-yaniti', 'varyant', 'crm', 'kurulum', 'buyume-gorusmesi', 'depolama', 'destek', 'baglanti'],
+    oneCikanlar: ['teklif-yaniti', 'mesaj', 'crm', 'kurulum', 'buyume-gorusmesi', 'depolama', 'destek', 'baglanti'],
     ekip: [
-      'Dükkânınızda fotoğraf çeker ve ürünlerinizi yükler.',
+      'Ürünlerinizi yükler ve vitrininizi kurar.',
       'Hesap yöneticiniz her ay satış verinizi sizinle okur.',
       'Destek talebinize 2 saatte ilk yanıt verir.',
       'Yılda bir tanıtım videonuzu çeker ve 6 kanalda paylaşır.',
@@ -2203,7 +1992,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
       'Oda ve dernek etkinliklerine sizi davet eder.',
     ],
     nedenler: [
-      `Beden ve renk seçeneği yalnız ${PLATINIUM} ve ${ENTERPRISE} paketlerinde vardır.`,
+      `Randevu takvimi ve yazılım bağlantısı (API) yalnız ${PLATINIUM} ve ${ENTERPRISE} paketlerinde vardır.`,
       `CRM pakete dahildir. ${BASIC} paket ve CRM eki birlikte ${PLATINIUM} paketten yalnız biraz ucuzdur.`,
       'Teklif yanıtı dört katına, depolama on katına çıkar. Kurulum pakete dahildir.',
     ],
@@ -2214,7 +2003,7 @@ export const PAKET_KARTLARI: Record<UcretliPaketId, PaketKarti> = {
     seviyeAdi: 'Ölçek',
     baslik: 'Kurumsal alıcıya kurumsal altyapıyla satın.',
     is: 'Çok kullanıcılı işletmeye sınırsız katalog, sınırsız depolama ve acil destek verir.',
-    oneCikanlar: ['teklif-yaniti', 'urun-sayisi', 'depolama', 'kullanici', 'destek', 'baglanti', 'satis-bolgesi', 'sozlesme'],
+    oneCikanlar: ['teklif-yaniti', 'urun-sayisi', 'depolama', 'kullanici', 'destek', 'baglanti', 'marka', 'sozlesme'],
     ekip: [
       'Hedef kurumsal alıcılarınıza ulaşır.',
       'Acil destek talebinize 30 dakikada ilk yanıt verir.',
@@ -2271,7 +2060,7 @@ export const SUNUM_ILKELERI: SunumIlkesi[] = [
     id: 'tuzak',
     ad: 'Karşılaştırma ve tuzak seçeneği',
     yazar: 'Dan Ariely',
-    uygulama: `${BASIC} paket ve CRM eki birlikte ${PLATINIUM} paketten yalnız biraz ucuzdur. Okur aradaki küçük farkla gelen varyantı ve kullanıcıları görür. Hiçbir pakette değer gizlenmez.`,
+    uygulama: `${BASIC} paket ve CRM eki birlikte ${PLATINIUM} paketten yalnız biraz ucuzdur. Okur aradaki küçük farkla gelen randevu takvimini ve kullanıcıları görür. Hiçbir pakette değer gizlenmez.`,
   },
   {
     id: 'lider',

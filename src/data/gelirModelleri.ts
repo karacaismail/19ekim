@@ -477,6 +477,19 @@ export const MODELLER: GelirModeli[] = [
     hazirlik: 'hazir-degil',
     oncelik: 3,
   },
+  {
+    // 18 Aralık 2026 Cuma toplantı notu: ürün fotoğrafı Media11 hizmetidir, ek ücretli ek modüldür.
+    id: 'urun-fotografi',
+    ad: 'Ürün fotoğrafı çekimi (Media11)',
+    nasil: 'Media11 satıcının ürünlerini dükkânda fotoğraflar. Bu iş paketin içinde değildir ve ek ücretle satılır.',
+    ornek: 'Varsayım kurulmadı. Fiyat Media11 ile birlikte belirlenecek.',
+    kimOder: 'Satıcı öder.',
+    uygunluk: 'İyi fotoğraflı ürün daha çok ilgi görür. Satıcı fotoğraf işini tek yerden yaptırır.',
+    risk: 'Fiyat ve teslim süresi Media11 ile yazılı olarak belirlenmeden esnafa söz verilmez.',
+    gereken: 'Media11 ile fiyat ve iş birliği anlaşması gerekir.',
+    hazirlik: 'hazir-degil',
+    oncelik: 2,
+  },
 ];
 
 /** İlk denenecek üç model ve gerekçesi (öncelik 1 olanlar, bu sırayla). */

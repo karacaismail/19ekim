@@ -197,7 +197,7 @@ const yanitMaddesi = (id: PaketId) => {
 };
 const yillikMetni = (p: { yillikEur: number | null }) =>
   p.yillikEur
-    ? `Yıllık peşin ${eur(p.yillikEur)}. Bu tutar ${int(DEFAULT_PARAMS.annualMonths)} aylık ücrete eşittir. Peşin ödeyen ${int(12 - DEFAULT_PARAMS.annualMonths)} aylık ücret kadar kazanır.`
+    ? `Yıllık peşin ${eur(p.yillikEur)}. Yıllık peşin ödemede %${DEFAULT_PARAMS.annualDiscountPct} indirim vardır.`
     : 'Fiyat ihtiyaca göre teklifle belirlenir.';
 /** Bugün yalnız en üst pakette olan ihtiyaçlar: Pro’dan Kurumsal’a geçişin nedeni. */
 const yalnizSonda = maddeler([
@@ -440,7 +440,7 @@ const soz = (no: number) => {
 const GUVENCE_ADI = ozellik('feature.commerce.trade_assurance').canliAd;
 
 /** Paket dışı ek modüller: gelir modelleri kimliği. Hazır olanlar ilk satılacak modüldür. */
-const EK_MODUL_IDLERI = ['kurulum-egitim', 'rfq', 'sponsorlu-urun', 'kategori-vitrini', 'dogrulanmis-tedarikci', 'eklentiler', 'veri-raporlari', 'eslestirme-etkinlikleri', 'lojistik', 'alacak-sigortasi', 'beyaz-etiket'];
+const EK_MODUL_IDLERI = ['kurulum-egitim', 'rfq', 'sponsorlu-urun', 'kategori-vitrini', 'dogrulanmis-tedarikci', 'eklentiler', 'veri-raporlari', 'eslestirme-etkinlikleri', 'lojistik', 'alacak-sigortasi', 'urun-fotografi', 'ihracat', 'beyaz-etiket'];
 const hazirModeller = MODELLER.filter((m) => EK_MODUL_IDLERI.includes(m.id) && m.hazirlik === 'hazir');
 const HAZIR = HAZIRLIK_ADI.hazir;
 
@@ -497,9 +497,9 @@ const elestiriler: (Elestiri | false)[] = [
     baslik: 'Satıcı sayfasında ilk görünen tutar, fiyat tablosundaki tutar değil.',
     gozlem: `istoc.com/satici-ol sayfası yıllık seçenek seçili açılır. ${basic.ad} için ayda “€${sayi(yillikAylik, 2)}” yazar. Bu tutar yıllık peşin ödemenin on ikide biridir. Seçenek düğmesinde “Yıllık 2 ay bedava” yazar. Türkçe seçilmeden önce sayfa İngilizce açılır.`,
     gozlemKaynaklari: [R.saticiOl],
-    neden: `Satıcıyla görüşen CRM sorumlusu fiyat tablosundaki aylık ${fiyatMetni(STANDART.aylikEur)} tutarını söyler. Sayfa ise başka bir tutar gösterir. “2 ay bedava” sözü bir indirim gibi okunur. CRM sorumlusu ise indirim olmadığını söyler.`,
+    neden: `Satıcıyla görüşen CRM sorumlusu fiyat tablosundaki aylık ${fiyatMetni(STANDART.aylikEur)} tutarını söyler. Sayfa ise başka bir tutar gösterir. “2 ay bedava” sözü de %${DEFAULT_PARAMS.annualDiscountPct} indirim kararıyla uyuşmaz.`,
     kaynaklar: [],
-    oneri: `Sayfa önce aylık fiyatı göstersin. Yıllık seçeneğin yazısı şöyle olsun: “Yıllık peşin ${STANDART.yillikEur ? eur(STANDART.yillikEur) : ''}. Bu tutar ${int(DEFAULT_PARAMS.annualMonths)} aylık ücrete eşittir.” Tutarlar Türkçe biçimde yazılsın, örneğin “${fiyatMetni(STANDART.aylikEur)}”.`,
+    oneri: `Sayfa önce aylık fiyatı göstersin. Yıllık seçeneğin yazısı şöyle olsun: “Yıllık peşin ${STANDART.yillikEur ? eur(STANDART.yillikEur) : ''}. Yıllık peşin ödemede %${DEFAULT_PARAMS.annualDiscountPct} indirim vardır.” Tutarlar Türkçe biçimde yazılsın, örneğin “${fiyatMetni(STANDART.aylikEur)}”.`,
   },
   (basic.aylikEur ?? 0) > 0 && {
     id: 'deger-onerisi',
@@ -672,6 +672,8 @@ export const EK_MODULLER: EkModul[] = [
     { platform: 'Alibaba.com', metin: 'Çin’deki satıcıya lojistik hizmetini yılda 3.500 Çin yuanına satar. Bilgi 2022 tarihlidir.', kaynaklar: [R.alibabaCin] },
   ]),
   modul('alacak-sigortasi', 'Ticari alacak sigortası', 'Vadeli satışta alıcıdan alınacak para lisanslı bir sigorta ortağıyla güvenceye alınır.', 'Yıllık prim, sigorta şirketine ödenir', `${PRO.ad} ve ${KURUMSAL.ad}`, []),
+  modul('urun-fotografi', 'Ürün fotoğrafı çekimi (Media11)', 'Media11 ürünlerinizi dükkânda fotoğraflar. Bu iş paketin içinde değildir ve ek ücretle yapılır.', 'Çekim başına ya da ürün başına ücret', 'Bütün paketler', []),
+  modul('ihracat', 'İhracat danışmanlığı', 'Vergi, gümrük ve ihracat evrakı için danışmanlık verilir. Bu hizmet paketin içinde değildir.', 'Danışmanlık başına ücret', 'Bütün paketler', []),
   modul('beyaz-etiket', 'Beyaz etiketli mağaza', 'Satıcının kendi adıyla ve alan adıyla çalışan bir sipariş mağazası kurulur.', 'Kurulum ücreti ve aylık lisans', `Yalnız ${KURUMSAL.ad}`, [
     { platform: 'TradeIndia', metin: 'VIP Gold paketi alan adı, güvenli bağlantı sertifikası ve 10 dilde katalog içerir.', kaynaklar: [R.tradeindiaGold] },
   ]),
@@ -761,14 +763,14 @@ export const KARARLAR: Karar[] = [
     soru: 'Yıllık peşin ödeme nasıl anlatılsın?',
     oneri:
       'Bugün yıllık peşin ödeme 10 aylık ücrete eşittir ve bazı metinler bunu “2 ay bedava” diye anlatır. Bu sayfa “2 ay bedava” dilinin kaldırılmasını önerir. Yıllık ödeme indirim değil, peşin ödeme seçeneği olarak yazılsın.',
-    cevap: 'Yıllık ödeme indirim değil, peşin ödeme seçeneğidir. Peşin ödemenin kazancı bir değerdir ve yıllık seçimin nedenidir.',
+    cevap: `Yıllık peşin ödemede %${DEFAULT_PARAMS.annualDiscountPct} indirim vardır. “2 ay bedava” denmez. Bu karar 20 Aralık 2026 Pazar günü verildi.`,
   },
   {
     id: 'tavsiye-odulu',
     soru: 'Tavsiye ve davet ödülü ücretsiz ay olarak kalsın mı?',
     oneri:
       'Bugün tavsiye eden 2 ay, yeni satıcı 1 ay ücretsiz kullanır. Oyunlaştırma da her 5 aktif alıcıya 1 ay önerir. Bu, ücretsiz süre olmaması kararıyla çelişir. Bu sayfa ödülün ücretsiz ay yerine görünürlük ya da hizmet olmasını önerir.',
-    cevap: 'Ücretsiz ay ödülü kalır. Tavsiye eden 2 ay, yeni satıcı 1 ay, her 5 aktif alıcı 1 ay kazandırır.',
+    cevap: 'Tavsiye ve davet ödülü fiyat tablosunda yer almaz. Bu karar 20 Aralık 2026 Pazar günü verildi. Tavsiye kuralları iş ortaklığı rehberlerinde kalır.',
   },
   {
     id: 'basic-kurulum',

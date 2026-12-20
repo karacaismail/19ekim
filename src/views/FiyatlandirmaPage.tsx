@@ -29,7 +29,9 @@ import { kumeNitelikleri, motorKur, ozellikNitelikleri, paketOzellikSayisi, sati
 import '../styles/pazar.css';
 
 /**
- * Fiyatlandırma önerisi (kullanıcı isteği 2026-11-12, adres `/pricing/`). 8 Aralık 2026 Salı’dan beri sayfada yalnız fiyat
+ * Fiyatlandırma önerisi (kullanıcı isteği 2026-11-12, adres `/pricing/`). 18 Aralık 2026 Cuma toplantı notu: fiyat sayfası
+ * sadedir, yalnız paket kartları ve öne çıkanlar durur. Değer tablosu ve ek modüller “Paket ayrıntıları” sayfasındadır
+ * (`/paket-ayrintilari/`, `PaketAyrintilariPage`). 8 Aralık 2026 Salı’dan beri sayfada yalnız fiyat
  * tablosu durur: karar bekleyen sorular → önerilen paketler (Ücretsiz başlangıç şeridi ve üç ücretli kart) → paket değer
  * tablosu (`src/data/paketDegeri.ts`, eski kapsam satırları ve ek modüller dahil). Bugünkü planlar, eleştiri, deneme, ek
  * modüllerin ayrıntısı, sunum ilkeleri ve kaynaklar gerekçe sayfasındadır (`src/views/GerekcePage.tsx`). Önerilen fiyat
@@ -310,6 +312,12 @@ const degerSutunlari = (grupId: string): Column<DegerSatiri>[] => [
 function DegerTablosu() {
   return (
     <>
+      <p className="pz-not">
+        <a className="text-link pz-fiyat-bag" href={href('/pricing/')}>
+          Paket fiyatları
+        </a>{' '}
+        Fiyatlandırma sayfasındadır.
+      </p>
       <div className="pz-lejantlar">
         <div className="pz-lejant-blok">
           <p className="pz-lejant-baslik">Seviye</p>
@@ -459,7 +467,10 @@ function Icerik() {
       />
       <div className="pz-sayfa">
         {/* Kullanıcı isteği 8 Aralık 2026 Salı: paketler ve değer tablosu bölüm başlığı ve açıklaması olmadan durur. */}
-        <section className="section" id="paketler" data-basliksiz="" aria-label={BOLUMLER[0].baslik}>
+        <section className="section" id="paketler" data-basliksiz="" aria-labelledby="paketler-baslik">
+          <h2 className="visually-hidden" id="paketler-baslik">
+            {BOLUMLER[0].baslik}
+          </h2>
           <Baslangic />
           <ul className="pz-paketler" data-sayi={UCRETLI_PAKETLER.length}>
             {UCRETLI_PAKETLER.map((id) => (
@@ -467,14 +478,47 @@ function Icerik() {
             ))}
           </ul>
           <p className="pz-not">{FIYAT_TABLOSU_NOTU}</p>
+          <p className="pz-not">
+            <a className="text-link pz-ayrinti-bag" href={href('/paket-ayrintilari/')}>
+              Bütün paket ayrıntıları
+            </a>{' '}
+            sayfası her özelliği pakete göre karşılaştırır.
+          </p>
         </section>
-
-        <section className="section" id="deger" data-basliksiz="" aria-label={BOLUMLER[1].baslik}>
-          <DegerTablosu />
-        </section>
-
       </div>
     </>
+  );
+}
+
+/** Paket ayrıntıları (18 Aralık 2026 Cuma toplantı notu): değer tablosu ve ek modüller fiyat sayfasından ayrı durur. */
+function AyrintiIcerigi() {
+  return (
+    <>
+      <PageHeader
+        title="Paket ayrıntıları"
+        purpose="Satıcı paketlerinin bütün özelliklerini pakete göre karşılaştırır. Paket fiyatları Fiyatlandırma sayfasındadır."
+        meta={[
+          { label: 'Bugünkü paketler', value: `istoc.com, ${OKUNDU}` },
+          { label: 'Durum', value: 'Öneri, karar bekliyor' },
+        ]}
+      />
+      <div className="pz-sayfa">
+        <section className="section" id="deger" data-basliksiz="" aria-labelledby="deger-baslik">
+          <h2 className="visually-hidden" id="deger-baslik">
+            {BOLUMLER[1].baslik}
+          </h2>
+          <DegerTablosu />
+        </section>
+      </div>
+    </>
+  );
+}
+
+export function PaketAyrintilariPage({ pathname }: { pathname: string }) {
+  return (
+    <AppFrame pathname={pathname}>
+      <AyrintiIcerigi />
+    </AppFrame>
   );
 }
 

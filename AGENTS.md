@@ -1140,6 +1140,19 @@ gizlenir (`icerik.ts → kirintiGrubu`, `PageHeader` `li[data-grup]`, CSS), bağ
     tokenlarıdır, açık ve koyu temada ayrı tanımlıdır.
   - Simge kitaplığı Tabler olarak kalır, proje bütünlüğü korunur. Kullanıcının kişisel tercihi Phosphor’dur. Bu açık
     sorudur, simgeler değiştirilmedi.
+- 18 Aralık 2026 Cuma toplantı notları ve 20 Aralık 2026 Pazar kararları (36 ekran görüntüsü ve toplantı sohbeti).
+  Test: `tests/fiyat-notlari.spec.ts`. Ayrıntı `docs/fiyat-tablosu-sozlesmesi.md` belgesinin “18 Aralık 2026 notları” bölümündedir.
+  - Fiyat sayfası sadedir. `/pricing/` yalnız paket kartlarını ve öne çıkanları gösterir. Değer tablosu ve ek modüller
+    yeni “Paket ayrıntıları” sayfasındadır (`/paket-ayrintilari/`, menüde Fiyatlandırma’dan hemen sonra).
+  - Yıllık peşin ödemede “2 ay bedava” denmez. Yıllık peşin ödemede %15 indirim vardır. Bu kural bütün sitede geçerlidir
+    (`DEFAULT_PARAMS.annualDiscountPct`, `yillikAySayisi`). Bu karar indirim yasağının (2026-11-10) tek istisnasıdır.
+  - Basic pakette de olanlar: anahtar kelime reklamı, varyant, Excel CSV XML aktarımı, sektör buluşması, oda ve dernek
+    duyurusu, kalite belgesi (tam), dışa aktarım. Yazılım bağlantısı (API), randevu, ödeme koşulu kuralı ve sohbet robotu
+    yalnız Platinium ve Enterprise paketindedir. Resmi marka yalnız Enterprise paketindedir.
+  - Tablodan kalkanlar: hızlı başlangıç (sonraya not düşüldü), dövizle fiyat (her pakette var), kapalı parti mal (kampanya
+    yönetimine girdi), cari hesap, fatura finansmanı, siparişte vadeli satış, yerinde denetim rozeti, toptan satış sözleşmesi,
+    satış ortakları, tavsiye ödülü, alıcı getirme ödülü, kurucu satıcı, ihracat (ek modüle taşındı).
+  - Tavsiye için %7 indirim satırı eklenmez. Toplantı tutanağı notu fiyat tablosuna girmez (kullanıcı kararları 20 Aralık 2026 Pazar).
 
 ### Oyunlaştırma sayfası (kullanıcı kararları 2026-11-04)
 

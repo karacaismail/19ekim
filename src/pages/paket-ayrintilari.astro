@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PaketAyrintilariPage } from '../views/FiyatlandirmaPage';
+---
+
+<BaseLayout>
+  <PaketAyrintilariPage client:load pathname={Astro.url.pathname} />
+</BaseLayout>

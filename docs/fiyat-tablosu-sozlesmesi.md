@@ -32,7 +32,7 @@ tablosunun notundadır. Ücretsiz paketin sınırları başlangıç şeridindedi
   - Platinium (`pro`) ortadadır: `data-one` ve `data-edge="top"` taşır. Kartta `span.chip.pz-cip.pz-one-cip` “Önerimiz” yazar.
   - Kart sırası: `.pz-paket-seviye` (“Seviye 2: Büyüme”), `h3.pz-paket-ad`, `.pz-paket-baslik` (kartın `baslik`),
     `.pz-paket-kimin`, `.pz-paket-fiyat` > `.pz-paket-tutar` + `.pz-paket-birim`, `.pz-paket-yillik`, `.pz-paket-is`
-    (kendi satırında “Bu paketin işi” etiketi, altında `is` cümlesi), `ul.pz-paket-maddeler` (her `oneCikanlar` satırı için hücre metni; hücre hazırlığı “hazir”
+    (kendi satırında “Bu paketin işi” etiketi, altında `is` cümlesi), `ul.pz-paket-maddeler` (her `oneCikanlar` satırı için hücre metni, hücre hazırlığı “hazir”
     değilse yanında `span.chip.pz-cip[data-hazirlik]` ve `DEGER_HAZIRLIK_ADI`), `.pz-paket-ekip` (başlık “Ekibimiz sizin
     için” ve `ekip` maddeleri), yalnız Platinium’da `.pz-paket-nedenler` (başlık “Neden Platinium?”), `.pz-paket-gecis`.
   - Fiyat, birim, yıllık, kimin ve geçiş `ONERI_PAKETLERI` kaydından gelir. Test `#oneri-pro .pz-paket-tutar` = “599 €”,
@@ -82,7 +82,8 @@ Fiyatlandırma’dan hemen sonra).
 
 - `.pz-sayfa` içinde yalnız iki bölüm vardır, sırasıyla `section#paketler` ve `section#deger` (kullanıcı isteği
   8 Aralık 2026 Salı). Karar soruları cevaplandı ve sayfadan kalktı, cevaplar gerekçe sayfasında `#kararlar` bölümündedir. `#paketler` ve `#deger` bölüm başlığı, numarası ve açıklaması olmadan durur
-  (`aria-label` ve `data-basliksiz` taşır, iskelet testi bu bölümleri başlık ölçüsünden ayırır). Sayfada
+  (`data-basliksiz` taşır, iskelet testi bu bölümleri başlık ölçüsünden ayırır). Her bölümde ekran okuyucu için
+  görünmez bir `h2.visually-hidden` vardır, bölüm `aria-labelledby` ile bu başlığa bağlanır. Böylece başlık düzeyi h1’den h3’e atlamaz. Sayfada
   `.pz-giris`, `.pz-degisim`, `.pz-elestiri`, `#bugun`, `#deneme`, `#kaynaklar`, `.pz-modul`, `.pz-ilkeler`, `.pz-ilgili`
   ve bölüm dizini yoktur.
 - `#paketler` değişmez (başlangıç şeridi, üç kart, `FIYAT_TABLOSU_NOTU`).
@@ -111,3 +112,39 @@ Fiyatlandırma’dan hemen sonra).
   li.pz-ilke#bulgu-{id}[data-durum]` × DENETIM_BULGULARI, `src/data/denetimBulgulari.ts`) ve `kaynaklar`. İlgili sayfalar listesi
   (`ul.pz-ilgili`) kaynaklardan önce, ilkeler bölümünün sonundadır. Karar soruları ve cevapları bu sayfadadır.
 - Sayfa metninde “12 Kasım 2026” geçer. Dış bağlantılar yeni sekmede açılır (`target="_blank"`, `rel` içinde `noopener`).
+
+## 18 Aralık 2026 notları
+
+Toplantı notları 18 Aralık 2026 Cuma günü alındı. Kullanıcı açık soruları 20 Aralık 2026 Pazar günü cevapladı. Test
+`tests/fiyat-notlari.spec.ts` dosyasıdır.
+
+### Sayfa düzeni
+
+- `/pricing/` içinde yalnız `section#paketler` durur. Bölümün sonunda `a.pz-ayrinti-bag` bağlantısı vardır. Bağlantının
+  yazısı “Bütün paket ayrıntıları”, adresi `/19ekim/paket-ayrintilari/` olur.
+- `/paket-ayrintilari/` sayfasının başlığı “Paket ayrıntıları” olur. Sayfada yalnız `section#deger` durur. Bölümün başında
+  `a.pz-fiyat-bag` Fiyatlandırma sayfasına döner. Değer grupları, ek modüller ve gerekçe bağlantısı bu bölümdedir.
+- Menüde sıra şöyledir: Fiyatlandırma, Paket ayrıntıları, Fiyatlandırma gerekçesi.
+
+### Satır kararları
+
+1. Tablodan şu satırlar kalktı: `hizli-baslangic`, `doviz`, `parti-mal`, `cari`, `finansman`, `vadeli-satis`, `denetim`,
+   `satis-sozlesmesi`, `ortaklik`, `tavsiye-odulu`, `alici-odulu`, `kurucu`, `ihracat`. Karar dışı gruptan
+   `yillik-bedava` ve `basic-varyant` kalktı.
+2. Tabloya şu satırlar eklendi: `toplu-talep` (ortak toplu alım talebi), `sohbet-robotu`, `disa-aktarim`, `yz-kontor`, `sahte-belge`.
+3. Üç satırın adı değişti. `istoc-adresi` satırının yeni kimliği `dukkan-adresi` olur. `sonuc-guvencesi` satırının yeni kimliği `satis-guvencesi` olur.
+   `kurumsal-alici` satırının adı “Otel, okul ve şirketlere satış” olur.
+4. İki satırın yeri değişti. `mesaj` ve `sohbet-robotu` CRM satırının hemen altına geçti. İçe ve dışa aktarım satırları
+   alt alta durur.
+5. Ek modüllere iki modül eklendi: “Ürün fotoğrafı çekimi (Media11)” ve “İhracat danışmanlığı”.
+
+### Sonraya kalan notlar
+
+- Katalogsuz hızlı başlangıç ve erken talep satırı şimdilik kalktı. Bu özellik sonra yeniden ele alınacak.
+- Teklif isteği (RFQ) bugün yetersizdir. Tam tedarik zinciri yönetimi kurulmayacak. Pratis gibi örnekler incelenecek.
+  Sonra teklif isteği güçlendirilecek.
+- “Çarşı ölçeğinde toplu tedarik” notu ses kaydına göre güncellenecekti. Ses kaydı bu işte yoktu. Satır, ekran
+  görüntüsündeki yazılı nota göre “Ortak toplu alım talebi” oldu.
+- Yerinde denetim rozeti değer tablosundan kalktı. Rozet ek modül olarak duruyor. Ek modülün de kalkıp kalkmayacağı açık sorudur.
+- Media11 ürün fotoğrafı çekiminin fiyatı belirlenmedi. Hazırlığı “Hazır değil” yazar.
+

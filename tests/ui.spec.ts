@@ -922,7 +922,7 @@ test.describe('başlık ve İstihdam menüsü', () => {
     await expect(menu.getByRole('menuitem', { name: 'Kararlar' })).toHaveAttribute('aria-current', 'page');
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Pazarlama' }).click();
-    await expect(page.getByRole('menu', { name: 'Pazarlama' }).getByRole('menuitem')).toHaveText(['MLM (çok katmanlı pazarlama)', 'Satış ortaklığı', 'Değer önerisi', 'Hizmetler', 'Fiyatlandırma', 'Fiyatlandırma gerekçesi', 'Gelir modelleri', 'Küresel pazaryerleri', 'Oyunlaştırma', 'Yeni kayıtlar', 'Çalışma rehberleri']);
+    await expect(page.getByRole('menu', { name: 'Pazarlama' }).getByRole('menuitem')).toHaveText(['MLM (çok katmanlı pazarlama)', 'Satış ortaklığı', 'Değer önerisi', 'Hizmetler', 'Fiyatlandırma', 'Paket ayrıntıları', 'Fiyatlandırma gerekçesi', 'Gelir modelleri', 'Küresel pazaryerleri', 'Oyunlaştırma', 'Yeni kayıtlar', 'Çalışma rehberleri']);
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Finans' }).click();
     await expect(page.getByRole('menu', { name: 'Finans' }).getByRole('menuitem')).toHaveText(['Gelir planı', 'OPEX (işletme giderleri)', 'Nakit akışı', '2027 bütçesi', '2027 gelir öngörüsü']);
