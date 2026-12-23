@@ -11,6 +11,11 @@ const PAROLA = process.env.GIRIS_PAROLA;
 const YOLLAR = ['', 'giderler/', 'istihdam/', 'hedefler/', 'notlar/', 'roller/segika/'];
 /** Herkese açık, site kabuğu taşımayan broşür sayfaları (kullanıcı kararı 8 Aralık 2026 Salı). */
 const BROSURLER = ['meta-reklam/'];
+/**
+ * Giriş istemeyen site sayfaları. Değer önerisi daha önce açıldı. Fiyatlandırma ve e-posta hazırlama sayfası kullanıcı
+ * kararıyla açıldı (23 Aralık 2026 Çarşamba). Değer önerisi ve Fiyatlandırma içeriği yalnız tarayıcıda çizilir.
+ */
+const ACIK_SAYFALAR = ['deger-onerisi/', 'pricing/', 'mailing/'];
 /** Derlenen tüm sayfalar (dist): statik HTML denetimi hepsinde. */
 const DIST = join(import.meta.dirname, '..', 'dist');
 const TUM_SAYFALAR = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
@@ -35,7 +40,7 @@ test.describe('giriş kapısı', () => {
       // Bu yüzden rehberin statik HTML'inde ne giriş formu ne de içerik vardır.
       // Kullanıcı kararı 8 Aralık 2026 Salı: Meta reklam planı (`public/meta-reklam/`) herkese açık bir broşürdür. Site
       // kabuğunu taşımaz ve giriş formu yoktur. Bu sayfada da bordro, kişi adı ve plan tutarı görünmez (aşağıdaki liste).
-      const herkeseAcik = yol.startsWith('politikalar/') || BROSURLER.includes(yol);
+      const herkeseAcik = yol.startsWith('politikalar/') || BROSURLER.includes(yol) || ACIK_SAYFALAR.includes(yol);
       if (herkeseAcik) expect(html, yol).not.toContain('giris-form');
       else expect(html, yol).toContain('giris-form');
       for (const yok of ['mainnav-list', 'class="crumbs', 'app-footer', 'pager-link', '₺', 'Bordro', 'İsmail Karaca', '3.000.000']) expect(html, `${yol}: ${yok}`).not.toContain(yok);
@@ -59,6 +64,17 @@ test.describe('giriş kapısı', () => {
       await expect(page.locator('html')).not.toHaveAttribute('data-giris', '');
     });
   }
+
+  test('/pricing/: girişsiz açılır, fiyat tablosu görünür; öteki sayfa giriş ister', async ({ page }) => {
+    await page.goto('pricing/');
+    await expect(page.getByRole('heading', { name: 'Fiyatlandırma', level: 1 })).toBeVisible();
+    await expect(page.locator('#paketler')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Giriş', level: 1 })).toHaveCount(0);
+    await expect(page.locator('.giris-form')).toHaveCount(0);
+    await expect(page.locator('html')).not.toHaveAttribute('data-giris', '');
+    await page.goto('paket-ayrintilari/');
+    await expect(page.getByRole('heading', { name: 'Giriş', level: 1 })).toBeVisible();
+  });
 
   test('yanlış parola: hata duyurulur, parola temizlenir ve odaklanır; adres çubuğunda veri yok, içerik açılmaz', async ({ page }) => {
     await page.goto('hedefler/');

@@ -522,9 +522,10 @@ export function PaketAyrintilariPage({ pathname }: { pathname: string }) {
   );
 }
 
+/** Kullanıcı kararı 23 Aralık 2026 Çarşamba: Fiyatlandırma sayfası giriş istemez. Paket ayrıntıları yine giriş ister. */
 export function FiyatlandirmaPage({ pathname }: { pathname: string }) {
   return (
-    <AppFrame pathname={pathname}>
+    <AppFrame pathname={pathname} herkeseAcik>
       <Icerik />
     </AppFrame>
   );
