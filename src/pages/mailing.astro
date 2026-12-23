@@ -1,0 +1,332 @@
+---
+// Ekibin e-posta hazırlama aracı: Thoptan ve iStoc bilgilendirme e-postası.
+// Segika sitesindeki /mailing sayfasının kopyasıdır. Yalnız içerik ve bu sitenin tokenları değişti
+// (kullanıcı kararı 23 Aralık 2026 Çarşamba). Sayfa e-posta göndermez, yalnız hazırlar.
+// Menüde ve başka sayfalarda bağlantısı yoktur. Arama motorlarına kapalıdır (BaseLayout: noindex, nofollow).
+// Sayfa plan verisi taşımaz. Bu yüzden giriş kapısının arkasında değildir.
+// Alıcı bilgisi yalnız tarayıcıda kalır. Adres çubuğuna ve sunucuya gitmez.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { kitleler, kartlar, platformTanitimlari, gorusmeTurleri, EN_COK_KART, type KitleKodu } from '../data/mailing';
+
+const ilkKitle: KitleKodu = 'satici';
+const ilk = kitleler[ilkKitle];
+const kontroller = [
+  ['alici', 'Alıcının adını yazın.'],
+  ['konu', 'Konu satırını yazın.'],
+  ['kart', 'En az bir değer kartı seçin.'],
+  ['gonderen', 'Kendi adınızı yazın.'],
+  ['kopya', 'E-postayı kopyalayın ya da indirin.'],
+];
+const logo = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/mailing/thoptan-logo.png`;
+---
+<BaseLayout>
+  <main class="ml">
+    <div class="ml__kap">
+      <header class="ml__bas">
+        <p class="ml__ust">Thoptan ve iStoc ekip aracı</p>
+        <h1>E-postanızı hazırlayın.</h1>
+        <p>Önce seçeneklerinizi doldurun. Sonra önizlemeye bakın ve e-postayı kopyalayın.</p>
+      </header>
+
+      <div class="ml__izgara">
+        <form class="ml__form" data-mailing novalidate autocomplete="off">
+          <div class="ml__ilerleme">
+            <p class="ml__ilerleme-yazi" data-ilerleme-yazi role="status">{kontroller.length} adımın 2 tanesi tamam.</p>
+            <div class="ml__cubuk" role="progressbar" aria-label="Hazırlık durumu" aria-valuemin="0" aria-valuemax={kontroller.length} aria-valuenow="0" data-cubuk><span></span></div>
+            <ul class="ml__kontrol">
+              {kontroller.map(([kod, yazi]) => <li data-kontrol={kod}><span class="ml__isaret" aria-hidden="true"></span><span>{yazi}</span><span class="visually-hidden" data-kontrol-durum>Eksik</span></li>)}
+            </ul>
+          </div>
+
+          <fieldset class="ml__adim">
+            <legend><span class="ml__no" aria-hidden="true">1</span>Kime yazıyorsunuz?</legend>
+            <p class="ml__ipucu">Seçiminiz konuyu ve önerilen kartları değiştirir.</p>
+            <div class="ml__cipler">
+              {Object.entries(kitleler).map(([kod, k]) => (
+                <label class="ml__cip"><input type="radio" name="kitle" value={kod} checked={kod === ilkKitle} /><span>{k.ad}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="ml__adim">
+            <legend><span class="ml__no" aria-hidden="true">2</span>Alıcı bilgileri</legend>
+            <p class="ml__ipucu">Bilmediğiniz alanı boş bırakın. E-posta yine düzgün okunur.</p>
+            <div class="ml__iki">
+              <div class="ml__alan"><label for="ml-ad">Ad</label><input id="ml-ad" name="ad" type="text" maxlength="60" placeholder="Örnek: Ali" /></div>
+              <div class="ml__alan"><label for="ml-soyad">Soyad</label><input id="ml-soyad" name="soyad" type="text" maxlength="60" placeholder="Örnek: Örnekoğlu" /></div>
+              <div class="ml__alan"><label for="ml-unvan">Unvan</label><input id="ml-unvan" name="unvan" type="text" maxlength="80" placeholder="Örnek: Satın alma müdürü" /></div>
+              <div class="ml__alan"><label for="ml-firma">Firma adı</label><input id="ml-firma" name="firma" type="text" maxlength="120" placeholder="Örnek: Örnek Tekstil A.Ş." /></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="ml__adim">
+            <legend><span class="ml__no" aria-hidden="true">3</span>Konu ve mesaj</legend>
+            <div class="ml__alan">
+              <label for="ml-konu">Konu satırı</label>
+              <input id="ml-konu" name="konu" type="text" maxlength="120" value={ilk.konu} aria-describedby="ml-konu-sayac" />
+              <p class="ml__ipucu" id="ml-konu-sayac" data-konu-sayac></p>
+            </div>
+            <label class="ml__onay"><input type="checkbox" name="talep" data-talep /><span>Alıcı bizden bilgi istedi. E-posta teşekkür cümlesiyle başlasın.</span></label>
+            <div class="ml__alan">
+              <label for="ml-giris">Giriş metni</label>
+              <textarea id="ml-giris" name="giris" rows="7" maxlength="900">{ilk.giris}</textarea>
+            </div>
+            <div class="ml__alan">
+              <label for="ml-kapanis">Kapanış metni</label>
+              <textarea id="ml-kapanis" name="kapanis" rows="4" maxlength="600">{ilk.kapanis}</textarea>
+            </div>
+            <div><button class="ml__dugme" type="button" data-hazir-metin>Hazır metne dönün</button></div>
+          </fieldset>
+
+          <fieldset class="ml__adim">
+            <legend><span class="ml__no" aria-hidden="true">4</span>Randevu</legend>
+            <label class="ml__cip"><input type="checkbox" name="randevuVar" data-randevu-ac aria-controls="ml-randevu" /><span>Randevu bilgisi ekleyin</span></label>
+            <div class="ml__randevu" id="ml-randevu" data-randevu hidden>
+              <p class="ml__ipucu" role="status" data-randevu-uyari></p>
+              <div class="ml__iki">
+                <div class="ml__alan"><label for="ml-tarih">Tarih</label><input id="ml-tarih" name="tarih" type="date" /></div>
+                <div class="ml__alan"><label for="ml-saat">Saat</label><input id="ml-saat" name="saat" type="time" /></div>
+              </div>
+              <div class="ml__grup" role="radiogroup" aria-labelledby="ml-tur-baslik">
+                <p class="ml__etiket" id="ml-tur-baslik">Görüşme türü</p>
+                <div class="ml__cipler">
+                  {gorusmeTurleri.map((tur, i) => <label class="ml__cip"><input type="radio" name="tur" value={tur} checked={i === 0} /><span>{tur}</span></label>)}
+                </div>
+              </div>
+              <div class="ml__alan">
+                <label for="ml-baglanti">Görüşme bağlantısı (isteğe bağlı)</label>
+                <input id="ml-baglanti" name="baglanti" type="url" inputmode="url" maxlength="300" placeholder="https://" aria-describedby="ml-baglanti-hata" />
+                <p class="ml__hata" id="ml-baglanti-hata" role="alert" data-baglanti-hata></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="ml__adim">
+            <legend><span class="ml__no" aria-hidden="true">5</span>Değer kartları</legend>
+            <p class="ml__ipucu" data-kart-sayac role="status">{ilk.kartlar.length >= EN_COK_KART ? `${EN_COK_KART} kart seçtiniz. Başka kart için önce birini kaldırın.` : `${ilk.kartlar.length} kart seçtiniz. En çok ${EN_COK_KART} kart seçebilirsiniz.`}</p>
+            <div class="ml__kartlar">
+              {kartlar.map((k) => (
+                <label class="ml__kart">
+                  <input type="checkbox" name="kart" value={k.kod} checked={ilk.kartlar.includes(k.kod)} />
+                  <span class="ml__kart-ic"><strong>{k.baslik}</strong><span>{k.metin}</span></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="ml__adim">
+            <legend><span class="ml__no" aria-hidden="true">6</span>Platform tanıtımı</legend>
+            <p class="ml__ipucu">Seçtiğiniz platform e-postada kısa bir açıklamayla görünür.</p>
+            <div class="ml__cipler">
+              {platformTanitimlari.map((p) => <label class="ml__cip"><input type="checkbox" name="platform" value={p.kod} checked={ilk.platformlar.includes(p.kod)} /><span>{p.ad}</span></label>)}
+            </div>
+          </fieldset>
+
+          <fieldset class="ml__adim">
+            <legend><span class="ml__no" aria-hidden="true">7</span>Sizin bilgileriniz</legend>
+            <div class="ml__iki">
+              <div class="ml__alan"><label for="ml-g-ad">Adınız ve soyadınız</label><input id="ml-g-ad" name="gAd" type="text" maxlength="80" placeholder="Örnek: Ayşe Örnek" /></div>
+              <div class="ml__alan"><label for="ml-g-unvan">Unvanınız</label><input id="ml-g-unvan" name="gUnvan" type="text" maxlength="80" placeholder="Örnek: Satış uzmanı" /></div>
+              <div class="ml__alan"><label for="ml-g-tel">Telefonunuz</label><input id="ml-g-tel" name="gTelefon" type="tel" inputmode="tel" maxlength="40" placeholder="Örnek: 0500 000 00 00" /></div>
+              <div class="ml__alan">
+                <label for="ml-g-eposta">E-posta adresiniz</label>
+                <input id="ml-g-eposta" name="gEposta" type="email" inputmode="email" maxlength="120" placeholder="Örnek: ad.soyad@example.com" aria-describedby="ml-eposta-hata" />
+                <p class="ml__hata" id="ml-eposta-hata" role="alert" data-eposta-hata></p>
+              </div>
+            </div>
+            <div class="ml__alan">
+              <label for="ml-g-sirket">Şirket adı ve adresi <span class="ml__siz">Siz doldurun</span></label>
+              <input id="ml-g-sirket" name="gSirket" type="text" maxlength="200" placeholder="Örnek: Örnek Ticaret A.Ş., Örnek Mahallesi, İstanbul" aria-describedby="ml-sirket-ipucu" />
+              <p class="ml__ipucu" id="ml-sirket-ipucu">Bu bilgi proje dosyalarında yok. Siz yazarsanız e-postanın altında görünür. Boş bırakırsanız görünmez.</p>
+            </div>
+            <label class="ml__onay"><input type="checkbox" name="hatirla" data-hatirla /><span>Bilgilerimi bu tarayıcıda hatırla. Alıcı bilgileri hiçbir zaman saklanmaz.</span></label>
+          </fieldset>
+
+          <a class="ml__dugme ml__dugme--ana ml__git" href="#onizleme">Önizlemeyi görün</a>
+        </form>
+
+        <aside class="ml__onizleme" id="onizleme" aria-labelledby="ml-onizleme-baslik">
+          <h2 id="ml-onizleme-baslik">Önizleme</h2>
+          <div class="ml__arac" role="group" aria-label="Önizleme görünümü">
+            <button type="button" class="ml__sec" data-genislik="telefon" aria-pressed="false">Telefon</button>
+            <button type="button" class="ml__sec" data-genislik="bilgisayar" aria-pressed="true">Bilgisayar</button>
+            <button type="button" class="ml__sec" data-gorselsiz aria-pressed="false">Görseller kapalı</button>
+          </div>
+          <div class="ml__konu">
+            <p><span class="ml__etiket">Konu</span><span data-konu-yazi>{ilk.konu}</span></p>
+            <button type="button" class="ml__dugme" data-kopya="konu">Konuyu kopyala</button>
+          </div>
+          <div class="ml__cerceve" tabindex="0" role="region" aria-label="E-posta önizlemesi">
+            <div class="ml__kagit" data-onizleme data-logo={logo}></div>
+          </div>
+          <div class="ml__cikti">
+            <button type="button" class="ml__dugme ml__dugme--ana ml__dugme--tam" data-kopya="gorunum">Görünümü kopyala</button>
+            <button type="button" class="ml__dugme" data-kopya="html">HTML kodunu kopyala</button>
+            <button type="button" class="ml__dugme" data-kopya="metin">Düz metni kopyala</button>
+            <button type="button" class="ml__dugme" data-indir>Taslak dosyası indir (.eml)</button>
+          </div>
+          <p class="ml__durum" role="status" data-durum></p>
+          <div class="ml__nasil">
+            <h3>Nasıl gönderirsiniz?</h3>
+            <ol>
+              <li>“Görünümü kopyala” düğmesine basın.</li>
+              <li>Posta programınızda yeni bir e-posta açın.</li>
+              <li>Kopyaladığınız e-postayı metin alanına yapıştırın.</li>
+              <li>“Konuyu kopyala” düğmesine basın ve konuyu yapıştırın.</li>
+              <li>Alıcının adresini yazın ve e-postayı gönderin.</li>
+            </ol>
+            <p>Yapıştırma düzgün olmazsa taslak dosyasını indirin. Dosyayı posta programınızla açın. Bu yol henüz her programda denenmedi.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  /*
+   * Stiller bu sitenin tokenlarını kullanır (src/styles/tokens.css). Köşeler düzdür. Kenarlık yalnız nötr tokenla çizilir.
+   * Odak göstergesi çevrelemez: yalnız klavye modunda, etiketin ya da yazının altında tek çizgi görünür.
+   * Geçişler açık özellik, süre ve eğri tokenıyla yazılır.
+   */
+  .ml { padding-block: var(--space-8) var(--space-16); }
+  .ml__kap { max-width: var(--content-wide-max); margin-inline: auto; padding-inline: var(--page-gutter); }
+  .ml__bas { max-width: var(--prose-max); margin-bottom: var(--space-8); }
+  .ml__ust { margin: 0 0 var(--space-2); color: var(--accent-strong); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .ml__bas h1 { margin: 0 0 var(--space-3); font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+  .ml__bas p:last-child { margin: 0; color: var(--text-secondary); font-size: var(--text-lg); }
+  .ml__izgara { display: grid; gap: var(--space-10); min-width: 0; }
+  .ml__form, .ml__onizleme { min-width: 0; }
+  .ml__form { display: grid; gap: var(--space-8); align-content: start; }
+  @media (min-width: 72rem) {
+    .ml__izgara { grid-template-columns: minmax(0, 1fr) 41rem; gap: var(--space-8); align-items: start; }
+    .ml__onizleme { position: sticky; top: var(--space-4); max-height: calc(100vh - var(--space-8)); overflow-y: auto; }
+    .ml__git { display: none; }
+  }
+
+  /* Tamamlanma göstergesi */
+  .ml__ilerleme { display: grid; gap: var(--space-3); padding: var(--inset-lg); border-radius: var(--radius-surface); background: var(--surface-raised); box-shadow: var(--shadow-soft); }
+  .ml__ilerleme-yazi { margin: 0; font-weight: var(--weight-semibold); }
+  .ml__cubuk { height: var(--space-2); background: var(--surface-sunken); overflow: hidden; }
+  .ml__cubuk span { display: block; height: 100%; background: var(--radio-checked); transform: scaleX(var(--oran, 0)); transform-origin: left center; transition-property: transform; transition-duration: var(--motion-duration-base); transition-timing-function: var(--motion-ease-standard); }
+  .ml__kontrol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-sm); color: var(--text-secondary); }
+  .ml__kontrol li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2); align-items: center; transition-property: color; transition-duration: var(--motion-duration-fast); transition-timing-function: var(--motion-ease-standard); }
+  .ml__isaret { width: 0.75rem; height: 0.75rem; border: var(--hairline) solid var(--rule-strong); transition-property: background-color; transition-duration: var(--motion-duration-fast); transition-timing-function: var(--motion-ease-standard); }
+  .ml__kontrol li[data-tamam] { color: var(--text-primary); }
+  .ml__kontrol li[data-tamam] .ml__isaret { background: var(--radio-checked); }
+
+  /* Adımlar: kutu yok. Ayrımı boşluk ve numara kurar. */
+  .ml__adim { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-4); }
+  .ml__adim legend { display: flex; align-items: center; gap: var(--space-3); padding: 0; margin-bottom: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); }
+  .ml__no { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--radius-control); background: var(--surface-ink); color: var(--text-on-ink); font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .ml__ipucu { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); }
+  .ml__ipucu:empty { display: none; }
+  .ml__alan { display: grid; gap: var(--space-1); min-width: 0; align-content: start; }
+  .ml__iki { display: grid; gap: var(--space-4); }
+  @media (min-width: 36rem) { .ml__iki { grid-template-columns: 1fr 1fr; } }
+  .ml__alan label, .ml__etiket { font-weight: var(--weight-semibold); font-size: var(--text-sm); margin: 0; }
+  .ml__siz { display: inline-block; margin-inline-start: var(--space-2); padding: var(--clear-block-sm) var(--clear-inline-sm); background: var(--status-oneri-bg); color: var(--status-oneri-fg); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .ml__alan input, .ml__alan textarea { width: 100%; min-width: 0; min-height: 3rem; padding: var(--space-3) var(--space-4); border: var(--hairline) solid var(--rule-strong); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: var(--text-md); transition-property: background-color; transition-duration: var(--motion-duration-fast); transition-timing-function: var(--motion-ease-standard); }
+  .ml__alan textarea { resize: vertical; line-height: var(--leading-body); }
+  .ml__alan input::placeholder { color: var(--text-secondary); opacity: 1; }
+  .ml__alan input:hover, .ml__alan textarea:hover { background: var(--surface-hover); }
+  .ml__alan input:focus, .ml__alan textarea:focus { outline: none; }
+  .ml__alan input[aria-invalid='true'] { background: var(--status-bekliyor-bg); }
+  .ml__hata { margin: 0; color: var(--status-bekliyor-fg); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+  .ml__hata:empty { display: none; }
+  .ml__grup { display: grid; gap: var(--space-2); }
+  .ml__randevu { display: grid; gap: var(--space-4); }
+  .ml__randevu[hidden] { display: none; }
+
+  /* Çip: tek seçim ve çok seçim */
+  .ml__cipler { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ml__cip { position: relative; cursor: pointer; justify-self: start; }
+  .ml__cip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .ml__cip span { display: inline-flex; align-items: center; min-height: var(--hit-min); padding: var(--space-2) var(--space-4); border: var(--hairline) solid var(--rule-strong); border-radius: var(--radius-control); background: var(--surface-raised); font-weight: var(--weight-medium); transition-property: background-color, color; transition-duration: var(--motion-duration-fast); transition-timing-function: var(--motion-ease-standard); }
+  .ml__cip:hover span { background: var(--surface-hover); }
+  .ml__cip input:checked + span { background: var(--surface-ink); color: var(--text-on-ink); border-color: var(--text-primary); }
+  .ml__cip input:checked + span::before { content: '✓'; margin-inline-end: var(--space-2); }
+
+  /* Değer kartı seçimi: seçim kutusu görünür durur. Seçili durum yalnız renkle anlatılmaz. */
+  .ml__kartlar { display: grid; gap: var(--space-2); }
+  @media (min-width: 36rem) { .ml__kartlar { grid-template-columns: 1fr 1fr; } }
+  .ml__kart { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; padding: var(--inset-md); border: var(--hairline) solid var(--rule-strong); border-radius: var(--radius-surface); background: var(--surface-raised); cursor: pointer; transition-property: background-color; transition-duration: var(--motion-duration-fast); transition-timing-function: var(--motion-ease-standard); }
+  .ml__kart input { width: 1.25rem; height: 1.25rem; margin: 0.15rem 0 0; accent-color: var(--radio-checked); cursor: pointer; }
+  .ml__kart-ic { display: grid; gap: var(--space-1); align-content: start; font-size: var(--text-sm); color: var(--text-secondary); }
+  .ml__kart-ic strong { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--text-primary); }
+  .ml__kart:hover { background: var(--surface-hover); }
+  .ml__kart:has(input:checked) { background: var(--surface-selected); border-color: var(--text-primary); }
+  .ml__kart:has(input:checked) .ml__kart-ic { color: var(--text-primary); }
+  .ml__kart:has(input:disabled) { cursor: not-allowed; background: var(--surface-sunken); }
+  .ml__kart input:disabled { cursor: not-allowed; }
+
+  .ml__onay { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--space-2); align-items: start; min-height: var(--hit-min); align-content: center; font-size: var(--text-sm); color: var(--text-secondary); cursor: pointer; }
+  .ml__onay input { width: 1.25rem; height: 1.25rem; margin: 0.1rem 0 0; accent-color: var(--radio-checked); }
+
+  /* Düğmeler */
+  .ml__dugme { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hit-min); padding: var(--space-2) var(--space-5); border: 0; border-radius: var(--radius-control); background: var(--surface-control); color: var(--text-primary); font: inherit; font-weight: var(--weight-semibold); line-height: var(--leading-snug); text-align: center; text-decoration: none; cursor: pointer; transition-property: background-color; transition-duration: var(--motion-duration-fast); transition-timing-function: var(--motion-ease-standard); }
+  .ml__dugme:hover { background: var(--surface-control-hover); }
+  .ml__dugme--ana { background: var(--accent); color: var(--text-on-accent); }
+  .ml__dugme--ana:hover { background: var(--accent-hover); }
+  .ml__git { position: sticky; bottom: var(--space-4); justify-self: start; box-shadow: var(--shadow-soft); }
+
+  /* Önizleme paneli */
+  .ml__onizleme { display: grid; gap: var(--space-4); align-content: start; padding: var(--inset-lg); border-radius: var(--radius-surface); background: var(--surface-raised); box-shadow: var(--shadow-soft); scroll-margin-top: var(--space-4); }
+  .ml__onizleme h2 { font-size: var(--text-xl); margin: 0; }
+  .ml__onizleme h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
+  .ml__arac { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ml__sec { min-height: var(--hit-min); padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-control); background: var(--surface-control); color: var(--text-primary); font: inherit; font-weight: var(--weight-medium); cursor: pointer; transition-property: background-color, color; transition-duration: var(--motion-duration-fast); transition-timing-function: var(--motion-ease-standard); }
+  .ml__sec:hover { background: var(--surface-control-hover); }
+  .ml__sec[aria-pressed='true'] { background: var(--surface-ink); color: var(--text-on-ink); }
+  .ml__sec[aria-pressed='true']::before { content: '✓'; margin-inline-end: var(--space-2); }
+  .ml__konu { display: grid; gap: var(--space-2); align-items: center; }
+  @media (min-width: 36rem) { .ml__konu { grid-template-columns: 1fr auto; } }
+  .ml__konu p { margin: 0; display: grid; gap: var(--space-1); min-width: 0; overflow-wrap: break-word; }
+  .ml__konu .ml__etiket { color: var(--text-secondary); }
+  .ml__cerceve { overflow-x: auto; background: var(--surface-sunken); }
+  .ml__kagit { display: block; margin-inline: auto; max-width: none; transition-property: width; transition-duration: var(--motion-duration-base); transition-timing-function: var(--motion-ease-standard); }
+  .ml__cikti { display: grid; gap: var(--space-2); }
+  @media (min-width: 36rem) { .ml__cikti { grid-template-columns: repeat(3, 1fr); } .ml__cikti .ml__dugme--tam { grid-column: 1 / -1; } }
+  .ml__cikti .ml__dugme { padding-inline: var(--space-3); }
+  .ml__durum { margin: 0; padding: var(--inset-sm); background: var(--status-karar-bg); color: var(--status-karar-fg); font-weight: var(--weight-medium); }
+  .ml__durum:empty { display: none; }
+  .ml__durum[data-hata] { background: var(--status-bekliyor-bg); color: var(--status-bekliyor-fg); }
+  .ml__nasil { color: var(--text-secondary); font-size: var(--text-sm); }
+  .ml__nasil h3 { color: var(--text-primary); }
+  .ml__nasil ol { margin: 0 0 var(--space-3); padding-left: var(--space-5); display: grid; gap: var(--space-1); }
+  .ml__nasil p { margin: 0; }
+
+  /* Klavye odağı: çevrelemeyen tek gösterge. Alanın etiketinin ya da seçeneğin yazısının altı çizilir. */
+  :global(html[data-focus-mode='keyboard']) .ml__alan:has(:focus-visible) label,
+  :global(html[data-focus-mode='keyboard']) .ml__cip:has(:focus-visible) span,
+  :global(html[data-focus-mode='keyboard']) .ml__kart:has(:focus-visible) strong,
+  :global(html[data-focus-mode='keyboard']) .ml__onay:has(:focus-visible) span {
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-color: var(--focus-indicator);
+    text-decoration-thickness: var(--focus-indicator-width);
+    text-underline-offset: var(--focus-indicator-offset);
+  }
+  .ml__kart input:focus, .ml__onay input:focus { outline: none; }
+  /* Koyu ve turuncu zeminde odak çizgisi zemin üstü yazı rengini alır. */
+  :global(html[data-focus-mode='keyboard']) .ml__cip:has(:checked:focus-visible) span { text-decoration-color: var(--text-on-ink); }
+  :global(html[data-focus-mode='keyboard']) .ml__sec[aria-pressed='true']:focus-visible { text-decoration-color: var(--text-on-ink); }
+  :global(html[data-focus-mode='keyboard']) .ml__dugme--ana:focus-visible { text-decoration-color: var(--text-on-accent); }
+  /* Önizleme bölgesi: düz iç sol çubuk. */
+  :global(html[data-focus-mode='keyboard']) .ml__cerceve:focus-visible { box-shadow: inset var(--focus-indicator-width) 0 0 0 var(--focus-indicator); }
+
+  /* Yüksek karşıtlık modu arka planı ve gölgeyi siler. Seçili durum sistem rengiyle gösterilir. */
+  @media (forced-colors: active) {
+    .ml__sec, .ml__dugme { border: 1px solid ButtonText; }
+    .ml__cip input:checked + span, .ml__sec[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+    .ml__kontrol li[data-tamam] .ml__isaret { forced-color-adjust: none; background: Highlight; }
+    .ml__cubuk span { forced-color-adjust: none; background: Highlight; }
+    :global(html[data-focus-mode='keyboard']) .ml__cip:has(:focus-visible) span { outline: 2px solid CanvasText; }
+  }
+</style>
+
+<script>
+  import { mailingiBagla } from '../scripts/mailing';
+  const form = document.querySelector<HTMLFormElement>('[data-mailing]');
+  if (form) mailingiBagla(form);
+</script>

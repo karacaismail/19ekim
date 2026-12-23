@@ -2053,3 +2053,19 @@ ayar değişince sayfalar farklı gelir gösteriyordu. Kullanıcı 14 Kasım 202
   Karar iStoc ve Segika için geçerlidir. Sayfada dört rol sekmesi vardır. İlk rol “Kadrolu uzman” rolüdür.
   `rol=oncu` ve `/politikalar/oncu/` adresleri ilk rolü açar. Öncü akış dosyaları veride durur ama sayfa onları yüklemez.
   Başka sayfalardaki öncü ortak metinleri değişmedi. Bu kuralı `tests/politika-sekmeler.spec.ts` denetler.
+
+## E-posta hazırlama sayfası: Thoptan ve iStoc (kullanıcı kararı 23 Aralık 2026 Çarşamba)
+
+- Adres `/mailing/` adresidir. Sayfa Segika sitesindeki `/mailing` sayfasının kopyasıdır. Yalnız içerik değişti.
+- Sayfa e-posta göndermez. Kullanıcı alanları doldurur, önizlemeye bakar ve e-postayı kopyalar.
+- Dosyalar şunlardır: `src/pages/mailing.astro`, `src/scripts/mailing.ts`, `src/data/mailing.ts` ve `src/lib/mailingSablonu.ts`.
+- Sayfa React adası değildir. Sayfa `AppFrame` kullanmaz ve giriş istemez. Sayfa plan verisi taşımaz.
+- Sayfa menüde yer almaz. İçerik kaydında `gizli` işaretlidir. Arama motorlarına kapalıdır.
+- Sabit bilgiler kullanıcının sözüdür. istoc.com küresel platformdur. thoptan.com ulusal platformdur.
+  Thoptan okuru istoc.com ağına bağlar. Slogan aynen “connect to istoc.com” yazılır.
+- Kart cümleleri `brosur/istoc/metin.md` dosyasından ve istoc.com kaynak cümlelerinden gelir.
+  Bu sayfaya kaynağı olmayan sayı, fiyat, tarih ya da söz yazılmaz.
+- E-postanın renkleri Thoptan tanıtım setinin renkleridir (`brosur/istoc/tokenlar.mjs`). Sayfanın kendisi bu sitenin tokenlarını kullanır.
+- Stiller sayfanın içindeki `<style>` bloğundadır. Önek `ml__` önekidir.
+- Kullanıcı bu sayfa için test istemedi. Sayfanın testi yoktur. Test dosyalarına dokunulmadı.
+  Yerel testler çalışırsa yeni sayfa bazı ortak denetimlerde hata verebilir. Örneğin `tests/ui.spec.ts → GRAFIKSIZ` listesi bu sayfayı içermez.
