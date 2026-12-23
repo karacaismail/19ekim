@@ -338,9 +338,10 @@ function Icerik() {
   );
 }
 
+/** Kullanıcı kararı 23 Aralık 2026 Çarşamba: Fiyatlandırma gerekçesi sayfası giriş istemez. */
 export function GerekcePage({ pathname }: { pathname: string }) {
   return (
-    <AppFrame pathname={pathname}>
+    <AppFrame pathname={pathname} herkeseAcik>
       <Icerik />
     </AppFrame>
   );

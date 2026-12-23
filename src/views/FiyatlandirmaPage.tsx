@@ -514,15 +514,16 @@ function AyrintiIcerigi() {
   );
 }
 
+/** Kullanıcı kararı 23 Aralık 2026 Çarşamba: Paket ayrıntıları sayfası giriş istemez. */
 export function PaketAyrintilariPage({ pathname }: { pathname: string }) {
   return (
-    <AppFrame pathname={pathname}>
+    <AppFrame pathname={pathname} herkeseAcik>
       <AyrintiIcerigi />
     </AppFrame>
   );
 }
 
-/** Kullanıcı kararı 23 Aralık 2026 Çarşamba: Fiyatlandırma sayfası giriş istemez. Paket ayrıntıları yine giriş ister. */
+/** Kullanıcı kararı 23 Aralık 2026 Çarşamba: Fiyatlandırma sayfası giriş istemez. */
 export function FiyatlandirmaPage({ pathname }: { pathname: string }) {
   return (
     <AppFrame pathname={pathname} herkeseAcik>

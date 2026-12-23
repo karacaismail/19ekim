@@ -274,7 +274,7 @@ export function AppFrame({
   wide?: boolean;
   /** Geçersiz sayfa (kullanıcı kararı 16 Kasım 2026). Uyarı en üstte durur. Sayfanın bütün yazısı gri ve üstü çizilidir. */
   gecersiz?: ReactNode;
-  /** Kullanıcı kararı 17 Kasım 2026 Salı: Çalışma rehberleri herkese açıktır. Değer önerisi ve Fiyatlandırma da açıktır. Öteki sayfalar giriş ister. */
+  /** Kullanıcı kararı 17 Kasım 2026 Salı: Çalışma rehberleri herkese açıktır. Değer önerisi ve üç fiyat sayfası da açıktır. Öteki sayfalar giriş ister. */
   herkeseAcik?: boolean;
 }) {
   const current = normalizePath(pathname);

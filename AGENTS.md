@@ -1558,8 +1558,9 @@ Sayfaya özel kopya yazılmaz.
   kullanılmamalı. Giriş süresizdir (çıkışa kadar). `GIRIS_PAROLA` CI sırrı yapılırsa hata izleri/HTML raporu yazılan
   parolayı içerebilir.
 - Giriş istemeyen sayfalar (`AppFrame herkeseAcik`): Çalışma rehberleri (`/politikalar/`), Değer önerisi
-  (`/deger-onerisi/`) ve Fiyatlandırma (`/pricing/`, kullanıcı kararı 23 Aralık 2026 Çarşamba). Bu sayfalarda içerik
-  ve gezinme girişsiz çizilir. Menüden açılan öteki sayfalar yine giriş ister. Paket ayrıntıları (`/paket-ayrintilari/`)
+  (`/deger-onerisi/`) ve üç fiyat sayfası. Üç fiyat sayfası şunlardır: Fiyatlandırma (`/pricing/`), Paket ayrıntıları
+  (`/paket-ayrintilari/`) ve Fiyatlandırma gerekçesi (`/gerekce/`). Fiyat sayfaları kullanıcı kararıyla açıldı
+  (23 Aralık 2026 Çarşamba). Bu sayfalarda içerik ve gezinme girişsiz çizilir. Menüden açılan öteki sayfalar yine
   giriş ister. Sayfalar `noindex, nofollow` kalır. Liste değişirse `tests/giris.spec.ts → ACIK_SAYFALAR` da değişir.
 - Lisans henüz seçilmedi; kullanıcının onayı olmadan lisans eklenmez.
 - **Commit kimliği (kullanıcı yönergesi 2026-10-28, docs/missings.md MS-23):** yazar ve committer

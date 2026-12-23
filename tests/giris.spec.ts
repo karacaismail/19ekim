@@ -12,10 +12,17 @@ const YOLLAR = ['', 'giderler/', 'istihdam/', 'hedefler/', 'notlar/', 'roller/se
 /** Herkese açık, site kabuğu taşımayan broşür sayfaları (kullanıcı kararı 8 Aralık 2026 Salı). */
 const BROSURLER = ['meta-reklam/'];
 /**
- * Giriş istemeyen site sayfaları. Değer önerisi daha önce açıldı. Fiyatlandırma ve e-posta hazırlama sayfası kullanıcı
- * kararıyla açıldı (23 Aralık 2026 Çarşamba). Değer önerisi ve Fiyatlandırma içeriği yalnız tarayıcıda çizilir.
+ * Giriş istemeyen site sayfaları. Değer önerisi daha önce açıldı. Fiyatlandırma, Paket ayrıntıları, Fiyatlandırma
+ * gerekçesi ve e-posta hazırlama sayfası kullanıcı kararıyla açıldı (23 Aralık 2026 Çarşamba). E-posta hazırlama
+ * sayfası dışındaki sayfaların içeriği yalnız tarayıcıda çizilir.
  */
-const ACIK_SAYFALAR = ['deger-onerisi/', 'pricing/', 'mailing/'];
+const ACIK_SAYFALAR = ['deger-onerisi/', 'pricing/', 'paket-ayrintilari/', 'gerekce/', 'mailing/'];
+/** Fiyat sayfaları: adres ve birinci düzey başlık. */
+const FIYAT_SAYFALARI = [
+  { yol: 'pricing/', baslik: 'Fiyatlandırma' },
+  { yol: 'paket-ayrintilari/', baslik: 'Paket ayrıntıları' },
+  { yol: 'gerekce/', baslik: 'Fiyatlandırma gerekçesi' },
+];
 /** Derlenen tüm sayfalar (dist): statik HTML denetimi hepsinde. */
 const DIST = join(import.meta.dirname, '..', 'dist');
 const TUM_SAYFALAR = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
@@ -65,16 +72,18 @@ test.describe('giriş kapısı', () => {
     });
   }
 
-  test('/pricing/: girişsiz açılır, fiyat tablosu görünür; öteki sayfa giriş ister', async ({ page }) => {
-    await page.goto('pricing/');
-    await expect(page.getByRole('heading', { name: 'Fiyatlandırma', level: 1 })).toBeVisible();
-    await expect(page.locator('#paketler')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Giriş', level: 1 })).toHaveCount(0);
-    await expect(page.locator('.giris-form')).toHaveCount(0);
-    await expect(page.locator('html')).not.toHaveAttribute('data-giris', '');
-    await page.goto('paket-ayrintilari/');
-    await expect(page.getByRole('heading', { name: 'Giriş', level: 1 })).toBeVisible();
-  });
+  for (const { yol, baslik } of FIYAT_SAYFALARI) {
+    test(`/${yol}: girişsiz açılır; öteki sayfa giriş ister`, async ({ page }) => {
+      await page.goto(yol);
+      await expect(page.getByRole('heading', { name: baslik, level: 1, exact: true })).toBeVisible();
+      await expect(page.locator('.app-footer')).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Giriş', level: 1 })).toHaveCount(0);
+      await expect(page.locator('.giris-form')).toHaveCount(0);
+      await expect(page.locator('html')).not.toHaveAttribute('data-giris', '');
+      await page.goto('services/');
+      await expect(page.getByRole('heading', { name: 'Giriş', level: 1 })).toBeVisible();
+    });
+  }
 
   test('yanlış parola: hata duyurulur, parola temizlenir ve odaklanır; adres çubuğunda veri yok, içerik açılmaz', async ({ page }) => {
     await page.goto('hedefler/');
